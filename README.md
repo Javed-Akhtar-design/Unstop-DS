@@ -88,7 +88,7 @@ Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`.
 | **ButtonDock** | Footer action bar for dialogs, drawers, wizards and pages. 7 layouts from Figma, from `two` (default) to `three`, `single` and `mobile-vertical`, using large pill buttons. |
 | **SplitButton** | A main action plus a dropdown half in one pill ("Publish ▾"). `primary` or `secondary`, Button sizes. |
 | **AIButton** | Purple→pink gradient pill with the AI sparkle and a shine sweep. `light` or `dark`, sizes 32, 40 and 48. For AI-powered actions only. |
-| **Dialog** | Center popup (550/720/1150), side drawer (550/850/1150), mobile bottom sheet and mobile center popup. NavHeader on top, ButtonDock at the bottom, optional banner. Backdrop `alpha-dark-700`, Esc/outside-click close. |
+| **Dialog** | Center popup (550/720/1150), side drawer (550/850/1150), mobile bottom sheet and mobile center popup. NavHeader on top, ButtonDock at the bottom, optional banner. Backdrop `alpha-dark-800`, Esc/outside-click close. |
 | **ConfirmDialog** | Centered confirmation: `info`, `error`, `success`, `warning` with icon circle, title, description, highlight line, optional image, desktop or mobile. |
 | **NavHeader** | 70px (60 mobile) header: back arrow, title + subtitle, extra actions, close. |
 | **DialogBody** | Big centered or left heading block with head icon, for custom popups. |
@@ -155,7 +155,7 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
 - **Rest of the Button page:**
   - Split Button (`1093:1889`) becomes **SplitButton**. Each half hovers with the system tint: `alpha-dark-200` on primary (filled), `alpha-dark-100` on secondary. The Figma component was updated to match on 26 Nov.
   - AI Button and Highlight (`10819:3156`, `10819:2787`) become **AIButton**. The gradient is `purple-700` → `pink-700`, the light tone is a 6% tint, and the shine runs every 3s. Dark hover uses `alpha-dark-200` instead of Figma's 16% black.
-  - Side Drawer & Popup page (`2001:8445` Popup, `10922:82362` Nav-Header, `10898:79171` Body, `10922:82513` Pop up) become **Dialog**, **ConfirmDialog**, **NavHeader** and **DialogBody**. Dot-named internals are props, not components. No backdrop is defined in Figma, so it's `alpha-dark-700` (50%). Confirmation circle fills and the warning icon use nearest tokens (blue/red/green/yellow-100, yellow-900). Inputs are placeholders until the Input component is built.
+  - Side Drawer & Popup page (`2001:8445` Popup, `10922:82362` Nav-Header, `10898:79171` Body, `10922:82513` Pop up) become **Dialog**, **ConfirmDialog**, **NavHeader** and **DialogBody**. Dot-named internals are props, not components. No backdrop is defined in Figma, so it's `alpha-dark-800` (60%, Javed's call). Confirmation circle fills and the warning icon use nearest tokens (blue/red/green/yellow-100, yellow-900). Inputs are placeholders until the Input component is built.
   - Timer and Timer BTN (`11283:49548`, `11283:51123`) become Button's `countdown`.
   - Status Buttons (`4403:4548`) is `danger` + `solid` + `rounded: false`. Figma's #B52D00 and #942500 hover/pressed are off-palette, so the system rules apply.
   - Icon (`11504:36835`) is the plain `Icon` component.

@@ -81,6 +81,7 @@ Design only with the published library **💊 Unstop Design System**:
 | Body | `6e6df121ec762b3ee8900829128a5182ddec0508` | Popup heading block. Head Icon. Align = Center · Left. Type = Web · Mobile. |
 | Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` | Height = 70 · 60. Type = Both Icons · Left Icon · Right Icon · No Icon. Divider. |
 | Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Type = Icon · Logo. Size = 40 · 32. |
+| Icon button | `b067afca847bef533339c10e861c95fe40e53e71` | The back and close icons in Nav-Header. Comes in through Nav-Header and Left icon; swap the icon, don't rebuild. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
 | Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
 | input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |
@@ -90,6 +91,8 @@ Design only with the published library **💊 Unstop Design System**:
 | Grouped Avatar | `395bda61e40a89f9526eafac1d56947d0d041788` | Type. Size. |
 | Avatar with name | `685bf6ad103dd81b53e66a2f4d48126ab3ab6916` | Name. Subtext. Type. Avatar Size. |
 | Breadcrumb Default | `d0939e23dc2ae0cda60c9a10279af19b8d08cdb1` | No. of Menu. Size. |
+
+**Popups, drawers and dialogs in Figma:** always insert a `Popup` (or `Pop up`) instance and set its Type and nested properties. Its header is `Nav-Header` and its footer is always a `Button Dock` instance whose buttons come from `Buttons`. Never draw a footer or header by hand, and never place loose buttons at the bottom of a popup. In code, the same rule applies: `Dialog` and `ConfirmDialog` with `NavHeader` and the `footer` (ButtonDock) prop. The backdrop is `alpha-dark-800` (60%).
 
 - **Icons:** grey icon components from the Icons page. Recolour them only by binding to `color/Icon/*` variables. Don't use the "Blue" icon copies.
 - **Other components:** for anything not listed, run `search_design_system` scoped to the library key. Check the result's location against rule 2 before using it. If you're unsure whether it's approved, ask.

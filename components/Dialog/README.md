@@ -14,7 +14,7 @@ Figma: **Side Drawer & Popup** page — `Popup` (2001:8445), `Nav-Header` (10922
 
 Structure: optional `banner` → `NavHeader` (`header` props, or `false`) → scrolling body (padding 20 desktop, 16 mobile, gap 10) → `ButtonDock` (`footer` props). Desktop default dock layout is `two`; use `two-between` for drawers and filters. Mobile variants default to `mobile-horizontal`.
 
-Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-700` (50% black). Pass `inline` to render the panel without the overlay.
+Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-800` (60% black). Pass `inline` to render the panel without the overlay.
 
 ```jsx
 <Dialog variant="drawer" size={550} header={{ title: "Filters", subtitle: "12 selected", back: true }}
@@ -22,6 +22,16 @@ Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the bac
   …fields…
 </Dialog>
 ```
+
+## Built only from system components
+
+Every dialog is assembled from components already in the library. Don't hand-build these parts:
+- **Header** = `NavHeader`. Its back, close and extra icons are tertiary icon-only `Button`s (Figma `Icon button`).
+- **Footer** = `ButtonDock`, always. Pass the `footer` prop. Never put loose buttons at the bottom of a dialog. Desktop uses `two`, drawers and filters `two-between`, mobile `mobile-horizontal` (or `mobile-vertical`).
+- **Icons** = `Icon`. **Buttons** inside the body = `Button`, `SplitButton` or `AIButton`.
+- **Fields** = the Input component once it's built. Until then, a token-styled placeholder.
+
+This mirrors the Figma file: all eight popup variants (Center, Sidedrawer, Mobile Bottom Drawer, Confirmation, Mobile center, Custom, and Pop up web and mobile) use a `Button Dock` instance, and its buttons are from the `Buttons` set.
 
 ## NavHeader (Figma `Nav-Header`)
 
