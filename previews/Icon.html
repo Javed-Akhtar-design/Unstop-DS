@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Icon</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tab{height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--stroke-primary);background:var(--surface-white);font:500 13px Inter,system-ui,sans-serif;color:var(--text-secondary);cursor:pointer}
+.tab[aria-pressed="true"]{border-color:var(--stroke-blue);color:var(--icon-blue);background:var(--surface-light-blue)}
+.search{flex:1;min-width:180px;height:32px;padding:0 10px;border:1px solid var(--stroke-primary);border-radius:6px;font:500 13px Inter,system-ui,sans-serif;color:var(--text-primary)}
+.search:focus{outline:none;border-color:var(--stroke-blue)}
+.opts{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--text-secondary);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;max-height:470px;overflow:auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 8px;border-radius:6px;cursor:pointer;border:0;background:none}
+.cell:hover{background:var(--alpha-dark-100)}
+.cell span{font-size:10px;line-height:1.2;color:var(--text-secondary);text-align:center;word-break:break-word;max-width:86px}
+.count{font-size:12px;color:var(--text-secondary)}
+.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--grey-1100);color:var(--text-white);font-size:12px;padding:6px 10px;border-radius:6px}
+</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,useState=React.useState;
+var LABEL={stroked:"Stroked",filled:"Filled",custom:"Custom",duotone:"Duotone",social:"Social"};
+var COLORS=[["icon-primary","Primary"],["icon-secondary","Secondary"],["icon-blue","Blue"],["dark-blue-700","Brand"]];
+function App(){
+  var _s=useState("stroked"),set=_s[0],setSet=_s[1];
+  var _q=useState(""),q=_q[0],setQ=_q[1];
+  var _c=useState("icon-primary"),col=_c[0],setCol=_c[1];
+  var _t=useState(""),toast=_t[0],setToast=_t[1];
+  var names=D.iconNames(set).filter(function(n){return !q||n.indexOf(q.toLowerCase().trim())>=0;});
+  function copy(n){var snippet='h(Icon, { name: "'+n+'"'+(set!=="stroked"?', set: "'+set+'"':"")+' })';
+    try{navigator.clipboard.writeText(snippet);}catch(e){} setToast("Copied "+n); setTimeout(function(){setToast("");},1200);}
+  return h("div",null,
+    h("div",{className:"bar"},
+      D.iconSets.map(function(s){return h("button",{key:s,className:"tab","aria-pressed":String(s===set),onClick:function(){setSet(s);}},LABEL[s]+" · "+D.iconNames(s).length);}),
+      h("input",{className:"search",placeholder:"Search icons…",value:q,onChange:function(e){setQ(e.target.value);}})),
+    set==="social"?h("div",{className:"opts"},"Social icons keep their brand colours."):
+    h("div",{className:"opts"},"Colour:",COLORS.map(function(c){return h("label",{key:c[0],style:{display:"inline-flex",gap:4,alignItems:"center",cursor:"pointer"}},
+        h("input",{type:"radio",name:"c",checked:col===c[0],onChange:function(){setCol(c[0]);}}),c[1]);}),
+      set==="duotone"?h("span",null,"· second tone: grey-100 (set duoColor to change)"):null,
+      h("span",{className:"count",style:{marginLeft:"auto"}},names.length+" icons · click to copy")),
+    h("div",{className:"grid"},names.map(function(n){return h("button",{key:n,className:"cell",title:n,onClick:function(){copy(n);}},
+      h(D.Icon,{name:n,set:set,size:24,color:set==="social"?undefined:col,duoColor:col==="icon-blue"?"blue-100":(col==="dark-blue-700"?"dark-blue-100":undefined)}),h("span",null,n));})),
+    toast?h("div",{className:"toast"},toast):null);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

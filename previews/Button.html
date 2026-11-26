@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Button</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+table{border-collapse:collapse}td,th{padding:6px 10px;text-align:left;vertical-align:middle}
+th{font-size:11px;font-weight:500;color:var(--text-secondary)}td.l{font-size:12px;color:var(--text-secondary);white-space:nowrap}
+h4{margin:18px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,B=D.Button;
+var types=[["primary","Primary"],["secondary","Secondary"],["tertiary","Tertiary"],["text","Text"],["black","Primary Black"],["success","Success"],["success","Success solid",true],["danger","Danger"],["danger","Danger solid",true]];
+var states=["default","hover","pressed","loading","disabled"];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("table",null,h("thead",null,h("tr",null,h("th",null,""),states.map(function(s){return h("th",{key:s},s);}))),
+  h("tbody",null,types.map(function(t){return h("tr",{key:t[1]},h("td",{className:"l"},t[1]+(t[2]?" ·new":"")),
+    states.map(function(s){return h("td",{key:s},h(B,{variant:t[0],solid:t[2],size:"medium",state:s,loading:s==="loading",disabled:s==="disabled"},"Button"));}));}))),
+ h("h4",null,"Sizes · large 48 · medium 40 · small 32 · xsmall 28 · tiny 24"),
+ h("div",{className:"row"},["large","medium","small","xsmall","tiny"].map(function(z){return h(B,{key:z,size:z,leftIcon:"add"},"Button");})),
+ h("h4",null,"Icons"),
+ h("div",{className:"row"},
+  h(B,{leftIcon:"add",size:"medium"},"Create"),
+  h(B,{variant:"secondary",rightIcon:"arrow-right",size:"medium"},"Next"),
+  h(B,{variant:"tertiary",leftIcon:"share",size:"medium"},"Share"),
+  h(B,{variant:"text",rightIcon:"arrow-right",size:"medium"},"View all"),
+  h(B,{variant:"secondary",leftIcon:"bookmark",size:"medium",ariaLabel:"Save"}),
+  h(B,{leftIcon:"add",size:"small",ariaLabel:"Add"})),
+ h("h4",null,"Square (rounded: false)"),
+ h("div",{className:"row"},["large","medium","small","xsmall","tiny"].map(function(z){return h(B,{key:z,size:z,rounded:false,variant:z==="large"?"primary":"secondary"},"Button");})),
+ h("h4",null,"Success & danger"),
+ h("div",{className:"row"},
+  h(B,{variant:"success",size:"medium",leftIcon:"check"},"Approve"),
+  h(B,{variant:"success",solid:true,size:"medium",leftIcon:"check"},"Approve"),
+  h(B,{variant:"danger",size:"medium"},"Remove"),
+  h(B,{variant:"danger",solid:true,size:"medium",leftIcon:"cut-cross-close"},"Delete account"),
+  h(B,{variant:"text",underline:true,size:"medium"},"Terms apply"))
+));
+</script></body></html>

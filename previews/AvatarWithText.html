@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · AvatarWithText</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}.lbl{font-size:12px;color:var(--text-secondary);width:120px;flex-shrink:0}</style></head><body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS;
+function Row(label){var kids=[].slice.call(arguments,1);return h("div",{className:"row"},h("span",{className:"lbl"},label),kids);}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{display:"flex",flexDirection:"column",gap:20}},
+ h(D.AvatarWithText,{name:"Sunil Kumar Prajapati",subtext:"sunil.prajapati@gmail.com",size:48,color:"dark-blue"}),
+ h(D.AvatarWithText,{name:"Riya Shah",subtext:"Product Designer · Bengaluru",size:40,color:"purple",status:"online"}),
+ h(D.AvatarWithText,{name:"Tata Consultancy Services",subtext:"IT Services · 600k+ employees",type:"company",size:40,color:"light-blue"}),
+ h(D.AvatarWithText,{name:"Acme Labs",subtext:"Hiring for 12 roles",type:"company",src:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%236548ee'/><text x='20' y='27' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'>A</text></svg>",size:32}),
+ h(D.AvatarWithText,{avatarName:"",name:"Guest candidate",subtext:"No profile photo",size:32,tone:"dark"}),
+ h(D.AvatarWithText,{name:"Aman Verma",subtext:"aman@unstop.com",size:24,color:"green"}),
+ h(D.AvatarWithText,{name:"Neha Iyer",size:16,color:"orange"})
+));
+</script></body></html>
