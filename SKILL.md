@@ -92,7 +92,7 @@ Design only with the published library **💊 Unstop Design System**:
 | Avatar with name | `685bf6ad103dd81b53e66a2f4d48126ab3ab6916` | Name. Subtext. Type. Avatar Size. |
 | Breadcrumb Default | `d0939e23dc2ae0cda60c9a10279af19b8d08cdb1` | No. of Menu. Size. |
 
-**Popups, drawers and dialogs in Figma:** always insert a `Popup` (or `Pop up`) instance and set its Type and nested properties. Its header is `Nav-Header` and its footer is always a `Button Dock` instance whose buttons come from `Buttons`. Never draw a footer or header by hand, and never place loose buttons at the bottom of a popup. In code, the same rule applies: `Dialog` and `ConfirmDialog` with `NavHeader` and the `footer` (ButtonDock) prop. The backdrop is `alpha-dark-800` (60%).
+**Popups, drawers and dialogs in Figma:** always insert a `Popup` (or `Pop up`) instance and set its Type and nested properties. Its header is `Nav-Header` and its footer is always a `Button Dock` instance whose buttons come from `Buttons`. Never draw a footer or header by hand, and never place loose buttons at the bottom of a popup. Close (✕) buttons are always an `Icon button` with the `cut, cross, close` icon. Fields are always `Input`, never `.Input`. In code, the same rule applies: `Dialog` and `ConfirmDialog` with `NavHeader` and the `footer` (ButtonDock) prop. The backdrop is `alpha-dark-800` (60%).
 
 - **Icons:** grey icon components from the Icons page. Recolour them only by binding to `color/Icon/*` variables. Don't use the "Blue" icon copies.
 - **Other components:** for anything not listed, run `search_design_system` scoped to the library key. Check the result's location against rule 2 before using it. If you're unsure whether it's approved, ask.

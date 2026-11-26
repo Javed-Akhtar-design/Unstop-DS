@@ -18,4 +18,4 @@ Mobile (`mobile`): 375 wide, top radius only, padding 28/20/20, 48px circle with
   onClose={close} secondary={{ label: "Cancel" }} primary={{ label: "Delete", onClick: del }} />
 ```
 
-Nearest-token matches: circle fills `#E5F1FC`→`blue-100`, `#FBEBEA`→`red-100`, `#E3F6E9`→`green-100`, `#FFF6D9`→`yellow-100`; warning icon `#826500`→`yellow-900`. The Figma close icon "cut" isn't in the exported icon set, so it uses `cut-cross-close`.
+Nearest-token matches: circle fills `#E5F1FC`→`blue-100`, `#FBEBEA`→`red-100`, `#E3F6E9`→`green-100`, `#FFF6D9`→`yellow-100`; warning icon `#826500`→`yellow-900`. The close is the Figma `Icon button` (Tertiary, 32px, square) with the `cut, cross, close` icon on a `Dark-blue/50` fill, the same in Figma and code.

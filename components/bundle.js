@@ -589,7 +589,7 @@
         "aria-label": p.title || "Confirm", style: { width: mobile ? "100%" : 550, maxWidth: mobile ? 375 : undefined } },
       p.image ? h("div", { className: "uds-dlg__banner", style: { height: mobile ? 200 : 300 } }, typeof p.image === "string" ? h("img", { src: p.image, alt: p.imageAlt || "" }) : p.image) : null,
       h("div", { className: "uds-confirm", style: { padding: mobile ? "28px 20px 20px" : "30px 24px" } },
-        p.onClose ? h(Button, { variant: "tertiary", size: "small", rounded: false, className: "uds-confirm__close", ariaLabel: "Close", onClick: p.onClose, leftIcon: h(Icon, { name: "cut-cross-close", set: "custom", size: 24, color: "currentColor" }) }) : null,
+        p.onClose ? h(Button, { variant: "tertiary", size: "small", rounded: false, className: "uds-confirm__close", ariaLabel: "Close", onClick: p.onClose, leftIcon: "cut-cross-close" }) : null,
         h("div", { className: "uds-confirm__icon", style: { width: circle, height: circle, background: "var(--" + t.bg + ")" } }, h(Icon, { name: p.icon || t.icon, set: p.icon ? (p.iconSet || "filled") : t.set, size: ic, color: t.fg })),
         h("div", { className: "uds-confirm__text", style: { gap: mobile ? 10 : 12 } },
           h("div", { className: "uds-confirm__title", style: { fontSize: mobile ? 18 : 20 } }, p.title || "Message"),
