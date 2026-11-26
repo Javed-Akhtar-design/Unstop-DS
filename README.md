@@ -143,8 +143,8 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - The Tiny icon size (14px) is inferred. The Figma layer reads 24px, which would overflow a 24px button.
   - The Timer animation was not built.
 - **ButtonDock source:** the Figma "Button Dock" set (`node 10905:80962`, 7 variants) and its documentation frame.
-  - The Figma variants are fixed at 80px tall, which cuts the bottom padding on desktop. The documented 24px padding is used here instead, so the desktop dock is 96px.
-  - The "mobile-vertical" Figma variant stacks secondary first, but the doc's key principle says primary on top. The Figma order is the default, and `primaryFirst` switches to the doc's order.
+  - Height is 80px for single-row docks on web and mobile (16px top and bottom). This matches the Figma variants and was confirmed 26 Nov.
+  - Mobile stacks put secondary on top, then primary, as in the Figma variant (confirmed 26 Nov).
   - The top border uses `stroke-primary` (#E2E2E2). The doc mentions #DADCE0.
 - **Chip source:** the "New Chips and Selector" section (`node 10796:11691`) on the Chip ✅ page: Chips (54 variants), Filter-Chip (10) and input-Chip (15), plus the page's own documentation.
   - All colours match tokens exactly. Figma's `color/Text/Tertiary` (#AFAFAF) is `grey-500`, and `Grey/Black` (#121212) is `grey-1300`.

@@ -409,11 +409,11 @@
       row = [dockBtn(pri, "primary", "p", true)];
     } else {
       rowStyle.flexDirection = "column"; rowStyle.alignItems = "stretch";
-      var order = p.primaryFirst ? [[pri, "primary", "p"], [sec, "secondary", "s"], [ter, "tertiary", "t"]]
-                                 : [[sec, "secondary", "s"], [pri, "primary", "p"], [ter, "tertiary", "t"]];
+      var order = [[sec, "secondary", "s"], [pri, "primary", "p"], [ter, "tertiary", "t"]];
       row = order.map(function (o) { return dockBtn(o[0], o[1], o[2], true); });
     }
-    var style = { padding: mobile ? 16 : 24 };
+    // 80px tall for single-row docks on web and mobile: 16px top/bottom around 48px buttons; sides 24px web, 16px mobile.
+    var style = { paddingTop: 16, paddingBottom: 16, paddingLeft: mobile ? 16 : 24, paddingRight: mobile ? 16 : 24 };
     if (p.sticky) { style.position = "sticky"; style.bottom = 0; style.zIndex = 10; }
     if (p.style) for (var k in p.style) style[k] = p.style[k];
     return h("div", { className: cx("uds-dock", mobile ? "uds-dock--mobile" : null, p.className), style: style, role: "group", "aria-label": p.label || "Actions" },

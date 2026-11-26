@@ -143,5 +143,5 @@
 .uds-chip.is-disabled.is-selected.uds-chip--sel-filled{opacity:.4;color:var(--text-white);}
 
 /* ButtonDock */
-.uds-dock{box-sizing:border-box;width:100%;background:var(--surface-white);border-top:0.5px solid var(--stroke-primary);font-family:Inter,system-ui,sans-serif;}
+.uds-dock{box-sizing:border-box;width:100%;background:var(--surface-white);box-shadow:inset 0 0.5px 0 var(--stroke-primary);font-family:Inter,system-ui,sans-serif;}
 .uds-dock__row>span>.uds-btn{flex:1;}

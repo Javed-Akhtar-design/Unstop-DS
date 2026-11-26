@@ -139,8 +139,6 @@ export interface ButtonDockProps {
   primary?: DockAction;
   secondary?: DockAction;
   tertiary?: DockAction;
-  /** mobile-vertical: primary on top (doc principle) instead of Figma's secondary-first order. */
-  primaryFirst?: boolean;
   sticky?: boolean;
   label?: string;
   className?: string;
