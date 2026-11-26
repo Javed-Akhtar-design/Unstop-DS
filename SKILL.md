@@ -79,7 +79,7 @@ Design only with the published library **💊 Unstop Design System**:
 | Popup | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` | Type = Custom · Center Popup · Sidedrawer · Mobile Bottom Drawer · Confirmation popup · Mobile center pop up. Nested size, header/footer and confirmation-type props live on the instance; set them, never detach. |
 | Pop up | `00e4ed8fde529bb0a4e7cee0692ccb7b9e916b3b` | Custom popup. Top bar, Image, Image close (default off), Input, Warning note, Checkbox. Property 1 = Web · Mobile. Body is exposed. |
 | Body | `6e6df121ec762b3ee8900829128a5182ddec0508` | Popup heading block. Head Icon. Close. Align = Center · Left. Type = Web · Mobile. |
-| Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` | Height = 70 · 60. Type = Both Icons · Left Icon · Right Icon · No Icon. Divider. |
+| Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` | Height = 70 · 60. Title 18px SemiBold by default (web and mobile). Type = Both Icons · Left Icon · Right Icon · No Icon. Divider. |
 | Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Type = Icon · Logo. Size = 40 · 32. |
 | Icon button | `b067afca847bef533339c10e861c95fe40e53e71` | The back and close icons in Nav-Header. Comes in through Nav-Header and Left icon; swap the icon, don't rebuild. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |

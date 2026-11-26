@@ -497,7 +497,7 @@
   function NavHeader(props) {
     var p = props || {};
     var mobile = !!p.mobile;
-    var titleSize = p.titleSize || (mobile ? 18 : 20);
+    var titleSize = p.titleSize || 18;
     var left = p.onBack || p.back ? iconBtn("arrow-left", p.backLabel || "Back", p.onBack) : (p.logo || null);
     var right = [];
     if (p.actions) right.push(h("span", { key: "a", className: "uds-nav__actions" }, p.actions));

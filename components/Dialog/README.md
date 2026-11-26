@@ -35,7 +35,7 @@ This mirrors the Figma file: all eight popup variants (Center, Sidedrawer, Mobil
 
 ## NavHeader (Figma `Nav-Header`)
 
-70px desktop, 60px mobile. Types map to props: Both Icons = `back` + `close`, Left Icon = `back`, Right Icon = `close`, No Icon = neither. Left/right icons are 40px tertiary icon Buttons (`arrow-left`, `cut-cross-close`). Title SemiBold `text-primary` 14/16/18/20, subtitle Medium `text-secondary`. `actions` adds extra icon or text buttons before the ✕. Divider is a 1px `stroke-primary` line (`divider={false}` removes it). `logo` replaces the back arrow (Figma `Left icon` Type=Logo).
+70px desktop, 60px mobile. Types map to props: Both Icons = `back` + `close`, Left Icon = `back`, Right Icon = `close`, No Icon = neither. Left/right icons are 40px tertiary icon Buttons (`arrow-left`, `cut-cross-close`). Title SemiBold `text-primary`, **18px by default on web and mobile** (14/16/20 via `titleSize`), subtitle Medium `text-secondary`. `actions` adds extra icon or text buttons before the ✕. Divider is a 1px `stroke-primary` line (`divider={false}` removes it). `logo` replaces the back arrow (Figma `Left icon` Type=Logo).
 
 ## DialogBody (Figma `Body` + `.Pop-up-Heading`)
 

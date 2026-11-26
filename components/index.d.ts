@@ -171,7 +171,7 @@ export interface AIButtonProps {
 }
 export interface NavHeaderProps {
   title: string; subtitle?: string; titleId?: string;
-  /** 14 | 16 | 18 | 20 (default 20 desktop, 18 mobile) */
+  /** 14 | 16 | 18 | 20 (default 18 on web and mobile) */
   titleSize?: 14 | 16 | 18 | 20;
   /** 60px tall instead of 70px */
   mobile?: boolean;
