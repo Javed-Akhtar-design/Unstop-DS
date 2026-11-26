@@ -2,7 +2,7 @@
 
 Unstop's product design system, built step by step from the **💊 Unstop Design System** Figma file. It covers public-facing (marketing) pages, the internal app and dashboard, and the mobile test-taking experience. It is separate from the older org-wide "Unstop Design System" artifact, and the values here come straight from Figma variables.
 
-**Status:** Colours, Button, Chip, the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
+**Status:** Colours, Button, ButtonDock, Chip, the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
 
 ## Colours
 
@@ -85,6 +85,7 @@ Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`.
 | **AvatarGroup** | Overlapping stacks such as team members, applicants or partner companies, with a +N chip. |
 | **AvatarWithText** | An avatar beside a name and a subtext line, for list rows, comment authors, company cards and dropdown options. |
 | **Button** | Pill buttons by default: `primary`, `secondary`, `tertiary`, `text`, `black`, `success` and `danger` (outline, or `solid` for filled). 5 sizes (48 → 24), icons from the library, loading and disabled states. |
+| **ButtonDock** | Footer action bar for dialogs, drawers, wizards and pages. 7 layouts from Figma, from `two` (default) to `three`, `single` and `mobile-vertical`, using large pill buttons. |
 | **Chip** | Compact pills in three types: `choice` (outline or filled selection), `filter` (with counts) and `input` (removable values, 8px corners). Sizes 24 to 48. |
 | **Logo** | The Unstop `wordmark` (default), `mark` ("un" disc) and `pro`, in `tone: "brand"` (dark-blue-700) or `"white"`. SVG files are under **Assets › Logos**. |
 | **Icon** | 746 icons from Figma's Icons page in five sets: `stroked` (default), `filled`, `custom`, `duotone` (two tones: `color` + `duoColor`) and `social`. Coloured with tokens, e.g. `h(Icon, { name: "home", color: "icon-blue" })`. Browse them in the Icon preview. |
@@ -141,6 +142,10 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - Solid success and danger are additions.
   - The Tiny icon size (14px) is inferred. The Figma layer reads 24px, which would overflow a 24px button.
   - The Timer animation was not built.
+- **ButtonDock source:** the Figma "Button Dock" set (`node 10905:80962`, 7 variants) and its documentation frame.
+  - The Figma variants are fixed at 80px tall, which cuts the bottom padding on desktop. The documented 24px padding is used here instead, so the desktop dock is 96px.
+  - The "mobile-vertical" Figma variant stacks secondary first, but the doc's key principle says primary on top. The Figma order is the default, and `primaryFirst` switches to the doc's order.
+  - The top border uses `stroke-primary` (#E2E2E2). The doc mentions #DADCE0.
 - **Chip source:** the "New Chips and Selector" section (`node 10796:11691`) on the Chip ✅ page: Chips (54 variants), Filter-Chip (10) and input-Chip (15), plus the page's own documentation.
   - All colours match tokens exactly. Figma's `color/Text/Tertiary` (#AFAFAF) is `grey-500`, and `Grey/Black` (#121212) is `grey-1300`.
   - The count and ✕ colour on filled selected chips (`grey-300`) is an assumption, because Figma shows no filled chip with those.

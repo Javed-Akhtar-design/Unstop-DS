@@ -132,3 +132,17 @@ export interface ChipProps {
   className?: string;
   style?: object;
 }
+
+export type DockAction = { label: string } & Omit<ButtonProps, "children">;
+export interface ButtonDockProps {
+  layout?: "two" | "two-between" | "two-right" | "three" | "single" | "mobile-horizontal" | "mobile-vertical";
+  primary?: DockAction;
+  secondary?: DockAction;
+  tertiary?: DockAction;
+  /** mobile-vertical: primary on top (doc principle) instead of Figma's secondary-first order. */
+  primaryFirst?: boolean;
+  sticky?: boolean;
+  label?: string;
+  className?: string;
+  style?: object;
+}

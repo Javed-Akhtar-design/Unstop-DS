@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"}]} */
+/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"}]} */
 (function () {
   var h = window.React.createElement;
 
@@ -376,6 +376,50 @@
     }, kids);
   }
 
+  /**
+   * ButtonDock — Figma "Button Dock" (node 10905:80962): footer action bar for dialogs, drawers, wizards and pages.
+   */
+  var DOCK_LAYOUTS = ["two", "two-between", "two-right", "three", "single", "mobile-horizontal", "mobile-vertical"];
+  function dockBtn(a, variant, key, fill) {
+    if (!a) return null;
+    var bp = {}; for (var k in a) if (k !== "label") bp[k] = a[k];
+    if (!bp.variant) bp.variant = variant;
+    if (!bp.size) bp.size = "large";
+    if (fill) bp.fullWidth = true;
+    bp.key = key;
+    return h(Button, bp, a.label);
+  }
+  function ButtonDock(props) {
+    var p = props || {};
+    var layout = DOCK_LAYOUTS.indexOf(p.layout) >= 0 ? p.layout : "two";
+    var mobile = layout.indexOf("mobile") === 0;
+    var pri = p.primary, sec = p.secondary, ter = p.tertiary;
+    var row, rowStyle = { display: "flex", alignItems: "center", gap: 8, width: "100%" };
+    if (layout === "two" || layout === "mobile-horizontal") {
+      row = [h("span", { key: "s", style: { flex: 1, display: "flex" } }, dockBtn(sec, "secondary", "s", true)),
+             h("span", { key: "p", style: { flex: 1, display: "flex" } }, dockBtn(pri, "primary", "p", true))];
+    } else if (layout === "two-between") {
+      rowStyle.justifyContent = "space-between"; row = [dockBtn(sec, "secondary", "s"), dockBtn(pri, "primary", "p")];
+    } else if (layout === "two-right") {
+      rowStyle.justifyContent = "flex-end"; row = [dockBtn(ter || sec, ter ? "tertiary" : "secondary", "t"), dockBtn(pri, "primary", "p")];
+    } else if (layout === "three") {
+      rowStyle.justifyContent = "space-between"; rowStyle.gap = 20;
+      row = [dockBtn(ter, "tertiary", "t"), h("span", { key: "g", style: { display: "flex", gap: 8 } }, dockBtn(sec, "secondary", "s"), dockBtn(pri, "primary", "p"))];
+    } else if (layout === "single") {
+      row = [dockBtn(pri, "primary", "p", true)];
+    } else {
+      rowStyle.flexDirection = "column"; rowStyle.alignItems = "stretch";
+      var order = p.primaryFirst ? [[pri, "primary", "p"], [sec, "secondary", "s"], [ter, "tertiary", "t"]]
+                                 : [[sec, "secondary", "s"], [pri, "primary", "p"], [ter, "tertiary", "t"]];
+      row = order.map(function (o) { return dockBtn(o[0], o[1], o[2], true); });
+    }
+    var style = { padding: mobile ? 16 : 24 };
+    if (p.sticky) { style.position = "sticky"; style.bottom = 0; style.zIndex = 10; }
+    if (p.style) for (var k in p.style) style[k] = p.style[k];
+    return h("div", { className: cx("uds-dock", mobile ? "uds-dock--mobile" : null, p.className), style: style, role: "group", "aria-label": p.label || "Actions" },
+      h("div", { className: "uds-dock__row", style: rowStyle }, row));
+  }
+
   window.UnstopFigmaDS = {
     Avatar: Avatar,
     AvatarGroup: AvatarGroup,
@@ -385,6 +429,7 @@
     Logo: Logo,
     Button: Button,
     Chip: Chip,
+    ButtonDock: ButtonDock,
     iconNames: iconNames,
     iconSets: Object.keys(ICONS),
     avatarSizes: SIZE_LIST.slice(),

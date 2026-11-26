@@ -1,6 +1,6 @@
 ---
 name: unstop-ds
-description: Unstop's design system (colours, buttons, chips, avatars, breadcrumb, 746 icons, logo). Use when asked to "use unstop-ds" for Unstop mockups, or when the message contains "unstop-figma-mode" to design in Figma with approved library components only.
+description: Unstop's design system (colours, buttons, button dock, chips, avatars, breadcrumb, 746 icons, logo). Use when asked to "use unstop-ds" for Unstop mockups, or when the message contains "unstop-figma-mode" to design in Figma with approved library components only.
 ---
 
 # Unstop design system (unstop-ds)
@@ -41,7 +41,7 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
 
 1. **Start from the template.** Copy `templates/mockup.html`. For a single standalone file, inline `tokens.css`, `components/bundle.css` and `components/bundle.js` into it instead of linking them. React 18.3.1 loads from jsDelivr.
 2. **Find the components.** They are on `window.UnstopFigmaDS`:
-   - `Button`, `Chip`, `Icon`, `Logo`
+   - `Button`, `ButtonDock`, `Chip`, `Icon`, `Logo`
    - `Avatar`, `AvatarGroup`, `AvatarWithText`
    - `Breadcrumb`
 3. **Build only with these components and tokens.** If something isn't in the system, build it from tokens and existing pieces. Tell the user it's not a system component.
@@ -70,6 +70,7 @@ Design only with the published library **💊 Unstop Design System**:
 | Component | Set key | Main properties |
 |---|---|---|
 | Buttons | `12a883303373581656f6b75d686b60ea9e1dbee4` | Type = Primary · Secondary · Tertiary · Text · Primary-Black · Success · Danger. Icon = No Icon · Left Icon · Right Icon. State. Size = Large · Medium · Small · Extra Small · Tiny. Rounded. Text. |
+| Button Dock | `3856a0267c8019f45e96d0303b5260ee532948a5` | Type = Two CTAs · Two CTAs Space Between · Right Aligned Two CTAs · Three CTAs · Single CTA · Mobile -horizontal-Buttons · Mobile -Vertical-Buttons. Use it for every dialog, drawer or wizard footer. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
 | Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
 | input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |
