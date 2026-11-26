@@ -104,6 +104,8 @@ export interface ButtonProps {
   type?: "button" | "submit" | "reset";
   ariaLabel?: string;
   title?: string;
+  /** Timer overlay + "(NN)" after the label; self-running when remaining is omitted. */
+  countdown?: { seconds: number; remaining?: number; onDone?: () => void };
   /** Force a visual state for specs/previews. */
   state?: "default" | "hover" | "pressed";
   onClick?: (e: unknown) => void;
@@ -143,4 +145,27 @@ export interface ButtonDockProps {
   label?: string;
   className?: string;
   style?: object;
+}
+
+export interface SplitButtonProps {
+  children?: unknown; label?: string;
+  variant?: "primary" | "secondary";
+  size?: "large" | "medium" | "small" | "xsmall" | "tiny";
+  rounded?: boolean; disabled?: boolean;
+  onClick?: (e: unknown) => void;
+  /** Second-half icon (library name). Default "arrow-down-drop". */
+  icon?: string; onIconClick?: (e: unknown) => void; iconLabel?: string;
+  leftIcon?: string | unknown;
+  /** Force a hover look for specs/previews. */
+  state?: "label-hover" | "icon-hover";
+}
+export interface AIButtonProps {
+  children?: unknown; label?: string;
+  tone?: "light" | "dark";
+  size?: 32 | 40 | 48;
+  disabled?: boolean;
+  /** Highlight sweep; default true (off under reduced motion). */
+  shine?: boolean;
+  onClick?: (e: unknown) => void;
+  state?: "hover";
 }

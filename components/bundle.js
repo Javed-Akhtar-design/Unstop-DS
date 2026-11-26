@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"}]} */
+/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"},{"name":"SplitButton"},{"name":"AIButton"}]} */
 (function () {
   var h = window.React.createElement;
 
@@ -300,6 +300,20 @@
   }
   function Button(props) {
     var p = props || {};
+    // countdown ticker (hooks always run, in the same order)
+    var R = window.React;
+    var cdSecs = p.countdown ? Math.max(0, Math.round(p.countdown.seconds || 0)) : 0;
+    var cdState = R.useState(0), cdElapsed = cdState[0], setCdElapsed = cdState[1];
+    var cdAuto = !!p.countdown && p.countdown.remaining == null;
+    R.useEffect(function () {
+      if (!cdAuto) return undefined;
+      var start = Date.now(); setCdElapsed(0);
+      var id = setInterval(function () {
+        var e = Math.floor((Date.now() - start) / 1000);
+        setCdElapsed(e); if (e >= cdSecs) clearInterval(id);
+      }, 250);
+      return function () { clearInterval(id); };
+    }, [cdAuto, cdSecs]);
     var variant = BTN_VARIANTS.indexOf(p.variant) >= 0 ? p.variant : "primary";
     var sizeKey = BTN_SIZES[p.size] ? p.size : (BTN_ALIASES[p.size] || "large");
     var sz = BTN_SIZES[sizeKey];
@@ -327,6 +341,15 @@
       label ? h("span", { key: "l", className: "uds-btn__label" }, label) : null,
       btnIcon(right, sz.icon) && h("span", { key: "ri", className: "uds-btn__icon" }, btnIcon(right, sz.icon)),
       loading ? h("span", { key: "sp", className: "uds-btn__loader" }, Spinner(sz.loader)) : null];
+    if (p.countdown) {
+      var secs = cdSecs;
+      var left = p.countdown.remaining != null ? p.countdown.remaining : Math.max(0, secs - cdElapsed);
+      var dark = variant === "secondary" || variant === "tertiary" || variant === "text" || ((variant === "success" || variant === "danger") && !solid);
+      inner.splice(inner.length - 1, 0, h("span", { key: "cd", className: "uds-btn__count" }, "(" + (left < 10 ? "0" : "") + left + ")"));
+      inner.unshift(h("span", { key: "ov", className: "uds-btn__timer uds-btn__timer--" + (dark ? "dark" : "light"),
+        style: p.countdown.remaining != null ? { transform: "scaleX(" + (secs ? left / secs : 0) + ")" } : { animationDuration: secs + "s" },
+        onAnimationEnd: p.countdown.onDone }));
+    }
     var tag = p.href && !disabled ? "a" : "button";
     var attrs = { className: cls, style: style, onClick: disabled || loading ? undefined : p.onClick,
       "aria-busy": loading || undefined, "aria-label": iconOnly ? (p.ariaLabel || p.title || (typeof left === "string" ? left : "button")) : p.ariaLabel, title: p.title };
@@ -420,6 +443,48 @@
       h("div", { className: "uds-dock__row", style: rowStyle }, row));
   }
 
+  /**
+   * SplitButton — Figma "Split Button" (node 1093:1889): label action + square icon action in one pill.
+   */
+  function SplitButton(props) {
+    var p = props || {};
+    var variant = p.variant === "secondary" ? "secondary" : "primary";
+    var sizeKey = BTN_SIZES[p.size] ? p.size : (BTN_ALIASES[p.size] || "large");
+    var sz = BTN_SIZES[sizeKey];
+    var rounded = p.rounded !== false;
+    var r = rounded ? 9999 : sz.square;
+    var disabled = !!p.disabled;
+    return h("span", { className: cx("uds-split", "uds-split--" + variant, disabled ? "is-disabled" : null, p.className), role: "group",
+      style: { borderRadius: r, height: sz.h } },
+      h(Button, { variant: variant, size: sizeKey, rounded: false, disabled: disabled, onClick: p.onClick, leftIcon: p.leftIcon,
+        state: p.state === "label-hover" ? "hover" : undefined, className: "uds-split__label",
+        style: { borderRadius: 0, paddingLeft: sz.pad, paddingRight: sz.padOther } }, p.children || p.label),
+      h(Button, { variant: variant, size: sizeKey, rounded: false, disabled: disabled, onClick: p.onIconClick, leftIcon: p.icon || "arrow-down-drop",
+        ariaLabel: p.iconLabel || "More options", state: p.state === "icon-hover" ? "hover" : undefined, className: "uds-split__icon",
+        style: { borderRadius: 0 } }));
+  }
+
+  /**
+   * AIButton — Figma "AI Button" (node 10819:3156): gradient pill for AI-powered actions, with the Highlight shine.
+   */
+  var AI_SIZES = { 32: 8, 40: 12, 48: 16 };
+  var aiSeq = 0;
+  function AIButton(props) {
+    var p = props || {};
+    var size = AI_SIZES[p.size] ? Number(p.size) : 40;
+    var tone = p.tone === "dark" ? "dark" : "light";
+    var disabled = !!p.disabled;
+    var gid = "uds-ai-g" + (++aiSeq);
+    var ic = ICONS.custom["user-star-ai-gen"];
+    var useGrad = tone === "light" || disabled;
+    var body = ic ? (useGrad ? '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6548ee"/><stop offset="1" stop-color="#e9407a"/></linearGradient></defs>' + ic.b.replace(/currentColor/g, "url(#" + gid + ")") : ic.b) : "";
+    var icon = h("svg", { className: "uds-ai__icon", width: 18, height: 18, viewBox: (ic && ic.v) || "0 0 24 24", fill: "none", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: body } });
+    return h("button", { type: "button", disabled: disabled, onClick: disabled ? undefined : p.onClick,
+      className: cx("uds-ai", "uds-ai--" + tone, p.shine === false ? null : "uds-ai--shine", p.state === "hover" ? "is-hover" : null, p.className),
+      style: { height: size, paddingLeft: AI_SIZES[size], paddingRight: AI_SIZES[size] } },
+      icon, h("span", { className: "uds-ai__label" }, p.children || p.label || "Ask AI"));
+  }
+
   window.UnstopFigmaDS = {
     Avatar: Avatar,
     AvatarGroup: AvatarGroup,
@@ -430,6 +495,8 @@
     Button: Button,
     Chip: Chip,
     ButtonDock: ButtonDock,
+    SplitButton: SplitButton,
+    AIButton: AIButton,
     iconNames: iconNames,
     iconSets: Object.keys(ICONS),
     avatarSizes: SIZE_LIST.slice(),

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · AIButton</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif}h4{margin:14px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.c{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.c small{font-size:10px;color:var(--text-secondary)}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,A=D.AIButton,B=D.Button;
+function C(t,el){return h("span",{className:"c"},el,h("small",null,t));}
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"AI Button · light / dark · default, hover, disabled (shine runs on default)"),
+ h("div",{className:"row"},C("light",h(A,{},"Source Talents")),C("light hover",h(A,{state:"hover"},"Source Talents")),C("light disabled",h(A,{disabled:true},"Source Talents")),
+  C("dark",h(A,{tone:"dark"},"Source Talents")),C("dark hover",h(A,{tone:"dark",state:"hover"},"Source Talents")),C("dark disabled",h(A,{tone:"dark",disabled:true},"Source Talents"))),
+ h("h4",null,"Sizes 32 · 40 · 48"),
+ h("div",{className:"row"},[32,40,48].map(function(z){return h(A,{key:z,size:z,tone:"dark"},"Generate with AI");}),[32,40,48].map(function(z){return h(A,{key:"l"+z,size:z},"Generate with AI");})),
+ h("h4",null,"Button countdown (Figma Timer) · 10s, loops via key"),
+ h("div",{className:"row"},
+  h(B,{key:Date.now(),variant:"black",countdown:{seconds:10}},"Resend OTP"),
+  h(B,{variant:"primary",countdown:{seconds:10,remaining:3}},"Next question"),
+  h(B,{variant:"secondary",countdown:{seconds:10,remaining:6}},"Skip"))
+));
+</script></body></html>

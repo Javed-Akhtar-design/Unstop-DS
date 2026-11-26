@@ -145,3 +145,39 @@
 /* ButtonDock */
 .uds-dock{box-sizing:border-box;width:100%;background:var(--surface-white);box-shadow:inset 0 0.5px 0 var(--stroke-primary);font-family:Inter,system-ui,sans-serif;}
 .uds-dock__row>span>.uds-btn{flex:1;}
+
+/* Button countdown (Figma Timer) */
+.uds-btn__timer{position:absolute;inset:0;border-radius:inherit;transform-origin:left center;pointer-events:none;}
+.uds-btn__timer--light{background:var(--alpha-light-300);}
+.uds-btn__timer--dark{background:var(--alpha-dark-200);}
+.uds-btn__timer[style*="animation-duration"]{animation-name:uds-countdown;animation-timing-function:linear;animation-fill-mode:forwards;}
+@keyframes uds-countdown{from{transform:scaleX(1);}to{transform:scaleX(0);}}
+.uds-btn__count{font-variant-numeric:tabular-nums;}
+.uds-btn{overflow:hidden;}
+/* SplitButton */
+.uds-split{display:inline-flex;align-items:stretch;overflow:hidden;vertical-align:middle;}
+.uds-split--primary{gap:1px;background:var(--surface-white);}
+.uds-split--secondary{border:1px solid var(--stroke-secondary);box-sizing:border-box;}
+.uds-split--secondary .uds-btn{border:0;height:100% !important;}
+.uds-split--secondary .uds-split__icon{border-left:1px solid var(--stroke-primary);}
+.uds-split__icon{padding:0 !important;}
+/* AIButton */
+.uds-ai{position:relative;display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;border:0.5px solid transparent;border-radius:9999px;overflow:hidden;font:500 12px/1.3 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;vertical-align:middle;}
+.uds-ai:focus-visible{outline:2px solid var(--stroke-blue);outline-offset:2px;}
+.uds-ai__icon,.uds-ai__label{position:relative;z-index:1;}
+.uds-ai__icon{flex-shrink:0;}
+/* light: white with a 6% brand-gradient tint (Figma) */
+.uds-ai--light{color:var(--text-primary);background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)) padding-box,linear-gradient(135deg,var(--purple-700),var(--pink-700)) padding-box;}
+/* light hover: system tint + Figma's 0.5px gradient hairline */
+.uds-ai--light:hover:not(:disabled),.uds-ai--light.is-hover{background:linear-gradient(var(--alpha-dark-100),var(--alpha-dark-100)) padding-box,linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)) padding-box,linear-gradient(135deg,var(--purple-700),var(--pink-700)) padding-box,linear-gradient(135deg,var(--purple-700),var(--pink-700)) border-box;}
+/* dark: full gradient, white text and icon */
+.uds-ai--dark{color:var(--text-white);background:linear-gradient(135deg,var(--purple-700),var(--pink-700)) border-box;}
+.uds-ai--dark .uds-ai__icon{color:var(--icon-white);}
+.uds-ai--dark:hover:not(:disabled),.uds-ai--dark.is-hover{background:linear-gradient(var(--alpha-dark-200),var(--alpha-dark-200)) border-box,linear-gradient(135deg,var(--purple-700),var(--pink-700)) border-box;}
+/* disabled (Figma): grey-50 fill, gradient hairline, grey text, faded icon */
+.uds-ai:disabled{cursor:not-allowed;color:var(--grey-500);background:linear-gradient(var(--grey-50),var(--grey-50)) padding-box,linear-gradient(135deg,var(--purple-700),var(--pink-700)) border-box;}
+.uds-ai:disabled .uds-ai__icon{opacity:.4;}
+/* Highlight: a soft white shine sweeping across every ~3s (Figma Smart Animate, 2s) */
+.uds-ai--shine:not(:disabled):not(:hover):not(.is-hover)::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-40px;width:16px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));filter:blur(6px);transform:rotate(22deg);animation:uds-ai-shine 3s ease-in-out infinite;pointer-events:none;}
+@keyframes uds-ai-shine{0%{left:-40px;}66%,100%{left:calc(100% + 40px);}}
+@media (prefers-reduced-motion:reduce){.uds-ai--shine::after{animation:none !important;display:none;}}
