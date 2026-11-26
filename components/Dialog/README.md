@@ -1,0 +1,36 @@
+# Dialog, NavHeader, DialogBody
+
+Figma: **Side Drawer & Popup** page — `Popup` (2001:8445), `Nav-Header` (10922:82362), `Body` (10898:79171), `Pop up` (10922:82513), `Left icon` (11969:88168). The dot-named sets (`.Sidedrawer`, `.Popup(Center)`, `.Header`, `.Footer`, `.H-Right-btns`, `.Label`, `.Pop-up-Heading`) are internals; their properties are exposed here as props instead of separate components.
+
+## Dialog (Figma `Popup`)
+
+| Figma Type | `variant` | Sizes | Shape |
+|---|---|---|---|
+| Center Popup | `center` | 550 · 720 · 1150 | radius 16, shadow `0 4px 12px rgba(0,0,0,.08)` |
+| Sidedrawer | `drawer` | 550 · 850 · 1150 | full height, right edge, square |
+| Mobile Bottom Drawer | `sheet` | 375 (full width) | radius 16 16 0 0, bottom |
+| Mobile center pop up | `mobile-center` | 343 | radius 16 |
+| Custom | any + `banner` | — | image area (240 desktop) above the header |
+
+Structure: optional `banner` → `NavHeader` (`header` props, or `false`) → scrolling body (padding 20 desktop, 16 mobile, gap 10) → `ButtonDock` (`footer` props). Desktop default dock layout is `two`; use `two-between` for drawers and filters. Mobile variants default to `mobile-horizontal`.
+
+Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-700` (50% black). Pass `inline` to render the panel without the overlay.
+
+```jsx
+<Dialog variant="drawer" size={550} header={{ title: "Filters", subtitle: "12 selected", back: true }}
+  onClose={close} footer={{ layout: "two-between", secondary: { label: "Clear all" }, primary: { label: "Apply" } }}>
+  …fields…
+</Dialog>
+```
+
+## NavHeader (Figma `Nav-Header`)
+
+70px desktop, 60px mobile. Types map to props: Both Icons = `back` + `close`, Left Icon = `back`, Right Icon = `close`, No Icon = neither. Left/right icons are 40px tertiary icon Buttons (`arrow-left`, `cut-cross-close`). Title SemiBold `text-primary` 14/16/18/20, subtitle Medium `text-secondary`. `actions` adds extra icon or text buttons before the ✕. Divider is a 1px `stroke-primary` line (`divider={false}` removes it). `logo` replaces the back arrow (Figma `Left icon` Type=Logo).
+
+## DialogBody (Figma `Body` + `.Pop-up-Heading`)
+
+Head icon (37px web / 32px mobile, `red-700` by default), heading Bold 140% at 32 web / 20 mobile, description Medium `text-secondary` 14 / 12. `align` center or left. Use inside a Dialog with `bodyPadding={0}`.
+
+## Notes
+- The **Input** component isn't in the library yet; previews use a token-styled placeholder field.
+- Banner fill `#7AB5F9` → `blue-400` (nearest).

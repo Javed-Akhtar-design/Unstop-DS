@@ -169,3 +169,66 @@ export interface AIButtonProps {
   onClick?: (e: unknown) => void;
   state?: "hover";
 }
+export interface NavHeaderProps {
+  title: string; subtitle?: string; titleId?: string;
+  /** 14 | 16 | 18 | 20 (default 20 desktop, 18 mobile) */
+  titleSize?: 14 | 16 | 18 | 20;
+  /** 60px tall instead of 70px */
+  mobile?: boolean;
+  /** Left arrow icon button */
+  back?: boolean; onBack?: (e: unknown) => void; backLabel?: string;
+  /** Left logo/avatar instead of the back arrow (Figma "Left icon" Type=Logo) */
+  logo?: unknown;
+  /** Right ✕ icon button */
+  close?: boolean; onClose?: (e: unknown) => void; closeLabel?: string;
+  /** Extra right-side icon or text buttons (Figma ".H-Right-btns") */
+  actions?: unknown;
+  /** Bottom 1px stroke-primary divider; default true */
+  divider?: boolean;
+}
+export interface DialogProps {
+  children?: unknown;
+  /** center = Center Popup, drawer = Sidedrawer, sheet = Mobile Bottom Drawer, mobile-center = Mobile center pop up */
+  variant?: "center" | "drawer" | "sheet" | "mobile-center";
+  /** center: 550 | 720 | 1150, drawer: 550 | 850 | 1150 */
+  size?: 550 | 720 | 850 | 1150;
+  open?: boolean; onClose?: (e: unknown) => void;
+  /** Backdrop click closes; default true */
+  dismissible?: boolean;
+  title?: string;
+  /** NavHeader props, or false for no header */
+  header?: Partial<NavHeaderProps> | false;
+  /** ButtonDock props (layout defaults to "two", or "mobile-horizontal" on mobile variants) */
+  footer?: Record<string, unknown>;
+  /** Image/area above the header (240px desktop, 160px mobile) */
+  banner?: unknown; bannerHeight?: number; bannerAlt?: string;
+  bodyPadding?: number | string; height?: number | string;
+  /** Render the panel in the page flow with no backdrop (docs, previews) */
+  inline?: boolean;
+}
+export interface DialogBodyProps {
+  title?: string; description?: unknown; children?: unknown;
+  /** Icon name (custom set by default, red-700), a node, or false */
+  icon?: string | unknown | false; iconSet?: string; iconColor?: string;
+  align?: "center" | "left";
+  /** heading 20 instead of 32, tighter padding */
+  mobile?: boolean;
+  titleSize?: 18 | 20 | 24 | 32;
+}
+export interface ConfirmDialogProps {
+  tone?: "info" | "error" | "success" | "warning";
+  title: string; description?: unknown;
+  /** Coloured line with an info icon under the description */
+  highlight?: string;
+  /** Image area above (300px desktop / 200px mobile) */
+  image?: unknown; imageAlt?: string;
+  /** Override the tone icon */
+  icon?: string; iconSet?: string;
+  /** Button props; primary gets the tone's variant (error → danger solid, success → success solid) */
+  primary?: Record<string, unknown>; secondary?: Record<string, unknown>;
+  layout?: string;
+  mobile?: boolean;
+  open?: boolean; onClose?: (e: unknown) => void; dismissible?: boolean; inline?: boolean;
+  /** Extra content such as a text field */
+  children?: unknown;
+}

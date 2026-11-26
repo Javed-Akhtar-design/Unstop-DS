@@ -1,0 +1,21 @@
+# ConfirmDialog
+
+Figma: `Popup` Type=Confirmation popup (and the nested `.Confirmaton Popup.`). Use for confirmations, destructive actions, success and warnings.
+
+| `tone` | Icon | Icon colour | Circle | Primary button |
+|---|---|---|---|---|
+| `info` | info (filled) | `blue-700` | `blue-100` | primary |
+| `error` | delete (filled) | `red-700` | `red-100` | danger solid |
+| `success` | check | `green-700` | `green-100` | success solid |
+| `warning` | warning (filled) | `yellow-900` | `yellow-100` | primary |
+
+Desktop 550 wide: padding 30/24, 60px circle with a 36px icon, title 20 Bold, description 14 Medium `text-secondary`, optional `highlight` line (16px icon + 14 Medium in the tone colour), optional `children` (e.g. a text field), Two-CTA dock. The ✕ is a 32px `dark-blue-50` square at top-right (hover `alpha-dark-100`). `image` adds a 300px image on top.
+
+Mobile (`mobile`): 375 wide, top radius only, padding 28/20/20, 48px circle with a 30px icon, title 18, description 12, horizontal mobile dock.
+
+```jsx
+<ConfirmDialog tone="error" title="Delete this assessment?" description="This can't be undone."
+  onClose={close} secondary={{ label: "Cancel" }} primary={{ label: "Delete", onClick: del }} />
+```
+
+Nearest-token matches: circle fills `#E5F1FC`→`blue-100`, `#FBEBEA`→`red-100`, `#E3F6E9`→`green-100`, `#FFF6D9`→`yellow-100`; warning icon `#826500`→`yellow-900`. The Figma close icon "cut" isn't in the exported icon set, so it uses `cut-cross-close`.

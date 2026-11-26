@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Dialog</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-grey);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:20px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.fld{display:flex;flex-direction:column;gap:6px}.fld b{font-size:14px;font-weight:600}.fld i{height:44px;border:1px solid var(--stroke-primary);border-radius:8px;display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--grey-500);background:var(--surface-white)}
+.navs>*{width:550px;margin-bottom:8px;border-radius:8px;overflow:hidden}
+.ban{width:100%;height:100%;background:linear-gradient(135deg,var(--blue-400),var(--purple-500))}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,useState=React.useState;
+function Field(l,ph){return h("label",{className:"fld",key:l},h("b",null,l),h("i",null,ph||"Placeholder text"));}
+function Fields(n){var a=[];for(var i=0;i<n;i++)a.push(Field(["Full name","Email","College","Graduation year","Phone"][i%5]));return a;}
+function Live(){
+  var s=useState(null),open=s[0],set=s[1];var close=function(){set(null);};
+  var B=function(k,t){return h(D.Button,{key:k,variant:"secondary",size:"medium",onClick:function(){set(k);}},t);};
+  return h("div",null,h("h4",null,"Live · opens over the page with the backdrop (Esc or outside-click closes)"),
+    h("div",{className:"row"},B("center","Center popup"),B("drawer","Side drawer"),B("sheet","Mobile bottom sheet"),B("confirm","Delete confirmation")),
+    open==="center"?h(D.Dialog,{title:"Edit profile",onClose:close,footer:{primary:{label:"Save changes",onClick:close},secondary:{label:"Cancel",onClick:close}}},Fields(3)):null,
+    open==="drawer"?h(D.Dialog,{variant:"drawer",size:550,header:{title:"Filters",subtitle:"Narrow down opportunities",onBack:close},onClose:close,footer:{layout:"two-between",secondary:{label:"Clear all"},primary:{label:"Apply",onClick:close}}},Fields(5)):null,
+    open==="sheet"?h(D.Dialog,{variant:"sheet",title:"Share",onClose:close,footer:{secondary:{label:"Cancel",onClick:close},primary:{label:"Copy link",onClick:close}}},Fields(1)):null,
+    open==="confirm"?h(D.ConfirmDialog,{tone:"error",title:"Delete this assessment?",description:"All submissions and scores will be removed. This can't be undone.",onClose:close,primary:{label:"Delete",onClick:close},secondary:{label:"Cancel",onClick:close}}):null);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"NavHeader · desktop 70px: both icons · left only · right only · none · with actions"),
+ h("div",{className:"navs"},
+  h(D.NavHeader,{title:"Section heading",subtitle:"Section info, can be a one-liner",back:true,close:true}),
+  h(D.NavHeader,{title:"Section heading",back:true}),
+  h(D.NavHeader,{title:"Section heading",close:true}),
+  h(D.NavHeader,{title:"Section heading"}),
+  h(D.NavHeader,{title:"Candidates",close:true,actions:[h(D.Button,{key:1,variant:"tertiary",size:"medium",leftIcon:"add",ariaLabel:"Add"}),h(D.Button,{key:2,variant:"tertiary",size:"medium",leftIcon:"3-dot-vertical",ariaLabel:"More"})]})),
+ h("div",{style:{width:375,borderRadius:8,overflow:"hidden"}},h(D.NavHeader,{mobile:true,title:"Section heading",subtitle:"Mobile · 60px",back:true,close:true})),
+ h("h4",null,"Center popup · 550 (also 720 · 1150)"),
+ h(D.Dialog,{inline:true,size:550,header:{title:"Section heading",back:true,close:true},footer:{layout:"two-between",secondary:{label:"Close"},primary:{label:"Button",leftIcon:"add"}}},Fields(3)),
+ h("h4",null,"Side drawer · 550 (also 850 · 1150) — full height on the right; shown here at 420px tall"),
+ h(D.Dialog,{inline:true,variant:"drawer",size:550,height:420,header:{title:"Filters",subtitle:"12 selected",back:true,close:true},footer:{layout:"two-between",secondary:{label:"Clear all"},primary:{label:"Apply"}}},Fields(4)),
+ h("h4",null,"Mobile · bottom drawer (375) and center popup (343)"),
+ h("div",{className:"row"},
+  h("div",{style:{width:375}},h(D.Dialog,{inline:true,variant:"sheet",header:{title:"Section heading",subtitle:"Section info",back:true,close:true},footer:{secondary:{label:"Close"},primary:{label:"Button"}}},Fields(2))),
+  h("div",{style:{width:343}},h(D.Dialog,{inline:true,variant:"mobile-center",header:false,bodyPadding:0,footer:{secondary:{label:"Close"},primary:{label:"Button"}}},
+    h(D.DialogBody,{mobile:true,icon:"error-alert",title:"Leave this test?",description:"Your answers so far are saved, but the timer keeps running."})))),
+ h("h4",null,"Custom popup · banner + top bar + body + field + dock"),
+ h(D.Dialog,{inline:true,size:550,banner:h("div",{className:"ban"}),header:{title:"Invite to round 2",close:true},bodyPadding:0,footer:{secondary:{label:"Close"},primary:{label:"Send invite"}}},
+  h(D.DialogBody,{title:"Assessment with multiple links",description:"Create multiple links with different settings for each group of candidates."}),
+  h("div",{style:{padding:"0 24px 24px"}},Field("Link name","e.g. Campus drive"))),
+ h(Live)
+));
+</script></body></html>
