@@ -10,11 +10,11 @@ Figma: **Side Drawer & Popup** page — `Popup` (2001:8445), `Nav-Header` (10922
 | Sidedrawer | `drawer` | 550 · 850 · 1150 | full height, right edge, square |
 | Mobile Bottom Drawer | `sheet` | 375 (full width) | radius 16 16 0 0, bottom |
 | Mobile center pop up | `mobile-center` | 343 | radius 16 |
-| Custom | any + `banner` | — | image area (240 desktop) above the header |
+| Custom | any + `banner` | — | image area (240 desktop) under the top bar, or at the very top with `header={false}` |
 
-Structure: optional `banner` → `NavHeader` (`header` props, or `false`) → scrolling body (padding 20 desktop, 16 mobile, gap 10) → `ButtonDock` (`footer` props). Desktop default dock layout is `two`; use `two-between` for drawers and filters. Mobile variants default to `mobile-horizontal`.
+Structure (same order as Figma's Pop up): `NavHeader` (`header` props, or `false`) → optional `banner` → scrolling body (padding 20 desktop, 16 mobile, gap 10) → `ButtonDock` (`footer` props). Desktop default dock layout is `two`; use `two-between` for drawers and filters. Mobile variants default to `mobile-horizontal`.
 
-Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-800` (60% black). Pass `inline` to render the panel without the overlay.
+**One ✕, always top right.** With a header, the ✕ is the header's. With `header={false}`, passing `onClose` puts a single small Icon button ✕ at the panel's top-right corner: white and round over a `banner`, square on `dark-blue-50` otherwise. The banner never gets its own ✕ while a header is showing. Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-800` (60% black). Pass `inline` to render the panel without the overlay.
 
 ```jsx
 <Dialog variant="drawer" size={550} header={{ title: "Filters", subtitle: "12 selected", back: true }}

@@ -558,8 +558,9 @@
       "aria-labelledby": header ? ids + "-t" : undefined, "aria-label": header ? undefined : (p.title || "Dialog"),
       style: Object.assign({ width: width, maxWidth: variant === "sheet" ? 480 : (variant === "mobile-center" ? 343 : undefined), height: p.height }, p.style || {})
     },
-      p.banner ? h("div", { className: "uds-dlg__banner", style: { height: p.bannerHeight || (mobile ? 160 : 240) } }, typeof p.banner === "string" ? h("img", { src: p.banner, alt: p.bannerAlt || "" }) : p.banner) : null,
+      !header && p.onClose && p.close !== false ? h(Button, { variant: "tertiary", size: "small", rounded: !!p.banner, className: "uds-dlg__close" + (p.banner ? "" : " uds-dlg__close--flat"), ariaLabel: "Close", onClick: p.onClose, leftIcon: "cut-cross-close" }) : null,
       header,
+      p.banner ? h("div", { className: "uds-dlg__banner", style: { height: p.bannerHeight || (mobile ? 160 : 240) } }, typeof p.banner === "string" ? h("img", { src: p.banner, alt: p.bannerAlt || "" }) : p.banner) : null,
       h("div", { className: "uds-dlg__body", style: { padding: p.bodyPadding != null ? p.bodyPadding : (mobile ? 16 : 20) } }, p.children),
       footer);
     if (p.inline) return panel;
@@ -587,9 +588,9 @@
     var primary = p.primary ? Object.assign({}, t.primary, p.primary) : null;
     var panel = h("div", { className: cx("uds-dlg", "uds-dlg--confirm", mobile ? "uds-dlg--confirm-m" : null, p.className), role: "alertdialog", "aria-modal": p.inline ? undefined : true,
         "aria-label": p.title || "Confirm", style: { width: mobile ? "100%" : 550, maxWidth: mobile ? 375 : undefined } },
+      p.onClose ? h(Button, { variant: "tertiary", size: "small", rounded: false, className: "uds-confirm__close", ariaLabel: "Close", onClick: p.onClose, leftIcon: "cut-cross-close" }) : null,
       p.image ? h("div", { className: "uds-dlg__banner", style: { height: mobile ? 200 : 300 } }, typeof p.image === "string" ? h("img", { src: p.image, alt: p.imageAlt || "" }) : p.image) : null,
       h("div", { className: "uds-confirm", style: { padding: mobile ? "28px 20px 20px" : "30px 24px" } },
-        p.onClose ? h(Button, { variant: "tertiary", size: "small", rounded: false, className: "uds-confirm__close", ariaLabel: "Close", onClick: p.onClose, leftIcon: "cut-cross-close" }) : null,
         h("div", { className: "uds-confirm__icon", style: { width: circle, height: circle, background: "var(--" + t.bg + ")" } }, h(Icon, { name: p.icon || t.icon, set: p.icon ? (p.iconSet || "filled") : t.set, size: ic, color: t.fg })),
         h("div", { className: "uds-confirm__text", style: { gap: mobile ? 10 : 12 } },
           h("div", { className: "uds-confirm__title", style: { fontSize: mobile ? 18 : 20 } }, p.title || "Message"),

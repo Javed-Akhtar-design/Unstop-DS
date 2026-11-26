@@ -77,8 +77,8 @@ Design only with the published library **💊 Unstop Design System**:
 | Status Buttons | `4f572c99307debb0c95124356837c0ca5a47c9b2` | State. A filled red square button for destructive or status actions. |
 | Timer BTN | `a86273dceb7f5956e987b8cbd65eb70278b93647` | Property 1 = 1 · 2 · 3. A countdown button (e.g. Resend OTP). |
 | Popup | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` | Type = Custom · Center Popup · Sidedrawer · Mobile Bottom Drawer · Confirmation popup · Mobile center pop up. Nested size, header/footer and confirmation-type props live on the instance; set them, never detach. |
-| Pop up | `00e4ed8fde529bb0a4e7cee0692ccb7b9e916b3b` | Custom popup. Top bar, Image, Input, Warning note, Checkbox. Property 1 = Web · Mobile. |
-| Body | `6e6df121ec762b3ee8900829128a5182ddec0508` | Popup heading block. Head Icon. Align = Center · Left. Type = Web · Mobile. |
+| Pop up | `00e4ed8fde529bb0a4e7cee0692ccb7b9e916b3b` | Custom popup. Top bar, Image, Image close (default off), Input, Warning note, Checkbox. Property 1 = Web · Mobile. Body is exposed. |
+| Body | `6e6df121ec762b3ee8900829128a5182ddec0508` | Popup heading block. Head Icon. Close. Align = Center · Left. Type = Web · Mobile. |
 | Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` | Height = 70 · 60. Type = Both Icons · Left Icon · Right Icon · No Icon. Divider. |
 | Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Type = Icon · Logo. Size = 40 · 32. |
 | Icon button | `b067afca847bef533339c10e861c95fe40e53e71` | The back and close icons in Nav-Header. Comes in through Nav-Header and Left icon; swap the icon, don't rebuild. |
@@ -92,7 +92,7 @@ Design only with the published library **💊 Unstop Design System**:
 | Avatar with name | `685bf6ad103dd81b53e66a2f4d48126ab3ab6916` | Name. Subtext. Type. Avatar Size. |
 | Breadcrumb Default | `d0939e23dc2ae0cda60c9a10279af19b8d08cdb1` | No. of Menu. Size. |
 
-**Popups, drawers and dialogs in Figma:** always insert a `Popup` (or `Pop up`) instance and set its Type and nested properties. Its header is `Nav-Header` and its footer is always a `Button Dock` instance whose buttons come from `Buttons`. Never draw a footer or header by hand, and never place loose buttons at the bottom of a popup. Close (✕) buttons are always an `Icon button` with the `cut, cross, close` icon. Fields are always `Input`, never `.Input`. In code, the same rule applies: `Dialog` and `ConfirmDialog` with `NavHeader` and the `footer` (ButtonDock) prop. The backdrop is `alpha-dark-800` (60%).
+**Popups, drawers and dialogs in Figma:** always insert a `Popup` (or `Pop up`) instance and set its Type and nested properties. Its header is `Nav-Header` and its footer is always a `Button Dock` instance whose buttons come from `Buttons`. Never draw a footer or header by hand, and never place loose buttons at the bottom of a popup. Close (✕) buttons are always an `Icon button` with the `cut, cross, close` icon. **Only one ✕ per popup, always at its top-right corner.** With the top bar on, the ✕ is the Nav-Header's and `Image close` stays off. With the top bar off and an image on, turn `Image close` on. With neither, turn on the nested Body's `Close`. Confirmation popups already show one. Fields are always `Input`, never `.Input`. In code, the same rule applies: `Dialog` and `ConfirmDialog` with `NavHeader` and the `footer` (ButtonDock) prop. The backdrop is `alpha-dark-800` (60%).
 
 - **Icons:** grey icon components from the Icons page. Recolour them only by binding to `color/Icon/*` variables. Don't use the "Blue" icon copies.
 - **Other components:** for anything not listed, run `search_design_system` scoped to the library key. Check the result's location against rule 2 before using it. If you're unsure whether it's approved, ask.
