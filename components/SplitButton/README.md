@@ -7,7 +7,7 @@ A main action and a small dropdown action joined in one pill, e.g. "Publish ▾"
 - **`secondary`**: a white pill with a `stroke-secondary` outline and a `stroke-primary` divider.
 - **Sizes:** `large`, `medium`, `small`, `xsmall` and `tiny`, the same heights as Button. The icon half is always a square.
 - **Shape:** pill by default. `rounded: false` gives the square corners.
-- **States:** default, label hover, icon hover and disabled. Each half hovers on its own with the system tint (`alpha-dark-200` on primary, `alpha-dark-100` on secondary).
+- **States:** default, label hover, icon hover and disabled. Each half hovers on its own with the system tint: `alpha-dark-200` on primary, as on every filled button, and `alpha-dark-100` on secondary. Figma matches this (updated 26 Nov).
 
 ## Props
 | Prop | Values | Default |

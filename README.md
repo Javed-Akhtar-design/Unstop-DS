@@ -149,7 +149,7 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - Mobile stacks put secondary on top, then primary, as in the Figma variant (confirmed 26 Nov).
   - The top border uses `stroke-primary` (#E2E2E2). The doc mentions #DADCE0.
 - **Rest of the Button page:**
-  - Split Button (`1093:1889`) becomes **SplitButton**. Its hover follows the system tint instead of Figma's `blue-800` icon half.
+  - Split Button (`1093:1889`) becomes **SplitButton**. Each half hovers with the system tint: `alpha-dark-200` on primary (filled), `alpha-dark-100` on secondary. The Figma component was updated to match on 26 Nov.
   - AI Button and Highlight (`10819:3156`, `10819:2787`) become **AIButton**. The gradient is `purple-700` → `pink-700`, the light tone is a 6% tint, and the shine runs every 3s. Dark hover uses `alpha-dark-200` instead of Figma's 16% black.
   - Timer and Timer BTN (`11283:49548`, `11283:51123`) become Button's `countdown`.
   - Status Buttons (`4403:4548`) is `danger` + `solid` + `rounded: false`. Figma's #B52D00 and #942500 hover/pressed are off-palette, so the system rules apply.
