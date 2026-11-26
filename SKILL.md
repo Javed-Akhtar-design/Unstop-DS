@@ -41,7 +41,8 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
 
 1. **Start from the template.** Copy `templates/mockup.html`. For a single standalone file, inline `tokens.css`, `components/bundle.css` and `components/bundle.js` into it instead of linking them. React 18.3.1 loads from jsDelivr.
 2. **Find the components.** They are on `window.UnstopFigmaDS`:
-   - `Button` (incl. `countdown`), `ButtonDock`, `SplitButton`, `AIButton, Dialog, ConfirmDialog, NavHeader, DialogBody`, `Chip`, `Icon`, `Logo`
+   - `Button` (incl. `countdown`), `ButtonDock`, `SplitButton`, `AIButton`, `Chip`, `Icon`, `Logo`
+   - `Dialog`, `ConfirmDialog`, `NavHeader`, `DialogBody`
    - `Avatar`, `AvatarGroup`, `AvatarWithText`
    - `Breadcrumb`
 3. **Build only with these components and tokens.** If something isn't in the system, build it from tokens and existing pieces. Tell the user it's not a system component.
@@ -74,12 +75,12 @@ Design only with the published library **💊 Unstop Design System**:
 | Split Button | `fdac6c583f2af7dc807847c5f4a6ae7f9b06c611` | Type = Primary · Secondary. State. Size. Rounded. |
 | AI Button | `1335e08e1f32550b1996135c16a9601f944e454b` | Property 1 = Light · Dark. Property 2 = 32 · 40 · 48. Property 3 = Default · Hover · Disabled. Only for AI-powered actions. |
 | Status Buttons | `4f572c99307debb0c95124356837c0ca5a47c9b2` | State. A filled red square button for destructive or status actions. |
-| Timer BTN | `a86273dceb7f5956e987b8cbd65eb70278b93647` |
-| Popup (Center, Sidedrawer, Mobile Bottom Drawer, Confirmation, Mobile center, Custom) | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` |
-| Pop up (custom popup: top bar, image, input, warning note, checkbox) | `00e4ed8fde529bb0a4e7cee0692ccb7b9e916b3b` |
-| Body (popup heading block) | `6e6df121ec762b3ee8900829128a5182ddec0508` |
-| Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` |
-| Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Property 1 = 1 · 2 · 3. A countdown button (e.g. Resend OTP). |
+| Timer BTN | `a86273dceb7f5956e987b8cbd65eb70278b93647` | Property 1 = 1 · 2 · 3. A countdown button (e.g. Resend OTP). |
+| Popup | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` | Type = Custom · Center Popup · Sidedrawer · Mobile Bottom Drawer · Confirmation popup · Mobile center pop up. Nested size, header/footer and confirmation-type props live on the instance; set them, never detach. |
+| Pop up | `00e4ed8fde529bb0a4e7cee0692ccb7b9e916b3b` | Custom popup. Top bar, Image, Input, Warning note, Checkbox. Property 1 = Web · Mobile. |
+| Body | `6e6df121ec762b3ee8900829128a5182ddec0508` | Popup heading block. Head Icon. Align = Center · Left. Type = Web · Mobile. |
+| Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` | Height = 70 · 60. Type = Both Icons · Left Icon · Right Icon · No Icon. Divider. |
+| Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Type = Icon · Logo. Size = 40 · 32. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
 | Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
 | input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |
