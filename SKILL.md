@@ -1,0 +1,92 @@
+---
+name: unstop-ds
+description: Unstop's design system (colours, buttons, chips, avatars, breadcrumb, 746 icons, logo). Use when asked to "use unstop-ds" for Unstop mockups, or when the message contains "unstop-figma-mode" to design in Figma with approved library components only.
+---
+
+# Unstop design system (unstop-ds)
+
+Unstop's product design system, synced from the Figma file **💊 Unstop Design System**. It has two modes:
+
+| Trigger | Mode | Output |
+|---|---|---|
+| "use unstop-ds" or any Unstop mockup request that names this skill | **Mockup mode** | An HTML mockup built with the coded components in this folder |
+| The phrase **`unstop-figma-mode`** anywhere in the message | **Figma mode** | A design built directly in Figma, using only approved library components |
+
+Always read `README.md` first. It holds the colour tokens, the system-wide rules and the source notes. Per-component guidance is in `components/<Name>/README.md`, and props are in `components/index.d.ts`.
+
+---
+
+## System-wide rules (both modes)
+
+1. **Always use tokens, never raw hex.** When a design shows a colour, use the token whose hex value matches. If none matches exactly, use the nearest token and say so. The applied hex wins over any label (e.g. #00458A is `blue-900`, whatever a label says).
+2. **Hover is a tint, never a new colour:**
+   - `alpha-dark-100` (black 4%) on white, light and outline surfaces: secondary, tertiary and text buttons, chips, breadcrumb items, rows.
+   - `alpha-dark-200` (black 10%) on filled colour buttons: primary, solid success and danger.
+   - `alpha-light-200` (white 10%) on near-black fills: the black button, filled chips. Pressed is `alpha-light-300`.
+3. **Semantic tokens first:**
+   - Text: `text-primary`, `text-secondary`, `text-white`.
+   - Stroke: `stroke-primary` (default border), `stroke-secondary`, `stroke-blue` (focus and selected).
+   - Surface: `surface-white`, `surface-grey`, `surface-dark-grey`, `surface-light-blue`.
+   - Icon: `icon-primary`, `icon-secondary`, `icon-tertiary`, `icon-blue`, `icon-white`.
+4. **Shapes:**
+   - Buttons are pills by default.
+   - People avatars are round. Company and college avatars are square.
+   - Choice and filter chips are pills. Input chips have 8px corners.
+5. **One primary button per view.** On mobile and test-taking screens, use a full-width large primary button pinned to the bottom.
+6. **Typography:** Inter. Use 500 for UI and 600 for emphasis or names. The type scale isn't in the system yet, so use the sizes each component defines, and keep headings modest (24, 20, 18 or 16px, weight 600).
+
+---
+
+## Mockup mode
+
+1. **Start from the template.** Copy `templates/mockup.html`. For a single standalone file, inline `tokens.css`, `components/bundle.css` and `components/bundle.js` into it instead of linking them. React 18.3.1 loads from jsDelivr.
+2. **Find the components.** They are on `window.UnstopFigmaDS`:
+   - `Button`, `Chip`, `Icon`, `Logo`
+   - `Avatar`, `AvatarGroup`, `AvatarWithText`
+   - `Breadcrumb`
+3. **Build only with these components and tokens.** If something isn't in the system, build it from tokens and existing pieces. Tell the user it's not a system component.
+4. **Icons:** use `h(Icon, { name, set })`. The sets are `stroked` (default), `filled`, `custom`, `duotone` and `social`. List the names with `UnstopFigmaDS.iconNames(set)`. Never draw icons by hand. If no icon fits, use the closest and say so.
+5. **Logo:** `h(Logo, { variant: "wordmark" | "mark" | "pro", tone: "brand" | "white" })`.
+6. **Check before handing over.** Render the page and look at it for clipping, overlap and contrast. To browse every component, open `previews/index.html`.
+
+---
+
+## Figma mode (`unstop-figma-mode`)
+
+Design only with the published library **💊 Unstop Design System**:
+- File key `WFVo6VB03dpxhaYHcc3Dkc`
+- Library key `lk-f123e7e3ad3c64a417b7006aa03665439254340f7a1bcddca6f78fda8afa0a2a6b3e8f90d9dadd455abbeb906595fc7edadf24f51aaf15e81b44a4997aa92f11`
+
+### Hard rules
+1. **Only approved, published library components, as linked instances.** Never detach. Never rebuild a component by hand that exists in the library.
+2. **Never use a component whose name starts with "."**, or any component inside a section or frame whose name starts with "." (e.g. `.Chip ❌`, `.Left Icon`). A dot-named part nested inside an approved component is fine; leave it alone.
+3. **Chips come only from the "New Chips and Selector" section.**
+4. **Every fill, stroke and text colour is bound to a library variable** (e.g. `Blue/700`, `color/Text/Primary`, `Overlay-Alpha/Dark/100`). Never use raw hex.
+5. **Set variant properties** (Type, Size, State, Rounded…) instead of overriding visuals. Buttons use `Rounded=Yes` unless asked otherwise.
+6. **If a needed component doesn't exist in the library, stop.** List what's missing and ask before building anything custom. If the user approves a custom piece, build it from library variables and mark it clearly as not a library component.
+7. **Use auto-layout** for every screen and section.
+
+### Approved component sets (import by key)
+| Component | Set key | Main properties |
+|---|---|---|
+| Buttons | `12a883303373581656f6b75d686b60ea9e1dbee4` | Type = Primary · Secondary · Tertiary · Text · Primary-Black · Success · Danger. Icon = No Icon · Left Icon · Right Icon. State. Size = Large · Medium · Small · Extra Small · Tiny. Rounded. Text. |
+| Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
+| Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
+| input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |
+| Individual Avatar | `3077e6990f69f64272e2f7f1cea50bdfb79077c0` | Color. Theme. Size. Rounded = Yes (person) or No (company). |
+| Individual Placeholder Avatar | `017954199f6f78f3cde1eb510e39c5fb53b835a2` | Theme. Size. Rounded. |
+| Image Avatar | `dffa01d896b084f2b90fca24a7bec2e22fcf7232` | Image. Size. Rounded. |
+| Grouped Avatar | `395bda61e40a89f9526eafac1d56947d0d041788` | Type. Size. |
+| Avatar with name | `685bf6ad103dd81b53e66a2f4d48126ab3ab6916` | Name. Subtext. Type. Avatar Size. |
+| Breadcrumb Default | `d0939e23dc2ae0cda60c9a10279af19b8d08cdb1` | No. of Menu. Size. |
+
+- **Icons:** grey icon components from the Icons page. Recolour them only by binding to `color/Icon/*` variables. Don't use the "Blue" icon copies.
+- **Other components:** for anything not listed, run `search_design_system` scoped to the library key. Check the result's location against rule 2 before using it. If you're unsure whether it's approved, ask.
+
+### Workflow
+1. Create a Figma session. Load the `figma-use` skill, plus `figma-generate-design` for screens.
+2. Confirm the target file. Use the one the user gives, or create a new file if they ask. Check that the Unstop library is enabled there (`get_libraries`).
+3. Plan the screen. List the library components each part uses and any gaps (rule 6).
+4. Build in auto-layout with imported instances. Set variant and text properties, and bind colours to variables.
+5. Screenshot the result and check it: no detached instances, no unbound colours, no dot-named components, nothing clipped. Fix anything wrong before handing over.
+6. Report what was used, and any gaps or custom pieces.

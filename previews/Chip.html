@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Chip</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:16px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cap{font-size:10px;color:var(--text-secondary);display:block;margin-top:4px;text-align:center}
+.cell{display:inline-flex;flex-direction:column;align-items:center}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,C=D.Chip,useState=React.useState;
+function Cell(cap,el){return h("span",{className:"cell"},el,h("span",{className:"cap"},cap));}
+function Live(){
+  var opts=["Engineering","Management","Arts & Science","Medical","Law"];
+  var _a=useState(["Engineering"]),sel=_a[0],setSel=_a[1];
+  var _b=useState(["Python","React","Figma"]),tags=_b[0],setTags=_b[1];
+  var _c=useState({Remote:true,"Full-time":false,Paid:true}),f=_c[0],setF=_c[1];
+  return h("div",null,
+    h("h4",null,"Live · choice group (outline)"),
+    h("div",{className:"row"},opts.map(function(o){var on=sel.indexOf(o)>=0;return h(C,{key:o,size:32,selected:on,onClick:function(){setSel(on?sel.filter(function(x){return x!==o;}):sel.concat(o));}},o);})),
+    h("h4",null,"Live · filter chips with counts"),
+    h("div",{className:"row"},Object.keys(f).map(function(k,i){return h(C,{key:k,variant:"filter",size:32,selected:f[k],count:[24,112,58][i],onClick:function(){var n=Object.assign({},f);n[k]=!n[k];setF(n);}},k);})),
+    h("h4",null,"Live · input chips (removable)"),
+    h("div",{className:"row"},tags.map(function(t){return h(C,{key:t,variant:"input",size:28,leftIcon:"code",onRemove:function(){setTags(tags.filter(function(x){return x!==t;}));}},t);}),
+      tags.length<3?h(D.Button,{variant:"text",size:"small",onClick:function(){setTags(["Python","React","Figma"]);}},"Reset"):null));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"Chip · states (32px)"),
+ h("div",{className:"row"},
+  Cell("default",h(C,{leftIcon:"student",removable:true},"Graduation")),
+  Cell("hover",h(C,{leftIcon:"student",removable:true,state:"hover"},"Graduation")),
+  Cell("selected · outline",h(C,{leftIcon:"student",removable:true,selected:true},"Graduation")),
+  Cell("selected · filled",h(C,{leftIcon:"student",removable:true,selected:true,selectedStyle:"filled"},"Graduation")),
+  Cell("disabled",h(C,{leftIcon:"student",removable:true,disabled:true},"Graduation")),
+  Cell("disabled · outline",h(C,{leftIcon:"student",selected:true,disabled:true},"Graduation")),
+  Cell("disabled · filled",h(C,{leftIcon:"student",selected:true,selectedStyle:"filled",disabled:true},"Graduation"))),
+ h("h4",null,"Chip · sizes 28 · 32 · 40 · 48 (12px), 40 · 48 (14px)"),
+ h("div",{className:"row"},[28,32,40,48].map(function(z){return h(C,{key:z,size:z,leftIcon:"student"},"Graduation");}),
+  [40,48].map(function(z){return h(C,{key:"f"+z,size:z,font:14,leftIcon:"student"},"Graduation");})),
+ h("h4",null,"Filter chip · 28 · 32"),
+ h("div",{className:"row"},
+  Cell("default",h(C,{variant:"filter",count:3,leftIcon:"student"},"Graduation")),
+  Cell("hover",h(C,{variant:"filter",count:3,leftIcon:"student",state:"hover"},"Graduation")),
+  Cell("selected",h(C,{variant:"filter",count:3,leftIcon:"student",selected:true},"Graduation")),
+  Cell("disabled",h(C,{variant:"filter",count:3,leftIcon:"student",disabled:true},"Graduation")),
+  Cell("32px",h(C,{variant:"filter",size:32,count:3,leftIcon:"student"},"Graduation"))),
+ h("h4",null,"Input chip · 24 · 28 · 32"),
+ h("div",{className:"row"},
+  Cell("24px",h(C,{variant:"input",size:24,count:3,leftIcon:"student",removable:true},"Graduation")),
+  Cell("28px",h(C,{variant:"input",size:28,count:3,leftIcon:"student",removable:true},"Graduation")),
+  Cell("32px",h(C,{variant:"input",size:32,count:3,leftIcon:"student",removable:true},"Graduation")),
+  Cell("selected",h(C,{variant:"input",count:3,leftIcon:"student",removable:true,selected:true},"Graduation")),
+  Cell("disabled",h(C,{variant:"input",count:3,leftIcon:"student",removable:true,disabled:true},"Graduation"))),
+ h(Live)
+));
+</script></body></html>

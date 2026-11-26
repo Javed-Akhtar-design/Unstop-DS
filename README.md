@@ -1,2 +1,148 @@
-# Unstop-DS
-It has all design components 
+# Unstop Design System (Figma)
+
+Unstop's product design system, built step by step from the **💊 Unstop Design System** Figma file. It covers public-facing (marketing) pages, the internal app and dashboard, and the mobile test-taking experience. It is separate from the older org-wide "Unstop Design System" artifact, and the values here come straight from Figma variables.
+
+**Status:** Colours, Button, Chip, the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
+
+## Colours
+
+Source: the Figma **Colors** frame (`node 5399:7584`), read from its variables on 26 Nov 2026. There is one theme, Light.
+
+The palette has four groups. Each brand and accent hue has a 14-step scale (`50 → 1250`). Lower numbers are lighter tints and higher numbers are deeper shades.
+
+| Group | Scales | Role |
+|---|---|---|
+| **Brand** | `dark-blue-*` (Primary), `yellow-*` (Secondary) | The colours Unstop is recognised by. Dark blue leads. Yellow is the highlight. |
+| **Accent** | `purple-*`, `pink-*`, `orange-*`, `red-*`, `green-*`, `blue-*` | Categories, tags, illustrations, charts and status. |
+| **Grey** | `grey-00` (white) → `grey-1300` | Surfaces, text, borders. |
+| **Alpha** | `alpha-dark-100…1000`, `alpha-light-100…1000` | Black at 4–90% or white at 6–90% for overlays, scrims and hover/pressed washes. |
+
+In Figma, every scale variable is named `--color-brand-color-<scale>-<step>`. Here it is named `<scale>-<step>`, for example `dark-blue-700`, and is used as `var(--dark-blue-700)`.
+
+### Semantic tokens
+
+These are aliases of the scales, taken from the Figma **Tokens** frame (`node 5546:1985`). In mockups, use them instead of raw scale values.
+
+**Text**
+
+| Token | Points to | Use |
+|---|---|---|
+| `text-primary` | `grey-1100` #383838 | Default text (10.9:1 on white) |
+| `text-secondary` | `grey-800` #707070 | Supporting text, captions, metadata (5.0:1 on white) |
+| `text-white` | `grey-00` #FFFFFF | Text on solid dark or brand fills |
+
+**Stroke**
+
+| Token | Points to | Use |
+|---|---|---|
+| `stroke-primary` | `grey-200` #E2E2E2 | Default borders: cards, inputs at rest, dividers, table lines |
+| `stroke-secondary` | `grey-500` #AFAFAF | Stronger borders and dividers |
+| `stroke-tertiary` | `grey-1100` #383838 | Strong, emphasised strokes |
+| `stroke-light-blue` | `blue-400` #73B2F1 | Hover or soft-selected borders |
+| `stroke-blue` | `blue-700` #0073E6 | Focus, selected and active-input borders |
+
+**Surface**
+
+| Token | Points to | Use |
+|---|---|---|
+| `surface-white` | `grey-00` #FFFFFF | Page and card background |
+| `surface-grey` | `grey-50` #F6F6F6 | Subtle section backgrounds, app canvas behind white cards |
+| `surface-dark-grey` | `grey-100` #EDEDED | Inset panels, pressed states, disabled button fills |
+| `surface-more-dark-grey` | `grey-200` #E2E2E2 | Pressed or selected neutral rows, skeleton loaders |
+| `surface-disabled` | `grey-50` #F6F6F6 | Disabled inputs and controls |
+| `surface-light-blue` | `blue-100` #DEEDFC | Selected or highlighted rows, info banners |
+
+### Icon tokens
+
+These come from the Figma **Tokens** frame (`node 5546:1985`), Icon row. They are aliases of the scales, so use them for icon colour in mockups.
+
+| Token | Points to | Use |
+|---|---|---|
+| `icon-primary` | `grey-1100` #383838 | Default icons |
+| `icon-secondary` | `grey-800` #707070 | Supporting and inactive icons |
+| `icon-tertiary` | `grey-500` #AFAFAF | Muted, decorative icons only (2.2:1 on white) |
+| `icon-white` | `grey-00` #FFFFFF | Icons on solid dark or brand fills |
+| `icon-blue` | `blue-700` #0073E6 | Interactive and selected icons |
+
+### Usage rules
+
+- **The 700 step is each hue's base colour.** `dark-blue-700` #1C4980 is the brand blue. `yellow-700` #FFC700 is the brand yellow.
+- **Text on white:** use `text-primary` or `text-secondary`. Coloured text needs these steps or darker: `dark-blue-600`, `purple-700`, `red-700`, `blue-700`, `pink-800`, and `orange-900` / `green-900` / `yellow-1000`. Every token's usage note gives its contrast on white.
+- **Never set yellow as text on white.** `yellow-700` is only 1.6:1. Use it as a fill with `text-primary` or `dark-blue-1100` on top.
+- **Light tints (50–200) are backgrounds.** Use them for tag fills, selected rows and info banners, with the 800–1000 step of the same hue as text.
+- **Light accents are fills, not text.** `green-*`, `orange-*` and `yellow-*` up to 800 fail as text on white. Put `text-primary` on them, not white.
+- **Borders:** `stroke-primary` is the default border for cards, inputs and dividers, and `stroke-blue` marks focus and selection. Neither grey stroke reaches 3:1 on white (1.3 and 2.2:1), so an input should never rely on its border alone. Pair it with a label, and switch to `stroke-blue` on focus.
+- **Tell states apart by more than hue.** Red and green differ little in lightness, so pair status colours with an icon or label.
+- **Alpha:** use `alpha-dark-*` for modal scrims and pressed overlays on light surfaces. Use `alpha-light-*` for hover washes on dark or coloured surfaces.
+
+## Components
+
+Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`. The components are then available on `window.UnstopFigmaDS`. The font is **Inter** (500 and 600) from Google Fonts.
+
+| Component | Use it for |
+|---|---|
+| **Avatar** | One person (round) or one company (square): initials, photo or logo, or a placeholder. 9 sizes, 9 colours, light or dark tone, optional status dot. Each colour uses the palette token that matches Figma's applied colour (see Notes). |
+| **AvatarGroup** | Overlapping stacks such as team members, applicants or partner companies, with a +N chip. |
+| **AvatarWithText** | An avatar beside a name and a subtext line, for list rows, comment authors, company cards and dropdown options. |
+| **Button** | Pill buttons by default: `primary`, `secondary`, `tertiary`, `text`, `black`, `success` and `danger` (outline, or `solid` for filled). 5 sizes (48 → 24), icons from the library, loading and disabled states. |
+| **Chip** | Compact pills in three types: `choice` (outline or filled selection), `filter` (with counts) and `input` (removable values, 8px corners). Sizes 24 to 48. |
+| **Logo** | The Unstop `wordmark` (default), `mark` ("un" disc) and `pro`, in `tone: "brand"` (dark-blue-700) or `"white"`. SVG files are under **Assets › Logos**. |
+| **Icon** | 746 icons from Figma's Icons page in five sets: `stroked` (default), `filled`, `custom`, `duotone` (two tones: `color` + `duoColor`) and `social`. Coloured with tokens, e.g. `h(Icon, { name: "home", color: "icon-blue" })`. Browse them in the Icon preview. |
+| **Breadcrumb** | The page trail at the top of nested pages: a home icon, grey links and the current page in semibold, at 12 or 14px. Can collapse long trails with "…". |
+
+**The main rule: people are round and companies are square.** Set `type="company"` for any organisation, college or brand. This applies inside groups and text rows too.
+
+```js
+const { Avatar, AvatarGroup, AvatarWithText } = window.UnstopFigmaDS;
+h(Avatar, { name: "Sunil Agarwal", size: 40 })                        // round, initials
+h(Avatar, { type: "company", src: logoUrl, alt: "Infosys", size: 48 }) // square logo
+h(AvatarGroup, { items: people, max: 3, size: 32 })
+h(AvatarWithText, { name: "Riya Shah", subtext: "riya@unstop.com", size: 40 })
+```
+
+Sizes for mockups: use 16–24 inside dense tables and chips, 32–40 in list rows and navigation, 48–56 in cards, and 96–144 in profile headers.
+
+## Working in Figma
+
+Rules for using the Figma library (💊 Unstop Design System), both when building this system and when designing screens in Figma:
+
+- **Never use a component whose name starts with "."**, or any component inside a section or frame whose name starts with ".". These are internal or deprecated. Examples: `.Chip ❌` and `.Left Icon` on the Chip page. A dot-named part *nested inside* an approved component, such as `.Left Icon` inside Chips, is fine to leave in place, but never place it on its own.
+- **Chips:** use only the **New Chips and Selector** section (Chips, Filter-Chip and input-Chip).
+- Use published library instances and the file's variables. Don't detach.
+
+## Notes
+
+- **Hover rule (system-wide):** every interactive element hovers with a tint over its own fill, never a different colour.
+  - On white, light and outline surfaces (secondary, tertiary and text buttons, breadcrumb items, list rows): `alpha-dark-100` (black at 4%).
+  - On filled colour surfaces (primary and solid success / danger buttons): `alpha-dark-200` (black at 10%). Pressed states keep their own colours. **Exception:** on near-black fills (`grey-1250`, the black button), hover is `alpha-light-200` (white at 10%) and pressed is `alpha-light-300`.
+- **Token matching rule:** always use a palette token. Find it by matching the hex value actually applied in Figma (#00458A → `blue-900`). If no token matches exactly, use the nearest one and note it.
+- **The hex value wins over the shade name.** Some labels in the Figma Tokens frame name the wrong step. For example, #00376E is labelled Blue-900 but is `blue-1000`, and #00458A is labelled Blue-800 but is `blue-900`. Tokens here follow the colour actually applied (confirmed 26 Nov).
+- **Stroke/Primary** is #E2E2E2 (`grey-200`), as confirmed on 26 Nov. The Figma variable still reads #DADCE0 and should be updated there.
+- Usage notes and rules are written for this system. The Figma Colors frame has no descriptions of its own, so the roles above (base hue at 700, tints as backgrounds) are read from the scales themselves.
+- **Avatar source:** the Figma page "Avatar ✅" (`node 1671:370`), synced on 26 Nov 2026. Sizes, radii, font sizes, overlaps and the with-name type scale are taken from its components.
+- **Avatar assumptions:**
+  - The placeholder person glyph is Figma's own `user` icon, exported as SVG.
+  - The company placeholder (building glyph), the `+N` overflow chip, `contain`-fit logos and the 56/96/144 text rows are additions not drawn in Figma.
+  - Group ring widths at 20 and 56px are interpolated.
+  - Avatar colours use the palette token that matches each colour applied in Figma, or the nearest one where Figma used an off-palette value. Light tone: `<hue>-100` fill. Text is `dark-blue-700`, `yellow-900`, `blue-800`, `green-1000`, `red-900`, `orange-1000`, `pink-1100`, `purple-1000` or `grey-1100`. Dark tone: `<hue>-700` fill (orange uses `orange-600`, grey uses `grey-1100`). Yellow light-tone initials (`yellow-900` on `yellow-100`) are 4.0:1, just under 4.5:1.
+- **Breadcrumb source:** the Figma frame "Breadcrumb Default" (`node 2650:14620`).
+  - Hover is `alpha-dark-100` (black at 4%, confirmed 26 Nov). Pressed is `grey-100`, the nearest token to the applied #EBEDF1.
+  - The home icon is Figma's own `home` icon, exported as SVG.
+  - The "…" collapse is an addition.
+- **Icon source:** the Figma page "Icons ✅" (`node 233:4277`), exported as SVG by Javed on 26 Nov 2026.
+  - Single-colour sets had #383838 replaced with the text colour (`currentColor`). Duotone #EDEDED became the `duoColor` fill.
+  - Figma's empty full-size masks and clips were removed, numbers were rounded, and embedded PNGs (Behance, Slack) were downscaled to 192px.
+  - The Figma blur layer on `figma-2` was dropped.
+  - The Blue icon set was skipped because it is the grey set recoloured; use `color: "icon-blue"`.
+  - Country flags (233) are not needed for now. The 7 Colored icons were not exported.
+- **Button source:** the Figma "Buttons" set (`node 570:1212`, 855 variants).
+  - Every colour matches its token exactly, except the pressed grey (#EBEDF1 → `grey-100`, nearest).
+  - All hovers use `alpha-dark-100` (the system-wide hover rule).
+  - Solid success and danger are additions.
+  - The Tiny icon size (14px) is inferred. The Figma layer reads 24px, which would overflow a 24px button.
+  - The Timer animation was not built.
+- **Chip source:** the "New Chips and Selector" section (`node 10796:11691`) on the Chip ✅ page: Chips (54 variants), Filter-Chip (10) and input-Chip (15), plus the page's own documentation.
+  - All colours match tokens exactly. Figma's `color/Text/Tertiary` (#AFAFAF) is `grey-500`, and `Grey/Black` (#121212) is `grey-1300`.
+  - The count and ✕ colour on filled selected chips (`grey-300`) is an assumption, because Figma shows no filled chip with those.
+- **Logo source:** the Unstop logo SVGs (wordmark, mark and pro) shared by Javed on 26 Nov 2026. Colour #1C4980 = `dark-blue-700`, and a white version is approved.
+- **Not synced yet:** a dark theme (none is shown in the frame), typography, spacing, radius and shadows. From the Avatar page, the "Available" (lightning) status badge, the Away-2 status, the photo library (Male/Female 1–4) and Profile completion rings were not synced. The Alpha row in Figma shows a second "1000 / 90%" Dark swatch. It looked like a duplicate, so it was left out.
