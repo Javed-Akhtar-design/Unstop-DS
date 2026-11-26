@@ -2,7 +2,7 @@
 
 Unstop's product design system, built step by step from the **💊 Unstop Design System** Figma file. It covers public-facing (marketing) pages, the internal app and dashboard, and the mobile test-taking experience. It is separate from the older org-wide "Unstop Design System" artifact, and the values here come straight from Figma variables.
 
-**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
+**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), login and verification (AuthDialog, AuthFlow, OtpInput), the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
 
 ## Colours
 
@@ -92,6 +92,9 @@ Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`.
 | **ConfirmDialog** | Centered confirmation: `info`, `error`, `success`, `warning` with icon circle, title, description, highlight line, optional image, desktop or mobile. |
 | **NavHeader** | 70px (60 mobile) header: back arrow, title + subtitle, extra actions, close. |
 | **DialogBody** | Big centered or left heading block with head icon, for custom popups. |
+| **AuthFlow** | Drop-in login → OTP popup flow (optionally starting with Candidate/Employer). **Use whenever a user must log in or verify email/phone first.** |
+| **AuthDialog** | One step of it: `select`, `login` or `otp`, controlled. |
+| **OtpInput** | 6-box one-time-code field with auto-advance, paste, error/success/verifying states. |
 | **Chip** | Compact pills in three types: `choice` (outline or filled selection), `filter` (with counts) and `input` (removable values, 8px corners). Sizes 24 to 48. |
 | **Logo** | The Unstop `wordmark` (default), `mark` ("un" disc) and `pro`, in `tone: "brand"` (dark-blue-700) or `"white"`. SVG files are under **Assets › Logos**. |
 | **Icon** | 746 icons from Figma's Icons page in five sets: `stroked` (default), `filled`, `custom`, `duotone` (two tones: `color` + `duoColor`) and `social`. Coloured with tokens, e.g. `h(Icon, { name: "home", color: "icon-blue" })`. Browse them in the Icon preview. |
@@ -156,6 +159,7 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - Split Button (`1093:1889`) becomes **SplitButton**. Each half hovers with the system tint: `alpha-dark-200` on primary (filled), `alpha-dark-100` on secondary. The Figma component was updated to match on 26 Nov.
   - AI Button and Highlight (`10819:3156`, `10819:2787`) become **AIButton**. The gradient is `purple-700` → `pink-700`, the light tone is a 6% tint, and the shine runs every 3s. Dark hover uses `alpha-dark-200` instead of Figma's 16% black.
   - Side Drawer & Popup page (`2001:8445` Popup, `10922:82362` Nav-Header, `10898:79171` Body, `10922:82513` Pop up) become **Dialog**, **ConfirmDialog**, **NavHeader** and **DialogBody**. Dot-named internals are props, not components. No backdrop is defined in Figma, so it's `alpha-dark-800` (60%, Javed's call). Confirmation circle fills and the warning icon use nearest tokens (blue/red/green/yellow-100, yellow-900). Inputs are placeholders until the Input component is built.
+  - Popup Type=Login (`.Login` `12298:67106`: Selection, Login, OTP Verify) becomes **AuthDialog**, **AuthFlow** and **OtpInput**. Every colour is an exact token. Added icons `mark-email-read`, `microsoft`, `linkedin-square`. In Figma, the Login and Selection ✕ were swapped to Icon button and the email field to Input.
   - Timer and Timer BTN (`11283:49548`, `11283:51123`) become Button's `countdown`.
   - Status Buttons (`4403:4548`) is `danger` + `solid` + `rounded: false`. Figma's #B52D00 and #942500 hover/pressed are off-palette, so the system rules apply.
   - Icon (`11504:36835`) is the plain `Icon` component.

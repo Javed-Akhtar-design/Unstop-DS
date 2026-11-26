@@ -217,3 +217,67 @@
 .uds-confirm__extra{width:100%;text-align:left;}
 .uds-dlg__close--flat{background-color:var(--dark-blue-50) !important;}
 .uds-dlg__close:not(.uds-dlg__close--flat){background-color:var(--surface-white) !important;}
+
+/* ───────── Login & OTP ───────── */
+.uds-auth{position:relative;box-sizing:border-box;width:550px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:32px;padding:40px;background:var(--surface-white);border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08);font-family:Inter,system-ui,sans-serif;color:var(--text-primary);}
+.uds-auth__close{position:absolute !important;top:16px;right:16px;z-index:2;}
+.uds-auth__head{display:flex;flex-direction:column;gap:8px;}
+.uds-auth__head.is-center{align-items:center;text-align:center;}
+.uds-auth__title{margin:0;font-size:32px;font-weight:700;line-height:1.2;color:var(--text-primary);}
+.uds-auth__sub{margin:0;font-size:14px;font-weight:500;line-height:1.3;color:var(--text-secondary);}
+.uds-auth__sub--dark{color:var(--text-primary);}
+.uds-auth__sub b{font-weight:700;}
+.uds-auth__roles{display:flex;flex-direction:column;gap:16px;}
+.uds-auth__role{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:20px 12px 20px 20px;border:1px solid var(--alpha-dark-100);border-radius:16px;background:var(--surface-white);cursor:pointer;text-align:left;font:inherit;color:inherit;}
+.uds-auth__role:hover{background-image:linear-gradient(var(--alpha-dark-100),var(--alpha-dark-100));}
+.uds-auth__role:focus-visible{outline:2px solid var(--stroke-blue);outline-offset:2px;}
+.uds-auth__glow{position:absolute;left:-96px;top:-136px;width:220px;height:220px;border-radius:50%;filter:blur(120px);pointer-events:none;}
+.uds-auth__roleicon{position:relative;flex-shrink:0;width:72px;height:72px;border-radius:99px;background:var(--surface-white);display:flex;align-items:center;justify-content:center;}
+.uds-auth__roletext{position:relative;flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.uds-auth__roletitle{font-size:18px;font-weight:600;line-height:1.3;color:var(--text-primary);}
+.uds-auth__roledesc{font-size:14px;font-weight:500;line-height:1.3;color:var(--text-secondary);}
+.uds-auth__form{display:flex;flex-direction:column;gap:24px;}
+.uds-auth__tabs{display:flex;padding:4px;background:var(--grey-50);border-radius:12px;box-shadow:inset 0 0 0 .5px var(--alpha-dark-100);}
+.uds-auth__tab{flex:1;height:32px;border:0;border-radius:8px;background:none;font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--text-primary);cursor:pointer;}
+.uds-auth__tab:hover:not(.is-on){background:var(--alpha-dark-100);}
+.uds-auth__tab.is-on{background:var(--surface-white);font-weight:600;box-shadow:0 0 12px rgba(0,0,0,.08);}
+.uds-auth__tab:focus-visible{outline:2px solid var(--stroke-blue);outline-offset:1px;}
+.uds-auth__group{display:flex;flex-direction:column;gap:16px;}
+.uds-auth__label{font-size:14px;font-weight:500;line-height:1.3;}
+.uds-auth__social{display:flex;gap:12px;}
+.uds-auth__social>.uds-btn{flex:1;min-width:0;padding-left:12px !important;padding-right:12px !important;}
+.uds-auth__or{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;line-height:1.3;color:var(--text-secondary);white-space:nowrap;}
+.uds-auth__or span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--grey-200));}
+.uds-auth__or span:last-child{background:linear-gradient(90deg,var(--grey-200),transparent);}
+.uds-auth__field{display:flex;flex-direction:column;gap:8px;}
+.uds-auth__flabel{font-size:14px;font-weight:600;line-height:1.3;}
+.uds-auth__req{margin-left:2px;font-size:12px;font-weight:500;color:var(--red-700);}
+.uds-auth__input{box-sizing:border-box;height:48px;padding:0 12px;border:1px solid var(--stroke-primary);border-radius:8px;background:var(--surface-white);font:500 14px Inter,system-ui,sans-serif;color:var(--text-primary);outline:none;}
+.uds-auth__input::placeholder{color:var(--grey-500);}
+.uds-auth__input:hover{border-color:var(--stroke-secondary);}
+.uds-auth__input:focus{border-color:var(--stroke-blue);box-shadow:inset 0 0 0 .5px var(--stroke-blue);}
+.uds-auth__ctas{display:flex;flex-direction:column;gap:8px;}
+.uds-auth__alt{height:48px;display:flex;align-items:center;justify-content:center;}
+.uds-auth__terms{margin:0;font-size:12px;font-weight:500;line-height:1.3;color:var(--text-secondary);text-align:center;}
+.uds-auth__terms a{color:var(--blue-700);text-decoration:none;}
+.uds-auth__terms a:hover{text-decoration:underline;}
+.uds-auth__otphead{display:flex;flex-direction:column;align-items:center;gap:24px;}
+.uds-auth__badge{width:64px;height:64px;border-radius:99px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;}
+.uds-auth__change{padding:3px 0;}
+.uds-auth__otpwrap{display:flex;flex-direction:column;gap:12px;}
+.uds-auth__otpcol{display:flex;flex-direction:column;gap:8px;}
+.uds-auth__status{display:flex;align-items:center;gap:2px;padding:4px 0;font-size:12px;font-weight:500;line-height:1.3;color:var(--text-primary);}
+.uds-auth__status--error{color:var(--red-700);}
+.uds-auth__spin{animation:uds-auth-spin .9s linear infinite;}
+@keyframes uds-auth-spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.uds-auth__spin{animation:none;}}
+.uds-auth__resend{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;line-height:1.3;color:var(--text-primary);}
+.uds-auth__timer{padding:6px 2px;color:var(--red-700);}
+.uds-otp{display:flex;gap:8px;}
+.uds-otp__box{box-sizing:border-box;flex:1;min-width:0;height:60px;padding:0;border:1px solid var(--stroke-primary);border-radius:12px;background:var(--surface-white);text-align:center;font:600 34px Inter,system-ui,sans-serif;color:var(--text-primary);outline:none;caret-color:var(--blue-700);}
+.uds-otp__box:hover:not(:disabled){border-color:var(--stroke-secondary);}
+.uds-otp__box.is-active,.uds-otp__box:focus{border:1.5px solid var(--stroke-blue);}
+.uds-otp--error .uds-otp__box{border-color:var(--red-700);}
+.uds-otp--success .uds-otp__box{border-color:var(--green-700);}
+.uds-otp__box:disabled{background:var(--surface-disabled);}
+@media (max-width:480px){.uds-auth{padding:28px 20px 20px;gap:24px;}.uds-auth__title{font-size:24px;}.uds-auth__social{flex-wrap:wrap;}.uds-otp__box{height:52px;font-size:28px;}}

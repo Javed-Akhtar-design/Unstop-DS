@@ -232,3 +232,34 @@ export interface ConfirmDialogProps {
   /** Extra content such as a text field */
   children?: unknown;
 }
+export interface OtpInputProps {
+  length?: number; value?: string; onChange?: (v: string) => void; onComplete?: (code: string) => void;
+  state?: "verifying" | "error" | "success"; disabled?: boolean; autoFocus?: boolean; ariaLabel?: string;
+}
+export interface AuthDialogProps {
+  step?: "select" | "login" | "otp";
+  open?: boolean; onClose?: (e: unknown) => void; dismissible?: boolean; inline?: boolean;
+  title?: string; subtitle?: string;
+  /** select */
+  roles?: Array<{ id: string; title: string; desc: string; icon: string; iconSet?: string; color: string; glow: string }>;
+  onSelectRole?: (role: string) => void;
+  /** login */
+  role?: "candidate" | "employer"; onRoleChange?: (role: string) => void; roleTabs?: boolean;
+  socials?: Array<"google" | "linkedin" | "microsoft">; onSocial?: (provider: string) => void;
+  orLabel?: string; fieldLabel?: string; fieldType?: string; placeholder?: string;
+  email?: string; onEmailChange?: (v: string) => void;
+  continueLabel?: string; onContinue?: (email: string, role: string) => void; loading?: boolean;
+  onPasswordLogin?: ((e: unknown) => void) | false; termsHref?: string; privacyHref?: string;
+  /** otp */
+  channel?: "email" | "phone"; destination?: string; onChangeContact?: ((e: unknown) => void) | false;
+  otp?: string; otpLength?: number; onOtpChange?: (v: string) => void; onVerify?: (code: string) => void;
+  otpState?: "verifying" | "error" | "success"; errorText?: string;
+  /** default 60 */
+  resendSeconds?: number; onResend?: () => void;
+}
+export interface AuthFlowProps {
+  startAt?: "select" | "login"; channel?: "email" | "phone";
+  open?: boolean; inline?: boolean; onClose?: (e: unknown) => void;
+  onRole?: (role: string) => void; onSocial?: (provider: string, role: string) => void;
+  onDone?: (r: { role: string; code?: string; provider?: string }) => void; verifyDelay?: number;
+}

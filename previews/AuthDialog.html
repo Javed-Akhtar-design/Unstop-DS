@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · AuthDialog</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-grey);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:20px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,n=function(){};
+function Live(){var s=React.useState(false),open=s[0],set=s[1];var r=React.useState(""),res=r[0],setRes=r[1];
+ return h("div",null,h("h4",null,"Live · AuthFlow: pick a role → login → OTP (type any 6 digits)"),
+  h("div",{className:"row",style:{alignItems:"center"}},h(D.Button,{variant:"primary",size:"medium",onClick:function(){set(true);setRes("");}},"Register for this hackathon"),
+   res?h("span",{style:{fontSize:14,color:"var(--green-700)",fontWeight:600}},res):null),
+  open?h(D.AuthFlow,{startAt:"select",onClose:function(){set(false);},onDone:function(x){set(false);setRes("Signed in as "+x.role+(x.provider?" via "+x.provider:""));}}):null);}
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"Step 1 · Login (left-aligned) · Step 2 · Identify account type"),
+ h("div",{className:"row"},h(D.AuthDialog,{inline:true,step:"login",onClose:n}),h(D.AuthDialog,{inline:true,step:"select",onClose:n})),
+ h("h4",null,"Step 3 · OTP verify: email · phone with an incorrect code · verifying"),
+ h("div",{className:"row"},
+  h(D.AuthDialog,{inline:true,step:"otp",onClose:n,resendSeconds:56}),
+  h(D.AuthDialog,{inline:true,step:"otp",channel:"phone",destination:"+91 98*****210",otp:"482913",otpState:"error",onClose:n,resendSeconds:0})),
+ h("div",{className:"row",style:{marginTop:20}},h(D.AuthDialog,{inline:true,step:"otp",otp:"482913",otpState:"verifying",onClose:n,resendSeconds:41})),
+ h(Live)));
+</script></body></html>
