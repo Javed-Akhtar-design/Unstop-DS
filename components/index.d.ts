@@ -104,6 +104,8 @@ export interface ButtonProps {
   type?: "button" | "submit" | "reset";
   ariaLabel?: string;
   title?: string;
+  /** Timer overlay + "(NN)" after the label; self-running when remaining is omitted. */
+  countdown?: { seconds: number; remaining?: number; onDone?: () => void };
   /** Force a visual state for specs/previews. */
   state?: "default" | "hover" | "pressed";
   onClick?: (e: unknown) => void;
@@ -131,4 +133,133 @@ export interface ChipProps {
   state?: "hover";
   className?: string;
   style?: object;
+}
+
+export type DockAction = { label: string } & Omit<ButtonProps, "children">;
+export interface ButtonDockProps {
+  layout?: "two" | "two-between" | "two-right" | "three" | "single" | "mobile-horizontal" | "mobile-vertical";
+  primary?: DockAction;
+  secondary?: DockAction;
+  tertiary?: DockAction;
+  sticky?: boolean;
+  label?: string;
+  className?: string;
+  style?: object;
+}
+
+export interface SplitButtonProps {
+  children?: unknown; label?: string;
+  variant?: "primary" | "secondary";
+  size?: "large" | "medium" | "small" | "xsmall" | "tiny";
+  rounded?: boolean; disabled?: boolean;
+  onClick?: (e: unknown) => void;
+  /** Second-half icon (library name). Default "arrow-down-drop". */
+  icon?: string; onIconClick?: (e: unknown) => void; iconLabel?: string;
+  leftIcon?: string | unknown;
+  /** Force a hover look for specs/previews. */
+  state?: "label-hover" | "icon-hover";
+}
+export interface AIButtonProps {
+  children?: unknown; label?: string;
+  tone?: "light" | "dark";
+  size?: 32 | 40 | 48;
+  disabled?: boolean;
+  /** Highlight sweep; default true (off under reduced motion). */
+  shine?: boolean;
+  onClick?: (e: unknown) => void;
+  state?: "hover";
+}
+export interface NavHeaderProps {
+  title: string; subtitle?: string; titleId?: string;
+  /** 14 | 16 | 18 | 20 (default 18 on web and mobile) */
+  titleSize?: 14 | 16 | 18 | 20;
+  /** 60px tall instead of 70px */
+  mobile?: boolean;
+  /** Left arrow icon button */
+  back?: boolean; onBack?: (e: unknown) => void; backLabel?: string;
+  /** Left logo/avatar instead of the back arrow (Figma "Left icon" Type=Logo) */
+  logo?: unknown;
+  /** Right ✕ icon button */
+  close?: boolean; onClose?: (e: unknown) => void; closeLabel?: string;
+  /** Extra right-side icon or text buttons (Figma ".H-Right-btns") */
+  actions?: unknown;
+  /** Bottom 1px stroke-primary divider; default true */
+  divider?: boolean;
+}
+export interface DialogProps {
+  children?: unknown;
+  /** center = Center Popup, drawer = Sidedrawer, sheet = Mobile Bottom Drawer, mobile-center = Mobile center pop up */
+  variant?: "center" | "drawer" | "sheet" | "mobile-center";
+  /** center: 550 | 720 | 1150, drawer: 550 | 850 | 1150 */
+  size?: 550 | 720 | 850 | 1150;
+  open?: boolean; onClose?: (e: unknown) => void;
+  /** Backdrop click closes; default true */
+  dismissible?: boolean;
+  title?: string;
+  /** NavHeader props, or false for no header */
+  header?: Partial<NavHeaderProps> | false;
+  /** ButtonDock props (layout defaults to "two", or "mobile-horizontal" on mobile variants) */
+  footer?: Record<string, unknown>;
+  /** Image/area above the header (240px desktop, 160px mobile) */
+  banner?: unknown; bannerHeight?: number; bannerAlt?: string;
+  bodyPadding?: number | string; height?: number | string;
+  /** Render the panel in the page flow with no backdrop (docs, previews) */
+  inline?: boolean;
+}
+export interface DialogBodyProps {
+  title?: string; description?: unknown; children?: unknown;
+  /** Icon name (custom set by default, red-700), a node, or false */
+  icon?: string | unknown | false; iconSet?: string; iconColor?: string;
+  align?: "center" | "left";
+  /** heading 20 instead of 32, tighter padding */
+  mobile?: boolean;
+  titleSize?: 18 | 20 | 24 | 32;
+}
+export interface ConfirmDialogProps {
+  tone?: "info" | "error" | "success" | "warning";
+  title: string; description?: unknown;
+  /** Coloured line with an info icon under the description */
+  highlight?: string;
+  /** Image area above (300px desktop / 200px mobile) */
+  image?: unknown; imageAlt?: string;
+  /** Override the tone icon */
+  icon?: string; iconSet?: string;
+  /** Button props; primary gets the tone's variant (error → danger solid, success → success solid) */
+  primary?: Record<string, unknown>; secondary?: Record<string, unknown>;
+  layout?: string;
+  mobile?: boolean;
+  open?: boolean; onClose?: (e: unknown) => void; dismissible?: boolean; inline?: boolean;
+  /** Extra content such as a text field */
+  children?: unknown;
+}
+export interface OtpInputProps {
+  length?: number; value?: string; onChange?: (v: string) => void; onComplete?: (code: string) => void;
+  state?: "verifying" | "error" | "success"; disabled?: boolean; autoFocus?: boolean; ariaLabel?: string;
+}
+export interface AuthDialogProps {
+  step?: "select" | "login" | "otp";
+  open?: boolean; onClose?: (e: unknown) => void; dismissible?: boolean; inline?: boolean;
+  title?: string; subtitle?: string;
+  /** select */
+  roles?: Array<{ id: string; title: string; desc: string; icon: string; iconSet?: string; color: string; glow: string }>;
+  onSelectRole?: (role: string) => void;
+  /** login */
+  role?: "candidate" | "employer"; onRoleChange?: (role: string) => void; roleTabs?: boolean;
+  socials?: Array<"google" | "linkedin" | "microsoft">; onSocial?: (provider: string) => void;
+  orLabel?: string; fieldLabel?: string; fieldType?: string; placeholder?: string;
+  email?: string; onEmailChange?: (v: string) => void;
+  continueLabel?: string; onContinue?: (email: string, role: string) => void; loading?: boolean;
+  onPasswordLogin?: ((e: unknown) => void) | false; termsHref?: string; privacyHref?: string;
+  /** otp */
+  channel?: "email" | "phone"; destination?: string; onChangeContact?: ((e: unknown) => void) | false;
+  otp?: string; otpLength?: number; onOtpChange?: (v: string) => void; onVerify?: (code: string) => void;
+  otpState?: "verifying" | "error" | "success"; errorText?: string;
+  /** default 60 */
+  resendSeconds?: number; onResend?: () => void;
+}
+export interface AuthFlowProps {
+  startAt?: "select" | "login"; channel?: "email" | "phone";
+  open?: boolean; inline?: boolean; onClose?: (e: unknown) => void;
+  onRole?: (role: string) => void; onSocial?: (provider: string, role: string) => void;
+  onDone?: (r: { role: string; code?: string; provider?: string }) => void; verifyDelay?: number;
 }

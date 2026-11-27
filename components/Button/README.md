@@ -59,6 +59,7 @@ Text is Inter Medium with a line height of 1.3. With `rounded: false`, the corne
 | `underline` | Underline the label (`text` only) | `false` |
 | `href` | Renders an `<a>` | — |
 | `ariaLabel` | Required for icon-only buttons | — |
+| `countdown` | `{ seconds, remaining?, onDone? }`. A timer overlay shrinks across the button, and "(NN)" follows the label. Without `remaining` it runs by itself and calls `onDone` at 0. | — |
 | `state` | `hover` · `pressed`. Forces the look, for specs and previews only. | — |
 
 ## Rules
@@ -67,4 +68,11 @@ Text is Inter Medium with a line height of 1.3. With `rounded: false`, the corne
 - **Icon-only buttons** are square (height × height) and need `ariaLabel`.
 - **Confirming a destructive action:** `danger` + `solid` for the confirm, with a `secondary` Cancel next to it.
 
-The Figma "Timer animation" option isn't built yet.
+## Countdown (Figma "Timer" and "Timer BTN")
+For timed actions like "Resend OTP (30)", "Next question (03)" or auto-advance:
+- `h(Button, { variant: "black", countdown: { seconds: 30, onDone } }, "Resend OTP")`.
+- The overlay is `alpha-light-300` on filled buttons and `alpha-dark-200` on secondary, tertiary and outline ones. It shrinks from full to empty.
+- The count uses tabular numbers so the width doesn't jump.
+
+## Status button (Figma "Status Buttons")
+Figma's Status Buttons is a filled red, square button. Here that's `h(Button, { variant: "danger", solid: true, rounded: false }, "Label")`, with states following the system rules.

@@ -2,7 +2,7 @@
 
 Unstop's product design system, built step by step from the **💊 Unstop Design System** Figma file. It covers public-facing (marketing) pages, the internal app and dashboard, and the mobile test-taking experience. It is separate from the older org-wide "Unstop Design System" artifact, and the values here come straight from Figma variables.
 
-**Status:** Colours, Button, Chip, the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
+**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), login and verification (AuthDialog, AuthFlow, OtpInput), the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
 
 ## Colours
 
@@ -84,7 +84,17 @@ Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`.
 | **Avatar** | One person (round) or one company (square): initials, photo or logo, or a placeholder. 9 sizes, 9 colours, light or dark tone, optional status dot. Each colour uses the palette token that matches Figma's applied colour (see Notes). |
 | **AvatarGroup** | Overlapping stacks such as team members, applicants or partner companies, with a +N chip. |
 | **AvatarWithText** | An avatar beside a name and a subtext line, for list rows, comment authors, company cards and dropdown options. |
-| **Button** | Pill buttons by default: `primary`, `secondary`, `tertiary`, `text`, `black`, `success` and `danger` (outline, or `solid` for filled). 5 sizes (48 → 24), icons from the library, loading and disabled states. |
+| **Button** | Pill buttons by default: `primary`, `secondary`, `tertiary`, `text`, `black`, `success` and `danger` (outline, or `solid` for filled). 5 sizes (48 → 24), icons from the library, loading and disabled states, and a `countdown` timer. |
+| **ButtonDock** | Footer action bar for dialogs, drawers, wizards and pages. 7 layouts from Figma, from `two` (default) to `three`, `single` and `mobile-vertical`, using large pill buttons. |
+| **SplitButton** | A main action plus a dropdown half in one pill ("Publish ▾"). `primary` or `secondary`, Button sizes. |
+| **AIButton** | Purple→pink gradient pill with the AI sparkle and a shine sweep. `light` or `dark`, sizes 32, 40 and 48. For AI-powered actions only. |
+| **Dialog** | Center popup (550/720/1150), side drawer (550/850/1150), mobile bottom sheet and mobile center popup. NavHeader on top, ButtonDock at the bottom, optional banner. Backdrop `alpha-dark-800`, Esc/outside-click close. |
+| **ConfirmDialog** | Centered confirmation: `info`, `error`, `success`, `warning` with icon circle, title, description, highlight line, optional image, desktop or mobile. |
+| **NavHeader** | 70px (60 mobile) header: back arrow, title + subtitle, extra actions, close. |
+| **DialogBody** | Big centered or left heading block with head icon, for custom popups. |
+| **AuthFlow** | Drop-in login → OTP popup flow (optionally starting with Candidate/Employer). **Use whenever a user must log in or verify email/phone first.** |
+| **AuthDialog** | One step of it: `select`, `login` or `otp`, controlled. |
+| **OtpInput** | 6-box one-time-code field with auto-advance, paste, error/success/verifying states. |
 | **Chip** | Compact pills in three types: `choice` (outline or filled selection), `filter` (with counts) and `input` (removable values, 8px corners). Sizes 24 to 48. |
 | **Logo** | The Unstop `wordmark` (default), `mark` ("un" disc) and `pro`, in `tone: "brand"` (dark-blue-700) or `"white"`. SVG files are under **Assets › Logos**. |
 | **Icon** | 746 icons from Figma's Icons page in five sets: `stroked` (default), `filled`, `custom`, `duotone` (two tones: `color` + `duoColor`) and `social`. Coloured with tokens, e.g. `h(Icon, { name: "home", color: "icon-blue" })`. Browse them in the Icon preview. |
@@ -141,6 +151,18 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - Solid success and danger are additions.
   - The Tiny icon size (14px) is inferred. The Figma layer reads 24px, which would overflow a 24px button.
   - The Timer animation was not built.
+- **ButtonDock source:** the Figma "Button Dock" set (`node 10905:80962`, 7 variants) and its documentation frame.
+  - Height is 80px for single-row docks on web and mobile (16px top and bottom). This matches the Figma variants and was confirmed 26 Nov.
+  - Mobile stacks put secondary on top, then primary, as in the Figma variant (confirmed 26 Nov).
+  - The top border uses `stroke-primary` (#E2E2E2). The doc mentions #DADCE0.
+- **Rest of the Button page:**
+  - Split Button (`1093:1889`) becomes **SplitButton**. Each half hovers with the system tint: `alpha-dark-200` on primary (filled), `alpha-dark-100` on secondary. The Figma component was updated to match on 26 Nov.
+  - AI Button and Highlight (`10819:3156`, `10819:2787`) become **AIButton**. The gradient is `purple-700` → `pink-700`, the light tone is a 6% tint, and the shine runs every 3s. Dark hover uses `alpha-dark-200` instead of Figma's 16% black.
+  - Side Drawer & Popup page (`2001:8445` Popup, `10922:82362` Nav-Header, `10898:79171` Body, `10922:82513` Pop up) become **Dialog**, **ConfirmDialog**, **NavHeader** and **DialogBody**. Dot-named internals are props, not components. No backdrop is defined in Figma, so it's `alpha-dark-800` (60%, Javed's call). Confirmation circle fills and the warning icon use nearest tokens (blue/red/green/yellow-100, yellow-900). Inputs are placeholders until the Input component is built.
+  - Popup Type=Login (`.Login` `12298:67106`: Selection, Login, OTP Verify) becomes **AuthDialog**, **AuthFlow** and **OtpInput**. Every colour is an exact token. Added icons `mark-email-read`, `microsoft`, `linkedin-square`. In Figma, the Login and Selection ✕ were swapped to Icon button and the email field to Input.
+  - Timer and Timer BTN (`11283:49548`, `11283:51123`) become Button's `countdown`.
+  - Status Buttons (`4403:4548`) is `danger` + `solid` + `rounded: false`. Figma's #B52D00 and #942500 hover/pressed are off-palette, so the system rules apply.
+  - Icon (`11504:36835`) is the plain `Icon` component.
 - **Chip source:** the "New Chips and Selector" section (`node 10796:11691`) on the Chip ✅ page: Chips (54 variants), Filter-Chip (10) and input-Chip (15), plus the page's own documentation.
   - All colours match tokens exactly. Figma's `color/Text/Tertiary` (#AFAFAF) is `grey-500`, and `Grey/Black` (#121212) is `grey-1300`.
   - The count and ✕ colour on filled selected chips (`grey-300`) is an assumption, because Figma shows no filled chip with those.

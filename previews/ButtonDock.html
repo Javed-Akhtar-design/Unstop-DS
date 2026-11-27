@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · ButtonDock</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-grey);font-family:Inter,system-ui,sans-serif}
+h4{margin:14px 0 6px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.d{width:550px;border-radius:8px;overflow:hidden;background:var(--surface-white)}.m{width:375px}
+.body{height:24px}.cols{display:flex;gap:24px;align-items:flex-start}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,Dock=D.ButtonDock;
+function Box(t,cls,el){return h("div",null,h("h4",null,t),h("div",{className:"d "+(cls||"")},h("div",{className:"body"}),el));}
+var P={label:"Save changes",leftIcon:"check"},S={label:"Cancel"},T={label:"Close"};
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ Box("two · equal width (desktop default)","",h(Dock,{primary:P,secondary:S})),
+ Box("two-between","",h(Dock,{layout:"two-between",primary:P,secondary:{label:"Back"}})),
+ Box("two-right · page modals","",h(Dock,{layout:"two-right",primary:{label:"Confirm submit"},tertiary:S})),
+ Box("three · wizards","",h(Dock,{layout:"three",tertiary:{label:"Back to step 1"},secondary:{label:"Save draft"},primary:{label:"Continue",rightIcon:"arrow-right"}})),
+ Box("single","",h(Dock,{layout:"single",primary:{label:"Ok, got it"}})),
+ h("div",{className:"cols"},
+  Box("mobile-horizontal","m",h(Dock,{layout:"mobile-horizontal",primary:{label:"Accept"},secondary:{label:"Dismiss"}})),
+  Box("mobile-vertical","m",h(Dock,{layout:"mobile-vertical",secondary:{label:"Remind me later"},primary:{label:"Start test",leftIcon:"bolt-thunder-shock"},tertiary:T}))),
+ Box("destructive confirm","",h(Dock,{layout:"two-right",tertiary:S,primary:{label:"Delete account",variant:"danger",solid:true}}))
+));
+</script></body></html>

@@ -1,6 +1,6 @@
 ---
 name: unstop-ds
-description: Unstop's design system (colours, buttons, chips, avatars, breadcrumb, 746 icons, logo). Use when asked to "use unstop-ds" for Unstop mockups, or when the message contains "unstop-figma-mode" to design in Figma with approved library components only.
+description: Unstop's design system (colours, buttons, split/AI buttons, button dock, chips, avatars, breadcrumb, 746 icons, logo). Use when asked to "use unstop-ds" for Unstop mockups, or when the message contains "unstop-figma-mode" to design in Figma with approved library components only.
 ---
 
 # Unstop design system (unstop-ds)
@@ -41,7 +41,9 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
 
 1. **Start from the template.** Copy `templates/mockup.html`. For a single standalone file, inline `tokens.css`, `components/bundle.css` and `components/bundle.js` into it instead of linking them. React 18.3.1 loads from jsDelivr.
 2. **Find the components.** They are on `window.UnstopFigmaDS`:
-   - `Button`, `Chip`, `Icon`, `Logo`
+   - `Button` (incl. `countdown`), `ButtonDock`, `SplitButton`, `AIButton`, `Chip`, `Icon`, `Logo`
+   - `Dialog`, `ConfirmDialog`, `NavHeader`, `DialogBody`
+   - `AuthFlow`, `AuthDialog`, `OtpInput`: **whenever a screen needs the user to log in or verify their email or phone first, use `AuthFlow`** (or `AuthDialog` for a single step). Never design a new login or OTP popup.
    - `Avatar`, `AvatarGroup`, `AvatarWithText`
    - `Breadcrumb`
 3. **Build only with these components and tokens.** If something isn't in the system, build it from tokens and existing pieces. Tell the user it's not a system component.
@@ -70,6 +72,18 @@ Design only with the published library **💊 Unstop Design System**:
 | Component | Set key | Main properties |
 |---|---|---|
 | Buttons | `12a883303373581656f6b75d686b60ea9e1dbee4` | Type = Primary · Secondary · Tertiary · Text · Primary-Black · Success · Danger. Icon = No Icon · Left Icon · Right Icon. State. Size = Large · Medium · Small · Extra Small · Tiny. Rounded. Text. |
+| Button Dock | `3856a0267c8019f45e96d0303b5260ee532948a5` | Type = Two CTAs · Two CTAs Space Between · Right Aligned Two CTAs · Three CTAs · Single CTA · Mobile -horizontal-Buttons · Mobile -Vertical-Buttons. Use it for every dialog, drawer or wizard footer. |
+| Split Button | `fdac6c583f2af7dc807847c5f4a6ae7f9b06c611` | Type = Primary · Secondary. State. Size. Rounded. |
+| AI Button | `1335e08e1f32550b1996135c16a9601f944e454b` | Property 1 = Light · Dark. Property 2 = 32 · 40 · 48. Property 3 = Default · Hover · Disabled. Only for AI-powered actions. |
+| Status Buttons | `4f572c99307debb0c95124356837c0ca5a47c9b2` | State. A filled red square button for destructive or status actions. |
+| Timer BTN | `a86273dceb7f5956e987b8cbd65eb70278b93647` | Property 1 = 1 · 2 · 3. A countdown button (e.g. Resend OTP). |
+| Popup | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` | Type = Custom · Center Popup · Sidedrawer · Mobile Bottom Drawer · Confirmation popup · Mobile center pop up · Login. Nested size, header/footer and confirmation-type props live on the instance; set them, never detach. |
+| Pop up | `00e4ed8fde529bb0a4e7cee0692ccb7b9e916b3b` | Custom popup. Top bar, Image, Image close (default off), Input, Warning note, Checkbox. Property 1 = Web · Mobile. Body is exposed. |
+| Body | `6e6df121ec762b3ee8900829128a5182ddec0508` | Popup heading block. Head Icon. Close. Align = Center · Left. Type = Web · Mobile. |
+| Nav-Header | `f86838b22092c9dfa074bd675d47b16c8cee0f47` | Height = 70 · 60. Title 18px SemiBold by default (web and mobile). Type = Both Icons · Left Icon · Right Icon · No Icon. Divider. |
+| Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Type = Icon · Logo. Size = 40 · 32. |
+| Icon button | `b067afca847bef533339c10e861c95fe40e53e71` | The back and close icons in Nav-Header. Comes in through Nav-Header and Left icon; swap the icon, don't rebuild. |
+| Popup → Type=Login | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` | For any login or verification step, insert the `Popup` set with Type = Login and switch the nested `.Login` step (Selection · Login · OTP Verify). Don't detach or rebuild it. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
 | Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
 | input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |
@@ -79,6 +93,8 @@ Design only with the published library **💊 Unstop Design System**:
 | Grouped Avatar | `395bda61e40a89f9526eafac1d56947d0d041788` | Type. Size. |
 | Avatar with name | `685bf6ad103dd81b53e66a2f4d48126ab3ab6916` | Name. Subtext. Type. Avatar Size. |
 | Breadcrumb Default | `d0939e23dc2ae0cda60c9a10279af19b8d08cdb1` | No. of Menu. Size. |
+
+**Popups, drawers and dialogs in Figma:** always insert a `Popup` (or `Pop up`) instance and set its Type and nested properties. Its header is `Nav-Header` and its footer is always a `Button Dock` instance whose buttons come from `Buttons`. Never draw a footer or header by hand, and never place loose buttons at the bottom of a popup. Close (✕) buttons are always an `Icon button` with the `cut, cross, close` icon. **Only one ✕ per popup, always at its top-right corner.** With the top bar on, the ✕ is the Nav-Header's and `Image close` stays off. With the top bar off and an image on, turn `Image close` on. With neither, turn on the nested Body's `Close`. Confirmation popups already show one. Fields are always `Input`, never `.Input`. In code, the same rule applies: `Dialog` and `ConfirmDialog` with `NavHeader` and the `footer` (ButtonDock) prop. The backdrop is `alpha-dark-800` (60%).
 
 - **Icons:** grey icon components from the Icons page. Recolour them only by binding to `color/Icon/*` variables. Don't use the "Blue" icon copies.
 - **Other components:** for anything not listed, run `search_design_system` scoped to the library key. Check the result's location against rule 2 before using it. If you're unsure whether it's approved, ask.

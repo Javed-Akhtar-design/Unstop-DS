@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · SplitButton</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif}h4{margin:14px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.c{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.c small{font-size:10px;color:var(--text-secondary)}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,S=D.SplitButton;
+function C(t,el){return h("span",{className:"c"},el,h("small",null,t));}
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"States · primary & secondary"),
+ h("div",{className:"row"},C("default",h(S,{},"Publish")),C("label hover",h(S,{state:"label-hover"},"Publish")),C("icon hover",h(S,{state:"icon-hover"},"Publish")),C("disabled",h(S,{disabled:true},"Publish"))),
+ h("div",{className:"row",style:{marginTop:10}},C("default",h(S,{variant:"secondary"},"Export")),C("label hover",h(S,{variant:"secondary",state:"label-hover"},"Export")),C("icon hover",h(S,{variant:"secondary",state:"icon-hover"},"Export")),C("disabled",h(S,{variant:"secondary",disabled:true},"Export"))),
+ h("h4",null,"Sizes · large · medium · small · xsmall · tiny, and square"),
+ h("div",{className:"row"},["large","medium","small","xsmall","tiny"].map(function(z){return h(S,{key:z,size:z},"Publish");}),h(S,{size:"medium",rounded:false,variant:"secondary"},"Export"))
+));
+</script></body></html>
