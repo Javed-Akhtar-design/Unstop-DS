@@ -32,4 +32,6 @@ Override copy with `title`, `subtitle`, `continueLabel`, `fieldLabel`, `placehol
 ## Notes
 - All colours are exact palette tokens: `grey-1100`, `grey-800`, `grey-50`, `grey-200`, `grey-500`, `blue-700`, `blue-100`, `yellow-200`, `yellow-900`, `red-700`.
 - New icons: `mark-email-read` (custom), and `microsoft` and `linkedin-square` (social, brand colours).
-- The tabs, social buttons and OTP boxes aren't library components yet in Figma. In code, the social buttons are the system secondary `Button`; the tabs and OTP boxes are built from tokens.
+- Social buttons are the secondary Large rounded `Button` with a left icon, in Figma and code. Logos keep their brand colours: `google-2`, `linkedin-square`, `microsoft` (Figma: Icons → Social).
+- Every step has one ✕ at the top right (40px tertiary Icon button), the OTP step included.
+- The Candidate/Employer tabs and the OTP boxes are built from tokens for now. The tabs will move to the Tab component once it's shared.
