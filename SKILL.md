@@ -43,6 +43,7 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
 2. **Find the components.** They are on `window.UnstopFigmaDS`:
    - `Button` (incl. `countdown`), `ButtonDock`, `SplitButton`, `AIButton`, `Chip`, `Icon`, `Logo`
    - `Dialog`, `ConfirmDialog`, `NavHeader`, `DialogBody`
+   - `Tabs` (`variant` underline | frame)
    - `AuthFlow`, `AuthDialog`, `OtpInput`: **whenever a screen needs the user to log in or verify their email or phone first, use `AuthFlow`** (or `AuthDialog` for a single step). Never design a new login or OTP popup.
    - `Avatar`, `AvatarGroup`, `AvatarWithText`
    - `Breadcrumb`
@@ -84,6 +85,7 @@ Design only with the published library **💊 Unstop Design System**:
 | Left icon | `79f3fc559da0ca10d060e9b3409b2d8654337ed6` | Type = Icon · Logo. Size = 40 · 32. |
 | Icon button | `b067afca847bef533339c10e861c95fe40e53e71` | The back and close icons in Nav-Header. Comes in through Nav-Header and Left icon; swap the icon, don't rebuild. |
 | Popup → Type=Login | `9ca6cc285a1271e24f6c68e411cbebb798719ecc` | For any login or verification step, insert the `Popup` set with Type = Login and switch the nested `.Login` step (Selection · Login · OTP Verify). Don't detach or rebuild it. |
+| Tab | `81845571258a760b972925b2ddff3e7a35260121` | Property 1 = Underline (page/section navigation) · Frame (segmented switch). Set the nested Menu Tab-1 / .Tabs-Frame count, height and text size on the instance; hide extra items rather than detaching. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
 | Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
 | input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |

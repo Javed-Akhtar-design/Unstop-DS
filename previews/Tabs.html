@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Tabs</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:22px 0 8px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.stack>*{margin-bottom:12px}.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,T=D.Tabs;
+var base=[{id:"all",label:"All",count:24},{id:"live",label:"Live",count:8},{id:"upcoming",label:"Upcoming",count:12},{id:"closed",label:"Closed",disabled:true}];
+var icons=[{id:"comp",label:"Competitions",icon:"award-star"},{id:"jobs",label:"Jobs",icon:"job"},{id:"intern",label:"Internships",icon:"internship-new"}];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"Underline · 14px · heights 70 · 56 · 48 (default) · 40  (← → keys move between tabs; ‘Closed’ is disabled)"),
+ h("div",{className:"stack"},[70,56,48,40].map(function(x){return h(T,{key:x,height:x,items:base,defaultValue:"live"});})),
+ h("h4",null,"Underline · 12px · with icons · counts"),
+ h("div",{className:"stack"},h(T,{size:12,height:40,items:base}),h(T,{items:icons})),
+ h("h4",null,"Frame · 14px · 32 · 40 (default) · 48"),
+ h("div",{className:"stack"},[32,40,48].map(function(x){return h("div",{key:x},h(T,{variant:"frame",height:x,items:base,defaultValue:"live"}));})),
+ h("h4",null,"Frame · 12px with icons · full width (two options, e.g. the login popup)"),
+ h("div",{className:"row"},h(T,{variant:"frame",size:12,items:icons}),h("div",{style:{width:470}},h(T,{variant:"frame",fullWidth:true,items:[{id:"c",label:"I’m a Candidate"},{id:"e",label:"I’m an Employer"}]})))
+));
+</script></body></html>
