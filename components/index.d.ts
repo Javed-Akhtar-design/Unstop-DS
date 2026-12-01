@@ -263,3 +263,19 @@ export interface AuthFlowProps {
   onRole?: (role: string) => void; onSocial?: (provider: string, role: string) => void;
   onDone?: (r: { role: string; code?: string; provider?: string }) => void; verifyDelay?: number;
 }
+export interface TabItem { id: string; label: string; icon?: string | unknown; iconSet?: string; rightIcon?: string | unknown; rightIconSet?: string; count?: number | string; disabled?: boolean }
+export interface TabsProps {
+  items: TabItem[];
+  /** underline (default) = Figma Underline; frame = Figma Frame (segmented) */
+  variant?: "underline" | "frame";
+  /** underline: 40 | 48 | 56 | 70 (default 48); frame: 32 | 40 | 48 (default 40) */
+  height?: 32 | 40 | 48 | 56 | 70;
+  /** text size, default 14 */
+  size?: 12 | 14;
+  value?: string; defaultValue?: string; onChange?: (id: string) => void;
+  /** frame: stretch tabs to equal widths */
+  fullWidth?: boolean;
+  /** fade the right edge (scrollable tabs) */
+  fade?: boolean;
+  ariaLabel?: string; idPrefix?: string; className?: string;
+}

@@ -20,7 +20,7 @@ Figma: `Popup` → **Type=Login**, which nests `.Login` (`12298:67106`) with thr
 | Step | Contents |
 |---|---|
 | `select` | Centered title "Identify Your Account Type" (32 Bold) + subtitle, two role cards (r16, `alpha-dark-100` border, 72px white icon circle, soft `yellow-200` / `blue-100` glow, title 18 SemiBold, arrow). `onSelectRole(role)`. |
-| `login` | Left title "Login or Signup on Unstop", Candidate/Employer segmented tabs, Google · LinkedIn · Microsoft secondary Buttons, "Or Continue with Email" divider, Email Id field (required), primary Button "Continue with OTP", text Button "Login with Password", terms line with blue links. `onSocial(provider)`, `onContinue(email, role)`, `onPasswordLogin`. |
+| `login` | Left title "Login or Signup on Unstop", Candidate/Employer `Tabs` (Frame), Google · LinkedIn · Microsoft secondary Buttons, "Or Continue with Email" divider, Email Id field (required), primary Button "Continue with OTP", text Button "Login with Password", terms line with blue links. `onSocial(provider)`, `onContinue(email, role)`, `onPasswordLogin`. |
 | `otp` | 64px `blue-100` badge with `mark-email-read` (or a phone icon), centered "Verify Your Email" / "Verify Your Phone Number", masked `destination` in bold, text Button "Change Email"/"Change Number", `OtpInput`, "Didn't receive the OTP yet?" with a red `Resend in N sec` timer that turns into a "Resend OTP" text Button. `otpState`: `verifying` (spinner + "Verifying...") · `error` · `success`. `onVerify(code)`, `onResend`. |
 
 Override copy with `title`, `subtitle`, `continueLabel`, `fieldLabel`, `placeholder`. Hide parts with `roleTabs={false}`, `socials={["google"]}`, `onPasswordLogin={false}`.
@@ -34,4 +34,4 @@ Override copy with `title`, `subtitle`, `continueLabel`, `fieldLabel`, `placehol
 - New icons: `mark-email-read` (custom), and `microsoft` and `linkedin-square` (social, brand colours).
 - Social buttons are the secondary Large rounded `Button` with a left icon, in Figma and code. Logos keep their brand colours: `google-2`, `linkedin-square`, `microsoft` (Figma: Icons → Social).
 - Every step has one ✕ at the top right (40px tertiary Icon button), the OTP step included.
-- The Candidate/Employer tabs and the OTP boxes are built from tokens for now. The tabs will move to the Tab component once it's shared.
+- The Candidate/Employer switch is `Tabs` (Frame, 40px, full width) in code and the Tab component in Figma. The OTP boxes are built from tokens.
