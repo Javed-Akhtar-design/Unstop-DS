@@ -503,11 +503,11 @@
     if (p.actions) right.push(h("span", { key: "a", className: "uds-nav__actions" }, p.actions));
     if (p.onClose || p.close) right.push(h("span", { key: "x" }, iconBtn("cut-cross-close", p.closeLabel || "Close", p.onClose)));
     return h("div", { className: cx("uds-nav", mobile ? "uds-nav--mobile" : null, p.divider === false ? null : "uds-nav--divider", p.className),
-      style: { height: mobile ? 60 : 70, paddingLeft: left ? (mobile ? 10 : 12) : (mobile ? 16 : 24), paddingRight: right.length ? (mobile ? 10 : 12) : (mobile ? 16 : 24) } },
+      style: { height: mobile ? 60 : 70, paddingLeft: left ? (mobile ? 10 : 12) : (mobile ? 16 : 24), paddingRight: right.length ? (mobile ? 10 : 12) : (mobile ? 16 : 20) } },
       h("div", { className: "uds-nav__lead" }, left,
         h("div", { className: "uds-nav__label" },
           h("div", { className: "uds-nav__title", id: p.titleId, style: { fontSize: titleSize } }, p.title),
-          p.subtitle ? h("div", { className: "uds-nav__sub", style: { fontSize: titleSize >= 18 ? 14 : 12 } }, p.subtitle) : null)),
+          p.subtitle ? h("div", { className: "uds-nav__sub" }, p.subtitle) : null)),
       right.length ? h("div", { className: "uds-nav__trail" }, right) : null);
   }
 
@@ -521,7 +521,8 @@
     var size = p.titleSize || (mobile ? 20 : 32);
     return h("div", { className: cx("uds-dbody", "uds-dbody--" + align, p.className), style: { padding: mobile ? "20px 16px" : 24 } },
       p.icon !== false && p.icon != null ? h("div", { className: "uds-dbody__icon" },
-        typeof p.icon === "string" ? h(Icon, { name: p.icon, set: p.iconSet || "custom", size: mobile ? 32 : 37, color: p.iconColor || "red-700" }) : p.icon) : null,
+        h("span", { className: "uds-dbody__circle", style: { width: mobile ? 56 : 64, height: mobile ? 56 : 64, background: "var(--" + (p.iconBg || "red-100") + ")" } },
+          typeof p.icon === "string" ? h(Icon, { name: p.icon, set: p.iconSet || "custom", size: mobile ? 32 : 37, color: p.iconColor || "red-700" }) : p.icon)) : null,
       h("div", { className: "uds-dbody__text" },
         p.title ? h("div", { className: "uds-dbody__title", style: { fontSize: size } }, p.title) : null,
         p.description ? h("div", { className: "uds-dbody__desc", style: { fontSize: mobile ? 12 : 14 } }, p.description) : null,
@@ -552,7 +553,7 @@
     var sizes = DIALOG_SIZES[variant];
     var width = sizes ? (sizes.indexOf(Number(p.size)) >= 0 ? Number(p.size) : sizes[0]) : (variant === "sheet" || p.inline ? "100%" : "calc(100% - 32px)");
     var header = p.header === false ? null : h(NavHeader, Object.assign({ mobile: mobile, titleId: ids + "-t", onClose: p.onClose }, p.header || {}, { title: (p.header && p.header.title) || p.title }));
-    var footer = p.footer ? h(ButtonDock, Object.assign({ layout: mobile ? "mobile-horizontal" : "two" }, p.footer)) : null;
+    var footer = p.footer ? h(ButtonDock, Object.assign({ layout: mobile ? "mobile-horizontal" : (p.banner ? "two" : "two-between") }, p.footer)) : null;
     var panel = h("div", {
       className: cx("uds-dlg", "uds-dlg--" + variant, p.className), role: "dialog", "aria-modal": p.inline ? undefined : true,
       "aria-labelledby": header ? ids + "-t" : undefined, "aria-label": header ? undefined : (p.title || "Dialog"),
@@ -561,7 +562,7 @@
       !header && p.onClose && p.close !== false ? h(Button, { variant: "tertiary", size: "small", rounded: !!p.banner, className: "uds-dlg__close" + (p.banner ? "" : " uds-dlg__close--flat"), ariaLabel: "Close", onClick: p.onClose, leftIcon: "cut-cross-close" }) : null,
       header,
       p.banner ? h("div", { className: "uds-dlg__banner", style: { height: p.bannerHeight || (mobile ? 160 : 240) } }, typeof p.banner === "string" ? h("img", { src: p.banner, alt: p.bannerAlt || "" }) : p.banner) : null,
-      h("div", { className: "uds-dlg__body", style: { padding: p.bodyPadding != null ? p.bodyPadding : (mobile ? 16 : 20) } }, p.children),
+      h("div", { className: "uds-dlg__body", style: { padding: p.bodyPadding != null ? p.bodyPadding : (mobile ? 16 : (variant === "center" ? 24 : 20)) } }, p.children),
       footer);
     if (p.inline) return panel;
     return h("div", { className: cx("uds-dlg-backdrop", "uds-dlg-backdrop--" + variant), onMouseDown: function (e) { if (e.target === e.currentTarget && p.onClose && p.dismissible !== false) p.onClose(e); } }, panel);
@@ -584,7 +585,7 @@
     var open = p.open !== false;
     useEscape(open && !p.inline, p.onClose);
     if (!open) return null;
-    var circle = mobile ? 48 : 60, ic = mobile ? 30 : 36;
+    var circle = mobile ? 48 : 56, ic = mobile ? 30 : 36;
     var primary = p.primary ? Object.assign({}, t.primary, p.primary) : null;
     var panel = h("div", { className: cx("uds-dlg", "uds-dlg--confirm", mobile ? "uds-dlg--confirm-m" : null, p.className), role: "alertdialog", "aria-modal": p.inline ? undefined : true,
         "aria-label": p.title || "Confirm", style: { width: mobile ? "100%" : 550, maxWidth: mobile ? 375 : undefined } },
@@ -595,7 +596,7 @@
         h("div", { className: "uds-confirm__text", style: { gap: mobile ? 10 : 12 } },
           h("div", { className: "uds-confirm__title", style: { fontSize: mobile ? 18 : 20 } }, p.title || "Message"),
           p.description ? h("div", { className: "uds-confirm__desc", style: { fontSize: mobile ? 12 : 14 } }, p.description) : null,
-          p.highlight ? h("div", { className: "uds-confirm__hl", style: { color: "var(--" + t.fg + ")", fontSize: mobile ? 12 : 14 } }, h(Icon, { name: "info", set: "filled", size: 16, color: t.fg }), h("span", null, p.highlight)) : null),
+          p.highlight ? h("div", { className: "uds-confirm__hl", style: { color: "var(--" + t.fg + ")", fontSize: mobile ? 12 : 14 } }, h(Icon, { name: p.icon || t.icon, set: p.icon ? (p.iconSet || "filled") : t.set, size: 16, color: t.fg }), h("span", null, p.highlight)) : null),
         p.children ? h("div", { className: "uds-confirm__extra" }, p.children) : null),
       (primary || p.secondary) ? h(ButtonDock, { layout: mobile ? "mobile-horizontal" : (p.layout || "two"), primary: primary, secondary: p.secondary }) : null);
     if (p.inline) return panel;

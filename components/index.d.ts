@@ -210,6 +210,8 @@ export interface DialogBodyProps {
   title?: string; description?: unknown; children?: unknown;
   /** Icon name (custom set by default, red-700), a node, or false */
   icon?: string | unknown | false; iconSet?: string; iconColor?: string;
+  /** Circle fill token behind the icon, default red-100 */
+  iconBg?: string;
   align?: "center" | "left";
   /** heading 20 instead of 32, tighter padding */
   mobile?: boolean;

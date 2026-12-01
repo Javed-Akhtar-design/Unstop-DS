@@ -15,7 +15,7 @@ Figma: `Popup` → **Type=Login**, which nests `.Login` (`12298:67106`) with thr
 
 ## AuthDialog: one step, controlled
 
-`step`: `"select"` · `"login"` · `"otp"`. 550 wide, padding 40, gap 32, radius 16, same backdrop as other dialogs (`alpha-dark-800`). One ✕ at the top right (40px tertiary icon Button with `cut-cross-close`).
+`step`: `"select"` · `"login"` · `"otp"`. 550 wide, padding 40, gap 32, radius 20 with a 1px `alpha-dark-100` border, same backdrop as other dialogs (`alpha-dark-800`). One ✕ at the top right (40px tertiary icon Button with `cut-cross-close`).
 
 | Step | Contents |
 |---|---|
