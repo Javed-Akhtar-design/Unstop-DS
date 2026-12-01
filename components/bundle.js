@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"},{"name":"SplitButton"},{"name":"AIButton"},{"name":"NavHeader"},{"name":"Dialog"},{"name":"ConfirmDialog"},{"name":"DialogBody"},{"name":"OtpInput"},{"name":"AuthDialog"},{"name":"AuthFlow"}]} */
+/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"},{"name":"SplitButton"},{"name":"AIButton"},{"name":"NavHeader"},{"name":"Dialog"},{"name":"ConfirmDialog"},{"name":"DialogBody"},{"name":"OtpInput"},{"name":"AuthDialog"},{"name":"AuthFlow"},{"name":"Tabs"}]} */
 (function () {
   var h = window.React.createElement;
 
@@ -697,11 +697,9 @@
       var socials = p.socials || ["google", "linkedin", "microsoft"];
       body = [head(p.title || "Login or Signup on Unstop", p.subtitle || "Log in to discover competitions, jobs, and internships built for you."),
         h("div", { key: "f", className: "uds-auth__form" },
-          p.roleTabs === false ? null : h("div", { className: "uds-auth__tabs", role: "tablist" }, AUTH_ROLES.map(function (r) {
-            var on = role === r.id;
-            return h("button", { key: r.id, type: "button", role: "tab", "aria-selected": on, className: cx("uds-auth__tab", on ? "is-on" : null),
-              onClick: function () { setRole(r.id); if (p.onRoleChange) p.onRoleChange(r.id); } }, r.title);
-          })),
+          p.roleTabs === false ? null : h(Tabs, { variant: "frame", height: 40, size: 14, fullWidth: true, ariaLabel: "Account type", value: role,
+            items: AUTH_ROLES.map(function (r) { return { id: r.id, label: r.title }; }),
+            onChange: function (id) { setRole(id); if (p.onRoleChange) p.onRoleChange(id); } }),
           h("div", { className: "uds-auth__group" },
             h("div", { className: "uds-auth__label" }, "Sign in or create your account using"),
             h("div", { className: "uds-auth__social" }, socials.map(function (k) {
@@ -768,6 +766,59 @@
     });
   }
 
+  /* ───────────── Tabs — Figma "Tab" (Underline · Frame) ───────────── */
+
+  /**
+   * Tabs — variant "underline" (Menu Tab-1) or "frame" (.Tabs-Frame, segmented).
+   * items: [{ id, label, icon?, rightIcon?, count?, disabled? }]
+   */
+  var TAB_UL_H = [40, 48, 56, 70], TAB_FR_H = [32, 40, 48];
+  function Tabs(props) {
+    var p = props || {};
+    var R = window.React;
+    var variant = p.variant === "frame" ? "frame" : "underline";
+    var fs = Number(p.size) === 12 ? 12 : 14;
+    var hs = variant === "frame" ? TAB_FR_H : TAB_UL_H;
+    var height = hs.indexOf(Number(p.height)) >= 0 ? Number(p.height) : (variant === "frame" ? 40 : 48);
+    var items = p.items || [];
+    var first = items.filter(function (it) { return !it.disabled; })[0];
+    var st = R.useState(p.defaultValue != null ? p.defaultValue : (first && first.id)), inner = st[0], setInner = st[1];
+    var value = p.value != null ? p.value : inner;
+    var refs = R.useRef({});
+    var icon = fs === 14 ? 18 : 16;
+    function pick(id) { if (p.value == null) setInner(id); if (p.onChange) p.onChange(id); }
+    function move(from, dir) {
+      var en = items.filter(function (it) { return !it.disabled; });
+      var i = en.findIndex(function (it) { return it.id === from; });
+      var nx = en[(i + dir + en.length) % en.length];
+      if (nx) { pick(nx.id); var el = refs.current[nx.id]; if (el) el.focus(); }
+    }
+    var pad = variant === "frame" ? (height === 48 ? 4 : 2) : 0;
+    var tabs = items.map(function (it) {
+      var on = it.id === value;
+      var ic = function (n, set) { return typeof n === "string" ? h(Icon, { name: n, set: set || it.iconSet, size: icon }) : n; };
+      return h("button", {
+        key: it.id, type: "button", role: "tab", id: p.idPrefix ? p.idPrefix + "-" + it.id : undefined,
+        "aria-selected": on, "aria-controls": p.idPrefix ? p.idPrefix + "-panel-" + it.id : undefined,
+        tabIndex: on ? 0 : -1, disabled: it.disabled,
+        ref: function (el) { refs.current[it.id] = el; },
+        className: cx("uds-tab", on ? "is-on" : null),
+        style: variant === "frame" ? { height: height - pad * 2 } : { height: height },
+        onClick: function () { pick(it.id); },
+        onKeyDown: function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); move(it.id, 1); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); move(it.id, -1); }
+        }
+      }, h("span", { className: "uds-tab__pill" },
+          it.icon ? ic(it.icon) : null,
+          h("span", { className: "uds-tab__label" }, it.label),
+          it.count != null ? h("span", { className: "uds-tab__count" }, "(" + it.count + ")") : null,
+          it.rightIcon ? ic(it.rightIcon, it.rightIconSet) : null));
+    });
+    return h("div", { className: cx("uds-tabs", "uds-tabs--" + variant, "uds-tabs--" + fs, "uds-tabs--h" + height, p.fullWidth ? "uds-tabs--full" : null, p.fade ? "uds-tabs--fade" : null, p.className),
+      role: "tablist", "aria-label": p.ariaLabel, style: variant === "frame" ? { padding: pad, height: height } : undefined }, tabs);
+  }
+
   window.UnstopFigmaDS = {
     Avatar: Avatar,
     AvatarGroup: AvatarGroup,
@@ -787,6 +838,7 @@
     OtpInput: OtpInput,
     AuthDialog: AuthDialog,
     AuthFlow: AuthFlow,
+    Tabs: Tabs,
     iconNames: iconNames,
     iconSets: Object.keys(ICONS),
     avatarSizes: SIZE_LIST.slice(),
