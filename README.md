@@ -119,6 +119,20 @@ h(AvatarWithText, { name: "Riya Shah", subtext: "riya@unstop.com", size: 40 })
 
 Sizes for mockups: use 16–24 inside dense tables and chips, 32–40 in list rows and navigation, 48–56 in cards, and 96–144 in profile headers.
 
+
+## Mobile
+
+Every component is checked at 375px and 320px phone widths: nothing scrolls the page sideways.
+
+- **Dialogs** are never wider than the screen (16px margin). Centre popups and confirmations go full width under 480px with 16px padding. Side drawers go full screen. Confirmations switch to the mobile size: a 48px icon, an 18px title and 12px text.
+- **Button docks**: buttons share the row and shrink, and long labels end in "…". In a three-button dock, the text action moves to its own line under the two buttons. Keep dock labels short on mobile, or use `mobile-vertical`.
+- **Login popup**: the social buttons show only the logo under 480px; the names are still read by screen readers.
+- **Date range**: From and To stack vertically under 480px.
+- **Breadcrumb, Tabs, multi-select chips** scroll sideways on one line, never wrapping into the page.
+- **AvatarWithText, NavHeader, Split button**: long text ends in "…".
+- **Touch**: on touch screens, small controls get an invisible 44×44 tap area. This covers text buttons, the field eye and chevron icons, editor tools, chip ✕ and the terms links. Their look doesn't change.
+- **iPhone**: text fields use 16px on iOS so Safari doesn't zoom in when one is tapped. Everywhere else they use the design's 14px.
+
 ## Working in Figma
 
 Rules for using the Figma library (💊 Unstop Design System), both when building this system and when designing screens in Figma:

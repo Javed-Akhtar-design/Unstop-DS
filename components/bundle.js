@@ -979,7 +979,7 @@
           onChange: function (e) { var n = val.slice(); n[i] = e.target.value; setVal(n, e); } }, i === 0 ? aria(p, id) : {})),
         h("span", { className: "uds-field__ricon", style: { marginLeft: 4 } }, h(Icon, { name: "calendar-month", set: "stroked", size: S.icon, color: p.disabled ? "icon-tertiary" : "icon-secondary" })));
     }
-    return Field(p, id, Joined(p, sz, [half(0), half(1)]));
+    return Field(p, id, h("div", { className: cx(boxClass(p, sz), "uds-field__joined", "uds-field__joined--range") }, [half(0), half(1)]));
   }
 
   /** MultiSelect — Figma "Multi-selection": input chips + typing + dropdown list. */

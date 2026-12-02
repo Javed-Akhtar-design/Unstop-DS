@@ -45,6 +45,8 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
    - `Dialog`, `ConfirmDialog`, `NavHeader`, `DialogBody`
    - `Tabs` (`variant` underline | frame)
    - `Input`, `Textarea`, `PhoneInput`, `SelectInput`, `DateRangeInput`, `MultiSelect`: every form field. Never hand-build an input.
+
+**Mobile:** every component works at 320–375px, so mockups for phones use the same components. Under 480px, dialogs go full width, docks shrink, the date range stacks and the login's social buttons show only logos. On mobile screens, prefer `Dialog variant="sheet"` or `"mobile-center"`, `ButtonDock` `mobile-horizontal`/`mobile-vertical`, and `NavHeader mobile`.
    - `AuthFlow`, `AuthDialog`, `OtpInput`: **whenever a screen needs the user to log in or verify their email or phone first, use `AuthFlow`** (or `AuthDialog` for a single step). Never design a new login or OTP popup.
    - `Avatar`, `AvatarGroup`, `AvatarWithText`
    - `Breadcrumb`
