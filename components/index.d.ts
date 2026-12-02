@@ -210,6 +210,8 @@ export interface DialogBodyProps {
   title?: string; description?: unknown; children?: unknown;
   /** Icon name (custom set by default, red-700), a node, or false */
   icon?: string | unknown | false; iconSet?: string; iconColor?: string;
+  /** Circle fill token behind the icon, default red-100 */
+  iconBg?: string;
   align?: "center" | "left";
   /** heading 20 instead of 32, tighter padding */
   mobile?: boolean;
@@ -278,4 +280,43 @@ export interface TabsProps {
   /** fade the right edge (scrollable tabs) */
   fade?: boolean;
   ariaLabel?: string; idPrefix?: string; className?: string;
+}
+interface FieldBase {
+  label?: string; required?: boolean; info?: string; labelAddon?: unknown;
+  hint?: string; error?: string | boolean;
+  /** 48 (default) | 40 | 32 */
+  size?: 48 | 40 | 32; textSize?: 12 | 14; rounded?: boolean;
+  disabled?: boolean; readOnly?: boolean; placeholder?: string; id?: string; name?: string; autoFocus?: boolean;
+  className?: string; style?: object;
+}
+export interface InputProps extends FieldBase {
+  value?: string; defaultValue?: string; onChange?: (v: string, e?: unknown) => void;
+  type?: string; leftIcon?: string | unknown; leftIconSet?: string; rightIcon?: string | unknown; rightIconSet?: string;
+  verified?: boolean; prefix?: string; suffix?: string; action?: unknown;
+  maxLength?: number; showCount?: boolean; autoComplete?: string; inputMode?: string;
+  onBlur?: (e: unknown) => void; onFocus?: (e: unknown) => void; onKeyDown?: (e: unknown) => void;
+}
+export interface TextareaProps extends FieldBase {
+  value?: string; defaultValue?: string; onChange?: (v: string, e?: unknown) => void;
+  /** Figma Text Editor toolbar */ editor?: boolean;
+  minHeight?: number; maxHeight?: number; maxLength?: number; showCount?: boolean; onKeyDown?: (e: unknown) => void;
+}
+export interface PhoneInputProps extends FieldBase {
+  value?: string; defaultValue?: string; onChange?: (v: string, e?: unknown) => void;
+  /** ISO code: IN (default), US, GB, AE, SG, AU, CA */ country?: string; onCountryChange?: (c: string) => void;
+  verified?: boolean; maxLength?: number; action?: unknown;
+}
+export interface SelectInputProps extends FieldBase {
+  value?: string; defaultValue?: string; onChange?: (v: string, e?: unknown) => void; type?: string;
+  options: Array<string | { value: string; label: string }>; option?: string; defaultOption?: string; onOptionChange?: (v: string) => void;
+  selectLabel?: string; selectWidth?: number;
+}
+export interface DateRangeInputProps extends FieldBase {
+  value?: [string, string]; defaultValue?: [string, string]; onChange?: (v: [string, string], e?: unknown) => void;
+  /** default ["From:", "To:"] */ prefixes?: [string, string];
+}
+export interface MultiSelectProps extends FieldBase {
+  options: Array<string | { value: string; label: string }>;
+  value?: string[]; defaultValue?: string[]; onChange?: (v: string[]) => void;
+  /** allow adding values not in options */ creatable?: boolean;
 }

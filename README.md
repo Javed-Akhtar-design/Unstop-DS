@@ -2,7 +2,7 @@
 
 Unstop's product design system, built step by step from the **💊 Unstop Design System** Figma file. It covers public-facing (marketing) pages, the internal app and dashboard, and the mobile test-taking experience. It is separate from the older org-wide "Unstop Design System" artifact, and the values here come straight from Figma variables.
 
-**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), login and verification (AuthDialog, AuthFlow, OtpInput), Tabs, the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
+**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), login and verification (AuthDialog, AuthFlow, OtpInput), Tabs, form fields (Input, Textarea, PhoneInput, SelectInput, DateRangeInput, MultiSelect), the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
 
 ## Colours
 
@@ -96,6 +96,12 @@ Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`.
 | **AuthDialog** | One step of it: `select`, `login` or `otp`, controlled. |
 | **OtpInput** | 6-box one-time-code field with auto-advance, paste, error/success/verifying states. |
 | **Tabs** | Underline tabs (40/48/56/70) for page navigation, Frame tabs (32/40/48) for segmented switches. Counts, icons, disabled, keyboard arrows. |
+| **Input** | Text field: 48/40/32, icons, password eye, verified, prefix/suffix, counter, error that stays while typing. |
+| **Textarea** | Auto-grows 48 → 168 then scrolls; `editor` adds the formatting toolbar. |
+| **PhoneInput** | Flag + country code + number. |
+| **SelectInput** | Select segment + text (Figma "Select + Text"). |
+| **DateRangeInput** | From / To halves with calendar icons (Figma "Date range"). |
+| **MultiSelect** | Chips + typing + dropdown, keyboard friendly. |
 | **Chip** | Compact pills in three types: `choice` (outline or filled selection), `filter` (with counts) and `input` (removable values, 8px corners). Sizes 24 to 48. |
 | **Logo** | The Unstop `wordmark` (default), `mark` ("un" disc) and `pro`, in `tone: "brand"` (dark-blue-700) or `"white"`. SVG files are under **Assets › Logos**. |
 | **Icon** | 746 icons from Figma's Icons page in five sets: `stroked` (default), `filled`, `custom`, `duotone` (two tones: `color` + `duoColor`) and `social`. Coloured with tokens, e.g. `h(Icon, { name: "home", color: "icon-blue" })`. Browse them in the Icon preview. |
@@ -162,6 +168,8 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - Side Drawer & Popup page (`2001:8445` Popup, `10922:82362` Nav-Header, `10898:79171` Body, `10922:82513` Pop up) become **Dialog**, **ConfirmDialog**, **NavHeader** and **DialogBody**. Dot-named internals are props, not components. No backdrop is defined in Figma, so it's `alpha-dark-800` (60%, Javed's call). Confirmation circle fills and the warning icon use nearest tokens (blue/red/green/yellow-100, yellow-900). Inputs are placeholders until the Input component is built.
   - Popup Type=Login (`.Login` `12298:67106`: Selection, Login, OTP Verify) becomes **AuthDialog**, **AuthFlow** and **OtpInput**. Every colour is an exact token. Added icons `mark-email-read`, `microsoft`, `linkedin-square`. In Figma, the Login and Selection ✕ were swapped to Icon button and the email field to Input.
   - Tab (`11233:25934`: Underline, Frame) becomes **Tabs**. The divider uses `stroke-primary` (nearest). Hover and pressed follow the system rule (`alpha-dark-100`/`200`). The login popup's role switch now uses Tabs (Frame) in code and Figma.
+  - Popup page re-check (Dec 1): the header subtitle is 12px with a 4px gap, center popups pad 24, center and drawer footers default to space-between, the confirmation circle is 56px with the tone icon on the highlight line, Body's head icon sits in a `red-100` circle, and the Login popup has radius 20 with an `alpha-dark-100` border.
+  - Input (`2685:25043`) becomes the **Input** family. In Figma (Dec 2), borders were rebound to `Stroke/Primary`, the editor toolbar to `Grey/50`, and icons sized 20/18/16 by height (left Icon/Primary, right Icon/Secondary). The multi-select got a 14px text size, the label ⓘ is off by default, and "With" became "Type" (Number → Phone, Split Field → Select + Text, Dual Input → Date range). Added the `visibility`, `visibility-off` and `verified` icons. The login popup's email field and the dialog previews now use Input.
   - Timer and Timer BTN (`11283:49548`, `11283:51123`) become Button's `countdown`.
   - Status Buttons (`4403:4548`) is `danger` + `solid` + `rounded: false`. Figma's #B52D00 and #942500 hover/pressed are off-palette, so the system rules apply.
   - Icon (`11504:36835`) is the plain `Icon` component.
