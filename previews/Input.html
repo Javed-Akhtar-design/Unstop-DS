@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Input</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-white);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:26px 0 10px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px;align-items:start}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;align-items:start}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS,I=D.Input;
+function LiveErr(){var s=React.useState("rahul@"),v=s[0],set=s[1];var ok=/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v);
+ return h(I,{label:"Email Id",required:true,value:v,onChange:set,leftIcon:"mail",error:ok?null:"Enter a valid email, like name@example.com",hint:ok?"Looks good":null});}
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"Text field · sizes 48 (default) · 40 · 32 — icons 20 / 18 / 16, left icon-primary, right icon-secondary"),
+ h("div",{className:"g"},
+  h(I,{label:"Search",placeholder:"Placeholder text",leftIcon:"search",leftIconSet:"custom",rightIcon:"user-circle",hint:"Some descriptive text can be here"}),
+  h(I,{label:"Search",size:40,placeholder:"Placeholder text",leftIcon:"search",leftIconSet:"custom",rightIcon:"user-circle",hint:"40px"}),
+  h(I,{label:"Search",size:32,placeholder:"Placeholder text",leftIcon:"search",leftIconSet:"custom",rightIcon:"user-circle",hint:"32px"})),
+ h("h4",null,"States · filled · required + info · disabled (value stays readable) · read-only · error · rounded"),
+ h("div",{className:"g"},
+  h(I,{label:"Full name",defaultValue:"Mary Doe"}),
+  h(I,{label:"College",required:true,info:"As written on your ID card",placeholder:"e.g. IIT Delhi"}),
+  h(I,{label:"Email",defaultValue:"mary@unstop.com",disabled:true,hint:"Fetched from your profile"}),
+  h(I,{label:"Candidate ID",defaultValue:"UNS-48213",readOnly:true}),
+  h(I,{label:"PAN",defaultValue:"ABCD1234",error:"PAN should be 10 characters"}),
+  h(I,{label:"Search",placeholder:"Search opportunities",leftIcon:"search",leftIconSet:"custom",rounded:true})),
+ h("h4",null,"Password (eye toggles) · verified · character count in the hint row · error while typing (type a valid email)"),
+ h("div",{className:"g"},
+  h(I,{label:"Password",type:"password",defaultValue:"unstop@2026",required:true}),
+  h(I,{label:"Mobile",defaultValue:"98765 43210",verified:true,hint:"Verified on 12 Nov"}),
+  h(I,{label:"Team name",maxLength:30,showCount:true,defaultValue:"Code Crusaders",hint:"Visible to other teams"}),
+  h(LiveErr)),
+ h("h4",null,"Textarea (auto-grows 48 → 168, then scrolls) · Text editor"),
+ h("div",{className:"g2"},
+  h(D.Textarea,{label:"Permanent address",placeholder:"House no., street, area, city, state, PIN code",maxLength:250,showCount:true}),
+  h(D.Textarea,{label:"Describe your project",editor:true,placeholder:"Text area",hint:"Some descriptive text can be here"})),
+ h("h4",null,"Phone · Select + Text · Date range"),
+ h("div",{className:"g"},
+  h(D.PhoneInput,{label:"Mobile number",required:true,hint:"We'll send an OTP to verify"}),
+  h(D.SelectInput,{label:"Social profile",options:["LinkedIn","GitHub","Behance"],placeholder:"Profile URL"}),
+  h(D.DateRangeInput,{label:"Internship duration"})),
+ h("h4",null,"Multi-select · 48 · 40 · disabled (type to filter, Enter to add, Backspace removes the last chip)"),
+ h("div",{className:"g"},
+  h(D.MultiSelect,{label:"Preferred cities",placeholder:"Example: Delhi",options:["Delhi","Mumbai","Bengaluru","Hyderabad","Pune","Chennai","Kolkata"],defaultValue:["Delhi","Pune"],creatable:true,hint:"Pick up to 5"}),
+  h(D.MultiSelect,{label:"Skills",size:40,placeholder:"Search skills",options:["Figma","React","Python","SQL","Public speaking"]}),
+  h(D.MultiSelect,{label:"Languages",disabled:true,options:["English","Hindi"],defaultValue:["English","Hindi"]}))
+));
+</script></body></html>
