@@ -45,6 +45,8 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
    - `Dialog`, `ConfirmDialog`, `NavHeader`, `DialogBody`
    - `Tabs` (`variant` underline | frame)
    - `Input`, `Textarea`, `PhoneInput`, `SelectInput`, `DateRangeInput`, `MultiSelect`: every form field. Never hand-build an input.
+
+**Mobile:** every component works at 320–375px. Under 480px, `Dialog` (center → mobile-center, drawer → sheet), `ConfirmDialog`, `ButtonDock` (→ mobile-horizontal, three → mobile-vertical) and `NavHeader` (60px) switch to their Figma mobile variants automatically (`responsive={false}` opts out). In Figma mode, phone screens use the mobile variants directly: Popup › Mobile Bottom Drawer / Mobile center pop up, Confirmation › Platform = Mobile, Button Dock › Mobile horizontal / Mobile vertical, Nav-Header › 60px.
    - `AuthFlow`, `AuthDialog`, `OtpInput`: **whenever a screen needs the user to log in or verify their email or phone first, use `AuthFlow`** (or `AuthDialog` for a single step). Never design a new login or OTP popup.
    - `Avatar`, `AvatarGroup`, `AvatarWithText`
    - `Breadcrumb`
