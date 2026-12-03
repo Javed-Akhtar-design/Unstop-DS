@@ -45,6 +45,7 @@ Always read `README.md` first. It holds the colour tokens, the system-wide rules
    - `Dialog`, `ConfirmDialog`, `NavHeader`, `DialogBody`
    - `Tabs` (`variant` underline | frame)
    - `Input`, `Textarea`, `PhoneInput`, `SelectInput`, `DateRangeInput`, `MultiSelect`: every form field. Never hand-build an input.
+   - `Select` (pick one in a form), `Dropdown` (the menu panel: icon, radio, checkbox, avatar, tag lists, with header and search) and `Menu` (⋮ actions). Never hand-build a dropdown.
 
 **Mobile:** every component works at 320–375px. Under 480px, `Dialog` (center → mobile-center, drawer → sheet), `ConfirmDialog`, `ButtonDock` (→ mobile-horizontal, three → mobile-vertical) and `NavHeader` (60px) switch to their Figma mobile variants automatically (`responsive={false}` opts out). In Figma mode, phone screens use the mobile variants directly: Popup › Mobile Bottom Drawer / Mobile center pop up, Confirmation › Platform = Mobile, Button Dock › Mobile horizontal / Mobile vertical, Nav-Header › 60px.
    - `AuthFlow`, `AuthDialog`, `OtpInput`: **whenever a screen needs the user to log in or verify their email or phone first, use `AuthFlow`** (or `AuthDialog` for a single step). Never design a new login or OTP popup.
@@ -91,6 +92,8 @@ Design only with the published library **💊 Unstop Design System**:
 | Tab | `81845571258a760b972925b2ddff3e7a35260121` | Property 1 = Underline (page/section navigation) · Frame (segmented switch). Set the nested Menu Tab-1 / .Tabs-Frame count, height and text size on the instance; hide extra items rather than detaching. |
 | Input | `15c1cec55caf3eebe2fe5bf08a5aca2b209c3b18` | Type = Text Field · Text Editor · Multi-selection · Date range · Select + Text · Phone. Show Label, Show Hint, Hint. Set the nested label (Asterisk, Info off by default) and field (Height 48/40/32, State, icons) on the instance. Password = right icon `visibility`/`visibility_off`; verified = right icon `verified`; character count goes in the hint. |
 | Multi-selection | `0228c0db46007fd416ad7f4235cf4ae74cd2cbd7` | Size 48/40/32, State, Text size (use 14px). Usually used through Input Type = Multi-selection. |
+| Drop-down | `d061e85fddc084c2d2ca9926cf3e5431c3482b4e` | Header, Search, Size 14/12, Slot. The list is nested `.Drop-down-type` (Type: Radio · Checkbox · Avatar · Tag · Icon). To add options, duplicate a row in the Slot or insert Drop-down-item into it. Never detach. |
+| Drop-down-item | `29adf27f02dde0782982e376f136ea891cea502c` | One option row, only inside a Drop-down Slot. State: Default · Hover · Selected · Disabled; Description, Tag, Left/Right icon. |
 | Chips (choice) | `d645e2f3c5ddcb7f5b7ece2908eddbd9559fd54d` | Size = 28–48px. Font = 12 · 14px. State, incl. Selected-Outline and Selected-Filled. Left/Right Icon. Count. |
 | Filter-Chip | `16a9770f1d0fb50a52f6bb05ebef99451cc5d416` | Size = 28 · 32px. State. Label. Count. |
 | input-Chip | `fe13ee58ffc6108516d26d9f572dbbb85912492d` | Size = 24 · 28 · 32px. State. Label. Count. |

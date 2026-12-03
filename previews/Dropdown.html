@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Dropdown</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-grey);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:22px 0 10px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.w{width:320px}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS;
+var tags=["Assessment","Hackathon","Quiz","Case study"].map(function(x){return {value:x,label:x};});
+var people=[{value:"md",label:"Mary Doe",description:"Deloitte"},{value:"kb",label:"Kabir Singh",description:"Amazon"},{value:"ng",label:"Neha Gupta",description:"Manipal University"},{value:"ar",label:"Ananya Rao",description:"Christ University"}];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",null,
+ h("h4",null,"Dropdown panel · Icon (default) with header + search · 12px"),
+ h("div",{className:"row"},
+  h(D.Dropdown,{header:{title:"Select Tag",onBack:function(){},action:{icon:"add",label:"Add tag"}},search:"Search by tag name",defaultValue:"Quiz",items:tags.map(function(t){return Object.assign({icon:"cube-box",iconSet:"stroked"},t);})}),
+  h(D.Dropdown,{size:12,header:{title:"Select Tag",onBack:function(){},action:{icon:"add",label:"Add tag"}},search:"Search by tag name",items:tags.map(function(t){return Object.assign({icon:"cube-box",iconSet:"stroked"},t);})})),
+ h("h4",null,"Radio (pick one) · Checkbox (pick many) · Avatar · Tag"),
+ h("div",{className:"row"},
+  h(D.Dropdown,{type:"radio",header:"Sort by",defaultValue:"new",items:[{value:"new",label:"Newest first"},{value:"old",label:"Oldest first"},{value:"az",label:"Name A–Z"},{value:"x",label:"Most applied",disabled:true}]}),
+  h(D.Dropdown,{type:"checkbox",header:{title:"Status",action:{label:"Clear"}},defaultValue:["live","up"],items:[{value:"live",label:"Live"},{value:"up",label:"Upcoming"},{value:"cl",label:"Closed"},{value:"dr",label:"Drafts"}]}),
+  h(D.Dropdown,{type:"avatar",header:"Participant(s)",search:"Search people",defaultValue:"kb",items:people}),
+  h(D.Dropdown,{type:"tag",header:"Labels",defaultValue:["Urgent"],items:[{value:"Urgent",label:"Urgent",color:"red"},{value:"Review",label:"In review",color:"yellow"},{value:"Done",label:"Done",color:"green"},{value:"Info",label:"FYI",color:"blue"}]})),
+ h("h4",null,"Select (field that opens a dropdown) · Menu (⋮ actions) · sections"),
+ h("div",{className:"row",style:{minHeight:330}},
+  h("div",{className:"w"},h(D.Select,{label:"Graduation year",required:true,placeholder:"Select year",options:["2024","2025","2026","2027","2028"],hint:"As on your degree certificate"})),
+  h("div",{className:"w"},h(D.Select,{label:"City",search:"Search city",sections:[{title:"Popular",items:["Delhi","Mumbai","Bengaluru"]},{title:"Others",items:["Indore","Jaipur","Kochi","Lucknow"]}],placeholder:"Choose a city"})),
+  h("div",{style:{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",background:"#fff",borderRadius:12,border:"1px solid var(--stroke-primary)"}},
+   h(D.AvatarWithText,{name:"Mary Jen",subtitle:"IIT Delhi"}),
+   h(D.Menu,{items:[{label:"View profile",icon:"user-circle"},{label:"Make leader",icon:"star"},{label:"Remove from team",icon:"delete",danger:true}]})))
+));
+</script></body></html>

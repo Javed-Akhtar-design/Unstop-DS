@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"},{"name":"SplitButton"},{"name":"AIButton"},{"name":"NavHeader"},{"name":"Dialog"},{"name":"ConfirmDialog"},{"name":"DialogBody"},{"name":"OtpInput"},{"name":"AuthDialog"},{"name":"AuthFlow"},{"name":"Tabs"},{"name":"Input"},{"name":"Textarea"},{"name":"PhoneInput"},{"name":"SelectInput"},{"name":"DateRangeInput"},{"name":"MultiSelect"}]} */
+/* @ds-bundle: {"format":4,"namespace":"UnstopFigmaDS","components":[{"name":"Avatar"},{"name":"AvatarGroup"},{"name":"AvatarWithText"},{"name":"Breadcrumb"},{"name":"Icon"},{"name":"Logo"},{"name":"Button"},{"name":"Chip"},{"name":"ButtonDock"},{"name":"SplitButton"},{"name":"AIButton"},{"name":"NavHeader"},{"name":"Dialog"},{"name":"ConfirmDialog"},{"name":"DialogBody"},{"name":"OtpInput"},{"name":"AuthDialog"},{"name":"AuthFlow"},{"name":"Tabs"},{"name":"Input"},{"name":"Textarea"},{"name":"PhoneInput"},{"name":"SelectInput"},{"name":"DateRangeInput"},{"name":"MultiSelect"},{"name":"Dropdown"},{"name":"Select"},{"name":"Menu"}]} */
 (function () {
   var h = window.React.createElement;
 
@@ -1056,6 +1056,157 @@
     return Field(p, id, ctl);
   }
 
+  /* ───────────── Dropdown — Figma "Drop-down" (header · search · slot list of Drop-down-item) ───────────── */
+
+  function ddLead(type, it, on, sz, disabled) {
+    var ic = sz === 14 ? 20 : 16;
+    if (type === "radio") return h("span", { className: cx("uds-dd__radio", on ? "is-on" : null), "aria-hidden": "true" });
+    if (type === "checkbox" || type === "tag") return h("span", { className: cx("uds-dd__check", on ? "is-on" : null), "aria-hidden": "true" },
+      on ? h("svg", { viewBox: "0 0 16 16", width: 12, height: 12 }, h("path", { d: "M3.5 8.2l3 3 6-6.4", fill: "none", stroke: "#fff", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" })) : null);
+    if (type === "avatar") return h(Avatar, { name: it.label, src: it.avatar, size: sz === 14 ? 24 : 20, type: it.company ? "company" : "person" });
+    if (it.icon) return typeof it.icon === "string" ? h(Icon, { name: it.icon, set: it.iconSet, size: ic, color: disabled ? "icon-tertiary" : (it.danger ? "red-700" : "icon-primary") }) : it.icon;
+    return null;
+  }
+  var TAG_COLORS = { red: ["red-100", "red-700"], blue: ["blue-100", "blue-700"], green: ["green-100", "green-700"], yellow: ["yellow-100", "yellow-900"], grey: ["grey-50", "grey-800"] };
+  function ddTag(t) {
+    if (!t) return null;
+    var tg = typeof t === "string" ? { label: t } : t; var c = TAG_COLORS[tg.color] || TAG_COLORS.red;
+    return h("span", { className: "uds-dd__tag", style: { background: "var(--" + c[0] + ")", color: "var(--" + c[1] + ")" } }, tg.label);
+  }
+
+  /**
+   * Dropdown — the menu panel. type: icon (default) | radio | checkbox | avatar | tag. size 14 | 12.
+   * items: [{ value, label, description?, icon?, avatar?, tag?, rightIcon?, disabled? }] or sections: [{ title, items }].
+   */
+  var ddSeq = 0;
+  function Dropdown(props) {
+    var p = props || {};
+    var R = window.React;
+    var type = ["icon", "radio", "checkbox", "avatar", "tag", "plain"].indexOf(p.type) >= 0 ? p.type : "icon";
+    var sz = Number(p.size) === 12 ? 12 : 14;
+    var multi = p.multiple != null ? !!p.multiple : (type === "checkbox" || type === "tag");
+    var qs = R.useState(""), q = qs[0], setQ = qs[1];
+    var vs = R.useState(p.defaultValue != null ? p.defaultValue : (multi ? [] : null)), inner = vs[0], setInner = vs[1];
+    var value = p.value !== undefined ? p.value : inner;
+    var as = R.useState(-1), act = as[0], setAct = as[1];
+    var id = R.useMemo(function () { return "uds-dd-" + (++ddSeq); }, []);
+    var listRef = R.useRef(null), searchRef = R.useRef(null);
+    var groups = p.sections || [{ items: p.items || [] }];
+    var norm = function (it) { return typeof it === "string" ? { value: it, label: it } : it; };
+    var flat = [];
+    groups = groups.map(function (g) {
+      var items = (g.items || []).map(norm).filter(function (it) { return !q || (it.label + " " + (it.description || "")).toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+      items.forEach(function (it) { flat.push(it); });
+      return { title: g.title, items: items };
+    });
+    function isOn(v) { return multi ? (value || []).indexOf(v) >= 0 : value === v; }
+    function pick(it) {
+      if (it.disabled) return;
+      var nv = multi ? (isOn(it.value) ? value.filter(function (x) { return x !== it.value; }) : (value || []).concat([it.value])) : it.value;
+      if (p.value === undefined) setInner(nv);
+      if (p.onChange) p.onChange(nv, it);
+      if (it.onClick) it.onClick(it);
+      if (p.onSelect) p.onSelect(it);
+    }
+    R.useEffect(function () { if (p.autoFocus) { if (searchRef.current) searchRef.current.focus(); else if (listRef.current) listRef.current.focus(); } }, []);
+    function key(e) {
+      var en = flat.filter(function (x) { return !x.disabled; });
+      var cur = en.indexOf(flat[act]);
+      if (e.key === "ArrowDown") { e.preventDefault(); setAct(flat.indexOf(en[Math.min(cur + 1, en.length - 1)] || en[0])); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setAct(flat.indexOf(en[Math.max(cur - 1, 0)] || en[0])); }
+      else if (e.key === "Home") { e.preventDefault(); setAct(flat.indexOf(en[0])); }
+      else if (e.key === "End") { e.preventDefault(); setAct(flat.indexOf(en[en.length - 1])); }
+      else if ((e.key === "Enter" || (e.key === " " && e.target === listRef.current)) && flat[act]) { e.preventDefault(); pick(flat[act]); }
+      else if (e.key === "Escape" && p.onClose) { e.preventDefault(); p.onClose(); }
+    }
+    var role = p.role || (p.menu ? "menu" : "listbox");
+    var n = -1;
+    var hd = p.header ? (typeof p.header === "string" ? { title: p.header } : p.header) : null;
+    return h("div", { className: cx("uds-dd", "uds-dd--" + sz, "uds-dd--" + type, p.className), style: Object.assign({ width: p.width || 288 }, p.style || {}), onKeyDown: key },
+      hd ? h("div", { className: "uds-dd__head" },
+        hd.onBack ? h(Button, { variant: "tertiary", size: "small", leftIcon: "arrow-left", ariaLabel: hd.backLabel || "Back", onClick: hd.onBack }) : null,
+        h("span", { className: "uds-dd__title" }, hd.title),
+        hd.action ? (hd.action.icon ? h(Button, { variant: "tertiary", size: "small", leftIcon: hd.action.icon, ariaLabel: hd.action.label, onClick: hd.action.onClick })
+          : h(Button, { variant: "text", size: "xsmall", onClick: hd.action.onClick }, hd.action.label)) : null) : null,
+      p.search ? h("label", { className: "uds-dd__search" },
+        h(Icon, { name: "search", set: "custom", size: sz === 14 ? 20 : 16, color: "icon-tertiary" }),
+        h("input", { ref: searchRef, className: "uds-dd__sinput", value: q, placeholder: typeof p.search === "string" ? p.search : "Search", "aria-controls": id, "aria-activedescendant": act >= 0 ? id + "-" + act : undefined,
+          onChange: function (e) { setQ(e.target.value); setAct(0); } })) : null,
+      h("div", { ref: listRef, id: id, className: "uds-dd__list", role: role, "aria-multiselectable": role === "listbox" && multi ? true : undefined, "aria-label": p.ariaLabel || (hd && hd.title) || "Options",
+          tabIndex: p.search ? -1 : 0, "aria-activedescendant": !p.search && act >= 0 ? id + "-" + act : undefined, style: { maxHeight: p.maxHeight || 320 } },
+        flat.length ? groups.map(function (g, gi) {
+          return h(R.Fragment, { key: gi },
+            g.title && g.items.length ? h("div", { className: "uds-dd__section", role: "presentation" }, g.title) : null,
+            g.items.map(function (it) {
+              n++; var idx = n; var on = isOn(it.value);
+              return h("div", { key: it.value, id: id + "-" + idx, role: role === "menu" ? "menuitem" : "option", "aria-selected": role === "listbox" ? on : undefined, "aria-disabled": it.disabled || undefined,
+                className: cx("uds-dd__item", on ? "is-on" : null, idx === act ? "is-active" : null, it.disabled ? "is-disabled" : null, it.danger ? "is-danger" : null),
+                onMouseDown: function (e) { e.preventDefault(); }, onClick: function () { setAct(idx); pick(it); }, onMouseEnter: function () { setAct(idx); } },
+                ddLead(type, it, on, sz, it.disabled),
+                h("span", { className: "uds-dd__text" },
+                  type === "tag" && it.tag !== false ? ddTag(it.tag || { label: it.label, color: it.color }) : h("span", { className: "uds-dd__label" }, it.label),
+                  it.description ? h("span", { className: "uds-dd__desc" }, it.description) : null,
+                  type !== "tag" && it.tag ? ddTag(it.tag) : null),
+                it.rightIcon ? (typeof it.rightIcon === "string" ? h(Icon, { name: it.rightIcon, size: sz === 14 ? 20 : 16, color: "icon-secondary" }) : it.rightIcon)
+                  : (on && (type === "icon" || type === "avatar" || type === "plain") && p.checkmark !== false ? h(Icon, { name: "check", set: "custom", size: sz === 14 ? 20 : 16, color: "icon-blue" }) : null));
+            }),
+            p.dividers && gi < groups.length - 1 ? h("div", { className: "uds-dd__divider", role: "separator" }) : null);
+        }) : h("div", { className: "uds-dd__empty" }, p.emptyText || "No results")));
+  }
+
+  /** usePopover — open state + outside click / Esc close for Select and Menu. */
+  function usePopover(onOpenChange) {
+    var R = window.React;
+    var st = R.useState(false), open = st[0], setOpen0 = st[1];
+    var ref = R.useRef(null);
+    function setOpen(v) { setOpen0(v); if (onOpenChange) onOpenChange(v); }
+    R.useEffect(function () {
+      if (!open) return undefined;
+      function off(e) { if (ref.current && !ref.current.contains(e.target)) setOpen(false); }
+      function esc(e) { if (e.key === "Escape") setOpen(false); }
+      document.addEventListener("mousedown", off); document.addEventListener("keydown", esc);
+      return function () { document.removeEventListener("mousedown", off); document.removeEventListener("keydown", esc); };
+    }, [open]);
+    return [open, setOpen, ref];
+  }
+
+  /** Select — single-pick field (Input shell + chevron) that opens a Dropdown. */
+  function Select(props) {
+    var p = props || {};
+    var id = useFieldId(p);
+    var sz = fieldSize(p), S = FIELD_SIZE[sz];
+    var c = useCtl(p, null), val = c[0], setVal = c[1];
+    var pop = usePopover(p.onOpenChange), open = pop[0], setOpen = pop[1], ref = pop[2];
+    var opts = (p.options || []).map(function (o) { return typeof o === "string" ? { value: o, label: o } : o; });
+    var allOpts = p.sections ? [].concat.apply([], p.sections.map(function (g) { return g.items.map(function (o) { return typeof o === "string" ? { value: o, label: o } : o; }); })) : opts;
+    var cur = allOpts.filter(function (o) { return o.value === val; })[0];
+    var btnRef = window.React.useRef(null);
+    var ctl = h("div", { ref: ref, className: "uds-field__msw" },
+      h("button", Object.assign({ ref: btnRef, type: "button", id: id, className: cx(boxClass(p, sz), "uds-select", open ? "is-open" : null), style: { padding: "0 " + S.pad + "px", gap: 8 },
+          disabled: p.disabled, "aria-haspopup": "listbox", "aria-expanded": open, "aria-labelledby": p.label ? id + "-label " + id : undefined,
+          onClick: function () { setOpen(!open); },
+          onKeyDown: function (e) { if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !open) { e.preventDefault(); setOpen(true); } } }, aria(p, id)),
+        p.leftIcon || (cur && cur.icon) ? h("span", { className: "uds-field__licon" }, fIcon((cur && cur.icon) || p.leftIcon, S.icon, p.disabled ? "icon-tertiary" : "icon-primary", cur && cur.icon ? cur.iconSet : p.leftIconSet)) : null,
+        h("span", { className: cx("uds-select__value", cur ? null : "is-placeholder") }, cur ? cur.label : (p.placeholder || "Select")),
+        h(Icon, { name: "arrow-down-drop", set: "custom", size: S.icon, color: p.disabled ? "icon-tertiary" : "icon-secondary", style: { transform: open ? "rotate(180deg)" : "none", transition: "transform .15s" } })),
+      open ? h(Dropdown, { className: "uds-pop", type: p.type || "plain", size: Number(p.textSize) === 12 ? 12 : 14, items: p.sections ? undefined : opts, sections: p.sections, search: p.search, header: p.header,
+        value: val, width: "100%", autoFocus: true, maxHeight: p.maxHeight || 280, ariaLabel: p.label,
+        onChange: function (v) { setVal(v); }, onSelect: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); }, onClose: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); } }) : null);
+    return Field(p, id, ctl);
+  }
+
+  /** Menu — action menu opened from any trigger (e.g. a ⋮ icon button). items: [{ label, icon?, onClick, danger?, disabled? }]. */
+  function Menu(props) {
+    var p = props || {};
+    var pop = usePopover(p.onOpenChange), open = pop[0], setOpen = pop[1], ref = pop[2];
+    var trig = p.trigger || h(Button, { variant: "tertiary", size: "medium", leftIcon: "3-dot-vertical", ariaLabel: p.ariaLabel || "More actions" });
+    var tEl = window.React.cloneElement(trig, { onClick: function (e) { if (trig.props.onClick) trig.props.onClick(e); setOpen(!open); }, "aria-haspopup": "menu", "aria-expanded": open });
+    var items = (p.items || []).map(function (it, i) { return Object.assign({ value: it.value || String(i) }, it); });
+    return h("span", { ref: ref, className: cx("uds-menu", p.className) }, tEl,
+      open ? h(Dropdown, { className: cx("uds-pop", p.align === "start" ? "uds-pop--start" : "uds-pop--end"), menu: true, type: p.type || "icon", size: p.size || 14, items: items, sections: p.sections, header: p.header, width: p.width || 220, checkmark: false, autoFocus: true,
+        dividers: p.dividers, onSelect: function () { setOpen(false); }, onClose: function () { setOpen(false); } }) : null);
+  }
+
   window.UnstopFigmaDS = {
     Avatar: Avatar,
     AvatarGroup: AvatarGroup,
@@ -1082,6 +1233,9 @@
     SelectInput: SelectInput,
     DateRangeInput: DateRangeInput,
     MultiSelect: MultiSelect,
+    Dropdown: Dropdown,
+    Select: Select,
+    Menu: Menu,
     iconNames: iconNames,
     iconSets: Object.keys(ICONS),
     avatarSizes: SIZE_LIST.slice(),

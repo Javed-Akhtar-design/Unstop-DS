@@ -328,3 +328,20 @@ export interface MultiSelectProps extends FieldBase {
   value?: string[]; defaultValue?: string[]; onChange?: (v: string[]) => void;
   /** allow adding values not in options */ creatable?: boolean;
 }
+export interface DropdownItem { value: string; label: string; description?: string; icon?: string | unknown; iconSet?: string; avatar?: string; company?: boolean; tag?: string | { label: string; color?: string }; color?: "red" | "yellow" | "green" | "blue" | "grey"; rightIcon?: string | unknown; disabled?: boolean; danger?: boolean; onClick?: (it: DropdownItem) => void }
+export interface DropdownProps {
+  type?: "icon" | "radio" | "checkbox" | "avatar" | "tag" | "plain"; size?: 14 | 12;
+  items?: Array<string | DropdownItem>; sections?: Array<{ title?: string; items: Array<string | DropdownItem> }>; dividers?: boolean;
+  header?: string | { title: string; onBack?: () => void; backLabel?: string; action?: { label: string; icon?: string; onClick?: () => void } };
+  search?: boolean | string; multiple?: boolean; value?: string | string[] | null; defaultValue?: string | string[];
+  onChange?: (v: string | string[], item: DropdownItem) => void; onSelect?: (item: DropdownItem) => void; onClose?: () => void;
+  width?: number | string; maxHeight?: number; emptyText?: string; checkmark?: boolean; menu?: boolean; autoFocus?: boolean; ariaLabel?: string;
+}
+export interface SelectProps extends FieldBase {
+  options?: Array<string | DropdownItem>; sections?: DropdownProps["sections"]; value?: string | null; defaultValue?: string; onChange?: (v: string) => void;
+  search?: boolean | string; type?: DropdownProps["type"]; header?: DropdownProps["header"]; leftIcon?: string; leftIconSet?: string; maxHeight?: number; onOpenChange?: (open: boolean) => void;
+}
+export interface MenuProps {
+  items: DropdownItem[] | Array<Omit<DropdownItem, "value"> & { value?: string }>; sections?: DropdownProps["sections"]; dividers?: boolean;
+  trigger?: unknown; align?: "start" | "end"; width?: number; size?: 14 | 12; header?: DropdownProps["header"]; ariaLabel?: string; onOpenChange?: (open: boolean) => void;
+}
