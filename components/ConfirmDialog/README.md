@@ -11,7 +11,7 @@ Figma: `Popup` Type=Confirmation popup (and the nested `.Confirmaton Popup.`). U
 
 Desktop 550 wide: padding 30/24, 56px circle with a 36px icon, title 20 Bold, description 14 Medium `text-secondary`, optional `highlight` line (the tone's own 16px icon + 14 Medium in the tone colour), optional `children` (e.g. a text field), Two-CTA dock. The ✕ is a small (32px) square tertiary **Button** on a `dark-blue-50` fill at top-right; hover is the standard `alpha-dark-100` tint. `image` adds a 300px image on top, and the ✕ moves onto the image: there is only ever one ✕, at the popup's top-right corner.
 
-Mobile (`mobile`): 375 wide, top radius only, padding 28/20/20, 48px circle with a 30px icon, title 18 SemiBold, description 12, horizontal mobile dock.
+Mobile (`mobile`, or automatically under 480px; `responsive={false}` opts out), shown as a bottom sheet: 375 wide, top radius only, padding 28/20/20, 48px circle with a 30px icon, title 18 SemiBold, description 12, horizontal mobile dock.
 
 ```jsx
 <ConfirmDialog tone="error" title="Delete this assessment?" description="This can't be undone."

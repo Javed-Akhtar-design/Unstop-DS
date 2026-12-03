@@ -137,6 +137,8 @@ export interface ChipProps {
 
 export type DockAction = { label: string } & Omit<ButtonProps, "children">;
 export interface ButtonDockProps {
+  /** Under 480px wide, desktop layouts switch to mobile-horizontal (three → mobile-vertical). Default true */
+  responsive?: boolean;
   layout?: "two" | "two-between" | "two-right" | "three" | "single" | "mobile-horizontal" | "mobile-vertical";
   primary?: DockAction;
   secondary?: DockAction;
@@ -170,6 +172,8 @@ export interface AIButtonProps {
   state?: "hover";
 }
 export interface NavHeaderProps {
+  /** Switch to the Figma mobile variant under 480px wide (default true) */
+  responsive?: boolean;
   title: string; subtitle?: string; titleId?: string;
   /** 14 | 16 | 18 | 20 (default 18 on web and mobile) */
   titleSize?: 14 | 16 | 18 | 20;
@@ -187,6 +191,8 @@ export interface NavHeaderProps {
   divider?: boolean;
 }
 export interface DialogProps {
+  /** Switch to the Figma mobile variant under 480px wide (default true) */
+  responsive?: boolean;
   children?: unknown;
   /** center = Center Popup, drawer = Sidedrawer, sheet = Mobile Bottom Drawer, mobile-center = Mobile center pop up */
   variant?: "center" | "drawer" | "sheet" | "mobile-center";
@@ -218,6 +224,8 @@ export interface DialogBodyProps {
   titleSize?: 18 | 20 | 24 | 32;
 }
 export interface ConfirmDialogProps {
+  /** Switch to the Figma mobile variant under 480px wide (default true) */
+  responsive?: boolean;
   tone?: "info" | "error" | "success" | "warning";
   title: string; description?: unknown;
   /** Coloured line with an info icon under the description */

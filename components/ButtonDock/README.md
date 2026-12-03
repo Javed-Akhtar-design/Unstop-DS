@@ -33,3 +33,6 @@ The footer action bar at the bottom of dialogs, drawers, wizards and pages. It h
 - **Switch to `mobile-vertical` when labels run over about 12 characters**, so they don't truncate.
 - **Don't change the 8px gap.** Avoid text-type buttons in crowded docks.
 - **Destructive confirm:** `two-right` with `primary: { label, variant: "danger", solid: true }` and a tertiary Cancel.
+
+
+**Mobile:** under 480px wide, `two`, `two-between` and `two-right` switch to `mobile-horizontal`, and `three` switches to `mobile-vertical` (secondary, primary, then the text action). `single` stays full width. Pass `responsive={false}` to keep the desktop layout.

@@ -19,7 +19,7 @@
 .uds-avatar__status--busy .uds-avatar__status-dot{background:var(--red-700);}
 .uds-avatar-group{display:inline-flex;align-items:center;}
 .uds-avatar-group .uds-avatar{position:relative;}
-.uds-avatar-text{display:inline-flex;align-items:center;min-width:0;}
+.uds-avatar-text{display:inline-flex;align-items:center;min-width:0;max-width:100%;}
 .uds-avatar-text__body{display:flex;flex-direction:column;min-width:0;line-height:1.3;}
 .uds-avatar-text__name{font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .uds-avatar-text__sub{font-weight:500;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -391,3 +391,68 @@
 .uds-field__opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-primary);cursor:pointer;}
 .uds-field__opt.is-active{background:var(--alpha-dark-100);}
 .uds-field__opt.is-on{color:var(--blue-700);}
+
+/* ───────── Mobile ───────── */
+/* Dialogs never wider than the screen */
+.uds-dlg,.uds-auth{max-width:calc(100vw - 32px);}
+.uds-dlg--drawer,.uds-dlg--sheet{max-width:100vw;}
+.uds-dlg-backdrop{overflow-y:auto;}
+@media (max-width:480px){
+  /* Center popups and confirmations go almost full width; drawers go full width */
+  .uds-dlg--center,.uds-dlg--confirm{width:100% !important;}
+  .uds-dlg--drawer{width:100vw !important;}
+  .uds-dlg-backdrop--center{padding:16px;}
+  .uds-dlg__body{padding:16px !important;}
+  .uds-confirm{padding:28px 20px 20px !important;gap:12px;}
+  .uds-confirm__icon{width:48px !important;height:48px !important;}
+  .uds-confirm__title{font-size:18px !important;}
+  .uds-confirm__desc{font-size:12px !important;}
+  .uds-dbody__title{font-size:20px !important;}
+  /* Button docks: buttons share the row and shrink instead of overflowing */
+  /* Fallback for docks with responsive={false}: buttons share the row and shrink */
+  .uds-dock:not(.uds-dock--mobile){padding-left:16px !important;padding-right:16px !important;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row{gap:8px !important;min-width:0;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row>span{min-width:0;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row .uds-btn{min-width:0;flex:1 1 0;padding-left:12px !important;padding-right:12px !important;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row .uds-btn--text{flex:0 0 auto;}
+  .uds-btn__label{overflow:hidden;text-overflow:ellipsis;}
+  /* Date range stacks: From on top, To below */
+  .uds-field__joined--range{flex-direction:column;height:auto !important;}
+  .uds-field__joined--range>.uds-field__seg{width:100%;height:46px;}
+  .uds-field__joined--range>.uds-field__seg+.uds-field__seg{box-shadow:inset 0 1px 0 var(--stroke-primary);}
+  .uds-field__box--40.uds-field__joined--range>.uds-field__seg{height:38px;}
+  .uds-field__box--32.uds-field__joined--range>.uds-field__seg{height:30px;}
+  /* Long breadcrumbs scroll sideways on one line */
+  .uds-bc__list{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;}
+  .uds-bc__list::-webkit-scrollbar{display:none;}
+  .uds-bc__list>li{flex-shrink:0;white-space:nowrap;}
+}
+/* Touch: small controls get a 44px tap area without changing their look */
+@media (pointer:coarse){
+  .uds-btn--text,.uds-btn--underline,.uds-field__iconbtn,.uds-field__tool,.uds-auth__terms a,.uds-chip button,.uds-confirm__close{position:relative;overflow:visible;}
+  .uds-btn--text::after,.uds-btn--underline::after,.uds-field__iconbtn::after,.uds-field__tool::after,.uds-auth__terms a::after,.uds-chip button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}
+}
+/* iPhone: 16px text stops Safari zooming in when a field is tapped */
+@supports (-webkit-touch-callout:none){
+  .uds-field__input,.uds-field__textarea,.uds-otp__box{font-size:16px !important;}
+  .uds-otp__box{font-size:28px !important;}
+}
+.uds-split{max-width:100%;min-width:0;}
+.uds-split>.uds-btn:not(.uds-split__icon){min-width:0;flex:0 1 auto;}
+.uds-split>.uds-btn:not(.uds-split__icon) .uds-btn__label{overflow:hidden;text-overflow:ellipsis;}
+.uds-split__icon{flex-shrink:0;}
+@media (max-width:480px){
+  .uds-field__joined--range>.uds-field__seg{flex:0 0 auto !important;}
+  /* Login: social buttons become logo-only so all three fit; names stay for screen readers */
+  .uds-auth__social{flex-wrap:nowrap !important;}
+  .uds-auth__social>.uds-btn{padding-left:0 !important;padding-right:0 !important;}
+  .uds-auth__social .uds-btn__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /* Three-button dock: the text action takes its own line under the two buttons */
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row:has(> .uds-btn + span){flex-wrap:wrap;justify-content:stretch !important;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row > .uds-btn:has(+ span){order:2;flex:1 0 100% !important;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row > .uds-btn + span{flex:1 0 100%;}
+  .uds-dock:not(.uds-dock--mobile) .uds-dock__row > .uds-btn + span > .uds-btn{flex:1 1 0;}
+}
+.uds-dock--mobile .uds-dock__row>span{min-width:0;}
+.uds-dock--mobile .uds-btn{min-width:0;}
+.uds-dock--mobile .uds-btn__label{overflow:hidden;text-overflow:ellipsis;}

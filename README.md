@@ -119,6 +119,29 @@ h(AvatarWithText, { name: "Riya Shah", subtext: "riya@unstop.com", size: 40 })
 
 Sizes for mockups: use 16–24 inside dense tables and chips, 32–40 in list rows and navigation, 48–56 in cards, and 96–144 in profile headers.
 
+
+## Mobile
+
+Under **480px wide**, components switch to their **Figma mobile variants** automatically, and switch back when the screen gets wider. Pass `responsive={false}` to keep the desktop version.
+
+| Desktop | Becomes on mobile | Figma |
+|---|---|---|
+| `Dialog` center (550/720/1150) | `mobile-center`: 343 wide, 60px header, 16px padding | Popup › Mobile center pop up |
+| `Dialog` drawer | `sheet`: bottom drawer, full width, top corners rounded | Popup › Mobile Bottom Drawer |
+| `ConfirmDialog` | Mobile: bottom sheet, 48px icon, 18 SemiBold title | Confirmation popup › Platform = Mobile |
+| `ButtonDock` two / two-between / two-right | `mobile-horizontal` | Button Dock › Mobile horizontal |
+| `ButtonDock` three | `mobile-vertical`: secondary on top, primary below, text action last | Button Dock › Mobile vertical |
+| `NavHeader` | 60px | Nav-Header › Height = 60px |
+
+Also:
+- Every component is checked at 375px and 320px, and nothing scrolls the page sideways.
+- **Login popup:** the social buttons show only the logo under 480px. Its mobile design is still being reviewed.
+- **Date range:** From and To stack.
+- **Breadcrumb, Tabs and multi-select chips** scroll sideways on one line.
+- **Long text** in names, docks and the split button ends in "…".
+- **Touch:** small controls get an invisible 44×44 tap area (text buttons, field eye and chevrons, editor tools, chip ✕, links). They look the same.
+- **iPhone:** text fields use 16px on iOS, so Safari doesn't zoom when one is tapped.
+
 ## Working in Figma
 
 Rules for using the Figma library (💊 Unstop Design System), both when building this system and when designing screens in Figma:

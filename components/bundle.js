@@ -402,6 +402,21 @@
   /**
    * ButtonDock — Figma "Button Dock" (node 10905:80962): footer action bar for dialogs, drawers, wizards and pages.
    */
+  /** useCompact — true under 480px wide, so components switch to their Figma mobile variants. responsive={false} opts out. */
+  var COMPACT_MQ = "(max-width: 480px)";
+  function useCompact(responsive) {
+    var R = window.React;
+    var get = function () { return !!(window.matchMedia && window.matchMedia(COMPACT_MQ).matches); };
+    var st = R.useState(get), on = st[0], set = st[1];
+    R.useEffect(function () {
+      if (!window.matchMedia) return undefined;
+      var mq = window.matchMedia(COMPACT_MQ), f = function () { set(mq.matches); };
+      f();
+      if (mq.addEventListener) mq.addEventListener("change", f); else mq.addListener(f);
+      return function () { if (mq.removeEventListener) mq.removeEventListener("change", f); else mq.removeListener(f); };
+    }, []);
+    return responsive !== false && on;
+  }
   var DOCK_LAYOUTS = ["two", "two-between", "two-right", "three", "single", "mobile-horizontal", "mobile-vertical"];
   function dockBtn(a, variant, key, fill) {
     if (!a) return null;
@@ -415,11 +430,13 @@
   function ButtonDock(props) {
     var p = props || {};
     var layout = DOCK_LAYOUTS.indexOf(p.layout) >= 0 ? p.layout : "two";
+    // Under 480px, desktop layouts switch to the Figma mobile docks.
+    if (useCompact(p.responsive) && layout.indexOf("mobile") !== 0 && layout !== "single") layout = layout === "three" ? "mobile-vertical" : "mobile-horizontal";
     var mobile = layout.indexOf("mobile") === 0;
     var pri = p.primary, sec = p.secondary, ter = p.tertiary;
     var row, rowStyle = { display: "flex", alignItems: "center", gap: 8, width: "100%" };
     if (layout === "two" || layout === "mobile-horizontal") {
-      row = [h("span", { key: "s", style: { flex: 1, display: "flex" } }, dockBtn(sec, "secondary", "s", true)),
+      row = [h("span", { key: "s", style: { flex: 1, display: "flex" } }, dockBtn(sec || ter, "secondary", "s", true)),
              h("span", { key: "p", style: { flex: 1, display: "flex" } }, dockBtn(pri, "primary", "p", true))];
     } else if (layout === "two-between") {
       rowStyle.justifyContent = "space-between"; row = [dockBtn(sec, "secondary", "s"), dockBtn(pri, "primary", "p")];
@@ -496,7 +513,8 @@
    */
   function NavHeader(props) {
     var p = props || {};
-    var mobile = !!p.mobile;
+    var compact = useCompact(p.responsive);
+    var mobile = p.mobile != null ? !!p.mobile : compact;
     var titleSize = p.titleSize || 18;
     var left = p.onBack || p.back ? iconBtn("arrow-left", p.backLabel || "Back", p.onBack) : (p.logo || null);
     var right = [];
@@ -545,13 +563,15 @@
   function Dialog(props) {
     var p = props || {};
     var variant = ["center", "drawer", "sheet", "mobile-center"].indexOf(p.variant) >= 0 ? p.variant : "center";
+    // Under 480px: center popup → Mobile center pop up, side drawer → Mobile Bottom Drawer.
+    if (useCompact(p.responsive)) variant = variant === "center" ? "mobile-center" : variant === "drawer" ? "sheet" : variant;
     var mobile = variant === "sheet" || variant === "mobile-center";
     var open = p.open !== false;
     var ids = window.React.useMemo(function () { return "uds-dlg-" + (++dlgSeq); }, []);
     useEscape(open && !p.inline, p.onClose);
     if (!open) return null;
     var sizes = DIALOG_SIZES[variant];
-    var width = sizes ? (sizes.indexOf(Number(p.size)) >= 0 ? Number(p.size) : sizes[0]) : (variant === "sheet" || p.inline ? "100%" : "calc(100% - 32px)");
+    var width = sizes ? (sizes.indexOf(Number(p.size)) >= 0 ? Number(p.size) : sizes[0]) : "100%";
     var header = p.header === false ? null : h(NavHeader, Object.assign({ mobile: mobile, titleId: ids + "-t", onClose: p.onClose }, p.header || {}, { title: (p.header && p.header.title) || p.title }));
     var footer = p.footer ? h(ButtonDock, Object.assign({ layout: mobile ? "mobile-horizontal" : (p.banner ? "two" : "two-between") }, p.footer)) : null;
     var panel = h("div", {
@@ -581,14 +601,15 @@
     var p = props || {};
     var tone = CONFIRM_TONES[p.tone] ? p.tone : "info";
     var t = CONFIRM_TONES[tone];
-    var mobile = !!p.mobile;
+    var compact = useCompact(p.responsive);
+    var mobile = p.mobile != null ? !!p.mobile : compact;
     var open = p.open !== false;
     useEscape(open && !p.inline, p.onClose);
     if (!open) return null;
     var circle = mobile ? 48 : 56, ic = mobile ? 30 : 36;
     var primary = p.primary ? Object.assign({}, t.primary, p.primary) : null;
     var panel = h("div", { className: cx("uds-dlg", "uds-dlg--confirm", mobile ? "uds-dlg--confirm-m" : null, p.className), role: "alertdialog", "aria-modal": p.inline ? undefined : true,
-        "aria-label": p.title || "Confirm", style: { width: mobile ? "100%" : 550, maxWidth: mobile ? 375 : undefined } },
+        "aria-label": p.title || "Confirm", style: { width: mobile ? "100%" : 550, maxWidth: mobile ? (p.inline ? 375 : "100vw") : undefined } },
       p.onClose ? h(Button, { variant: "tertiary", size: "small", rounded: false, className: "uds-confirm__close", ariaLabel: "Close", onClick: p.onClose, leftIcon: "cut-cross-close" }) : null,
       p.image ? h("div", { className: "uds-dlg__banner", style: { height: mobile ? 200 : 300 } }, typeof p.image === "string" ? h("img", { src: p.image, alt: p.imageAlt || "" }) : p.image) : null,
       h("div", { className: "uds-confirm", style: { padding: mobile ? "28px 20px 20px" : "30px 24px" } },
@@ -600,7 +621,7 @@
         p.children ? h("div", { className: "uds-confirm__extra" }, p.children) : null),
       (primary || p.secondary) ? h(ButtonDock, { layout: mobile ? "mobile-horizontal" : (p.layout || "two"), primary: primary, secondary: p.secondary }) : null);
     if (p.inline) return panel;
-    return h("div", { className: "uds-dlg-backdrop uds-dlg-backdrop--center", onMouseDown: function (e) { if (e.target === e.currentTarget && p.onClose && p.dismissible !== false) p.onClose(e); } }, panel);
+    return h("div", { className: "uds-dlg-backdrop " + (mobile ? "uds-dlg-backdrop--sheet" : "uds-dlg-backdrop--center"), onMouseDown: function (e) { if (e.target === e.currentTarget && p.onClose && p.dismissible !== false) p.onClose(e); } }, panel);
   }
 
   /* ───────────── Login & verification — Figma Popup Type=Login (".Login") ───────────── */
@@ -979,7 +1000,7 @@
           onChange: function (e) { var n = val.slice(); n[i] = e.target.value; setVal(n, e); } }, i === 0 ? aria(p, id) : {})),
         h("span", { className: "uds-field__ricon", style: { marginLeft: 4 } }, h(Icon, { name: "calendar-month", set: "stroked", size: S.icon, color: p.disabled ? "icon-tertiary" : "icon-secondary" })));
     }
-    return Field(p, id, Joined(p, sz, [half(0), half(1)]));
+    return Field(p, id, h("div", { className: cx(boxClass(p, sz), "uds-field__joined", "uds-field__joined--range") }, [half(0), half(1)]));
   }
 
   /** MultiSelect — Figma "Multi-selection": input chips + typing + dropdown list. */
