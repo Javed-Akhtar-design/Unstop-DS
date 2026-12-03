@@ -2,7 +2,7 @@
 
 Unstop's product design system, built step by step from the **💊 Unstop Design System** Figma file. It covers public-facing (marketing) pages, the internal app and dashboard, and the mobile test-taking experience. It is separate from the older org-wide "Unstop Design System" artifact, and the values here come straight from Figma variables.
 
-**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), login and verification (AuthDialog, AuthFlow, OtpInput), Tabs, form fields (Input, Textarea, PhoneInput, SelectInput, DateRangeInput, MultiSelect), the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
+**Status:** Colours, Button (with countdown), ButtonDock, SplitButton, AIButton, Chip, the dialogs (Dialog, ConfirmDialog, NavHeader, DialogBody), login and verification (AuthDialog, AuthFlow, OtpInput), Tabs, form fields (Input, Textarea, PhoneInput, SelectInput, DateRangeInput, MultiSelect, Select), dropdowns (Dropdown, Menu), the logo, the icon library, the Avatar family (Avatar, AvatarGroup, AvatarWithText) and Breadcrumb are done. Typography, spacing, radius, shadows, more components and assets will be added in later passes.
 
 ## Colours
 
@@ -102,6 +102,9 @@ Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`.
 | **SelectInput** | Select segment + text (Figma "Select + Text"). |
 | **DateRangeInput** | From / To halves with calendar icons (Figma "Date range"). |
 | **MultiSelect** | Chips + typing + dropdown, keyboard friendly. |
+| **Dropdown** | The Figma Drop-down panel: header, search, Icon / Radio / Checkbox / Avatar / Tag lists, sections. |
+| **Select** | Single-pick field that opens a Dropdown (with optional search and sections). |
+| **Menu** | Action menu from a ⋮ or any trigger; danger items in red. |
 | **Chip** | Compact pills in three types: `choice` (outline or filled selection), `filter` (with counts) and `input` (removable values, 8px corners). Sizes 24 to 48. |
 | **Logo** | The Unstop `wordmark` (default), `mark` ("un" disc) and `pro`, in `tone: "brand"` (dark-blue-700) or `"white"`. SVG files are under **Assets › Logos**. |
 | **Icon** | 746 icons from Figma's Icons page in five sets: `stroked` (default), `filled`, `custom`, `duotone` (two tones: `color` + `duoColor`) and `social`. Coloured with tokens, e.g. `h(Icon, { name: "home", color: "icon-blue" })`. Browse them in the Icon preview. |
@@ -118,6 +121,29 @@ h(AvatarWithText, { name: "Riya Shah", subtext: "riya@unstop.com", size: 40 })
 ```
 
 Sizes for mockups: use 16–24 inside dense tables and chips, 32–40 in list rows and navigation, 48–56 in cards, and 96–144 in profile headers.
+
+
+## Mobile
+
+Under **480px wide**, components switch to their **Figma mobile variants** automatically, and switch back when the screen gets wider. Pass `responsive={false}` to keep the desktop version.
+
+| Desktop | Becomes on mobile | Figma |
+|---|---|---|
+| `Dialog` center (550/720/1150) | `mobile-center`: 343 wide, 60px header, 16px padding | Popup › Mobile center pop up |
+| `Dialog` drawer | `sheet`: bottom drawer, full width, top corners rounded | Popup › Mobile Bottom Drawer |
+| `ConfirmDialog` | Mobile: bottom sheet, 48px icon, 18 SemiBold title | Confirmation popup › Platform = Mobile |
+| `ButtonDock` two / two-between / two-right | `mobile-horizontal` | Button Dock › Mobile horizontal |
+| `ButtonDock` three | `mobile-vertical`: secondary on top, primary below, text action last | Button Dock › Mobile vertical |
+| `NavHeader` | 60px | Nav-Header › Height = 60px |
+
+Also:
+- Every component is checked at 375px and 320px, and nothing scrolls the page sideways.
+- **Login popup:** the social buttons show only the logo under 480px. Its mobile design is still being reviewed.
+- **Date range:** From and To stack.
+- **Breadcrumb, Tabs and multi-select chips** scroll sideways on one line.
+- **Long text** in names, docks and the split button ends in "…".
+- **Touch:** small controls get an invisible 44×44 tap area (text buttons, field eye and chevrons, editor tools, chip ✕, links). They look the same.
+- **iPhone:** text fields use 16px on iOS, so Safari doesn't zoom when one is tapped.
 
 ## Working in Figma
 
@@ -170,6 +196,7 @@ Rules for using the Figma library (💊 Unstop Design System), both when buildin
   - Tab (`11233:25934`: Underline, Frame) becomes **Tabs**. The divider uses `stroke-primary` (nearest). Hover and pressed follow the system rule (`alpha-dark-100`/`200`). The login popup's role switch now uses Tabs (Frame) in code and Figma.
   - Popup page re-check (Dec 1): the header subtitle is 12px with a 4px gap, center popups pad 24, center and drawer footers default to space-between, the confirmation circle is 56px with the tone icon on the highlight line, Body's head icon sits in a `red-100` circle, and the Login popup has radius 20 with an `alpha-dark-100` border.
   - Input (`2685:25043`) becomes the **Input** family. In Figma (Dec 2), borders were rebound to `Stroke/Primary`, the editor toolbar to `Grey/50`, and icons sized 20/18/16 by height (left Icon/Primary, right Icon/Secondary). The multi-select got a 14px text size, the label ⓘ is off by default, and "With" became "Type" (Number → Phone, Split Field → Select + Text, Dual Input → Date range). Added the `visibility`, `visibility-off` and `verified` icons. The login popup's email field and the dialog previews now use Input.
+  - Drop-down (`12340:22219`, built with slots) becomes **Dropdown**, **Select** and **Menu**. Usage descriptions were added in Figma on Drop-down, .Drop-down-type, Drop-down-item, .Drop-down-header, Drop_down Icon and Right icon. Figma fixes (Dec 3): the Avatar type got its own slot (Slot 9 / 10), 12px Tag rows use 12px items with a 16px checkbox, section labels use Text/Secondary, and search text is 14px in the 14px dropdown.
   - Timer and Timer BTN (`11283:49548`, `11283:51123`) become Button's `countdown`.
   - Status Buttons (`4403:4548`) is `danger` + `solid` + `rounded: false`. Figma's #B52D00 and #942500 hover/pressed are off-palette, so the system rules apply.
   - Icon (`11504:36835`) is the plain `Icon` component.

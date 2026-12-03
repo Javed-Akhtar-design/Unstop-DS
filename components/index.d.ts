@@ -137,6 +137,8 @@ export interface ChipProps {
 
 export type DockAction = { label: string } & Omit<ButtonProps, "children">;
 export interface ButtonDockProps {
+  /** Under 480px wide, desktop layouts switch to mobile-horizontal (three → mobile-vertical). Default true */
+  responsive?: boolean;
   layout?: "two" | "two-between" | "two-right" | "three" | "single" | "mobile-horizontal" | "mobile-vertical";
   primary?: DockAction;
   secondary?: DockAction;
@@ -170,6 +172,8 @@ export interface AIButtonProps {
   state?: "hover";
 }
 export interface NavHeaderProps {
+  /** Switch to the Figma mobile variant under 480px wide (default true) */
+  responsive?: boolean;
   title: string; subtitle?: string; titleId?: string;
   /** 14 | 16 | 18 | 20 (default 18 on web and mobile) */
   titleSize?: 14 | 16 | 18 | 20;
@@ -187,6 +191,8 @@ export interface NavHeaderProps {
   divider?: boolean;
 }
 export interface DialogProps {
+  /** Switch to the Figma mobile variant under 480px wide (default true) */
+  responsive?: boolean;
   children?: unknown;
   /** center = Center Popup, drawer = Sidedrawer, sheet = Mobile Bottom Drawer, mobile-center = Mobile center pop up */
   variant?: "center" | "drawer" | "sheet" | "mobile-center";
@@ -218,6 +224,8 @@ export interface DialogBodyProps {
   titleSize?: 18 | 20 | 24 | 32;
 }
 export interface ConfirmDialogProps {
+  /** Switch to the Figma mobile variant under 480px wide (default true) */
+  responsive?: boolean;
   tone?: "info" | "error" | "success" | "warning";
   title: string; description?: unknown;
   /** Coloured line with an info icon under the description */
@@ -319,4 +327,21 @@ export interface MultiSelectProps extends FieldBase {
   options: Array<string | { value: string; label: string }>;
   value?: string[]; defaultValue?: string[]; onChange?: (v: string[]) => void;
   /** allow adding values not in options */ creatable?: boolean;
+}
+export interface DropdownItem { value: string; label: string; description?: string; icon?: string | unknown; iconSet?: string; avatar?: string; company?: boolean; tag?: string | { label: string; color?: string }; color?: "red" | "yellow" | "green" | "blue" | "grey"; rightIcon?: string | unknown; disabled?: boolean; danger?: boolean; onClick?: (it: DropdownItem) => void }
+export interface DropdownProps {
+  type?: "icon" | "radio" | "checkbox" | "avatar" | "tag" | "plain"; size?: 14 | 12;
+  items?: Array<string | DropdownItem>; sections?: Array<{ title?: string; items: Array<string | DropdownItem> }>; dividers?: boolean;
+  header?: string | { title: string; onBack?: () => void; backLabel?: string; action?: { label: string; icon?: string; onClick?: () => void } };
+  search?: boolean | string; multiple?: boolean; value?: string | string[] | null; defaultValue?: string | string[];
+  onChange?: (v: string | string[], item: DropdownItem) => void; onSelect?: (item: DropdownItem) => void; onClose?: () => void;
+  width?: number | string; maxHeight?: number; emptyText?: string; checkmark?: boolean; menu?: boolean; autoFocus?: boolean; ariaLabel?: string;
+}
+export interface SelectProps extends FieldBase {
+  options?: Array<string | DropdownItem>; sections?: DropdownProps["sections"]; value?: string | null; defaultValue?: string; onChange?: (v: string) => void;
+  search?: boolean | string; type?: DropdownProps["type"]; header?: DropdownProps["header"]; leftIcon?: string; leftIconSet?: string; maxHeight?: number; onOpenChange?: (open: boolean) => void;
+}
+export interface MenuProps {
+  items: DropdownItem[] | Array<Omit<DropdownItem, "value"> & { value?: string }>; sections?: DropdownProps["sections"]; dividers?: boolean;
+  trigger?: unknown; align?: "start" | "end"; width?: number; size?: 14 | 12; header?: DropdownProps["header"]; ariaLabel?: string; onOpenChange?: (open: boolean) => void;
 }

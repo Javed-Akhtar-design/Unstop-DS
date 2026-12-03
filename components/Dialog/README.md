@@ -14,7 +14,7 @@ Figma: **Side Drawer & Popup** page — `Popup` (2001:8445), `Nav-Header` (10922
 
 Structure (same order as Figma's Pop up): `NavHeader` (`header` props, or `false`) → optional `banner` → scrolling body (padding 24 center, 20 drawer, 16 mobile; gap 10) → `ButtonDock` (`footer` props). Center popups and drawers default to `two-between` (secondary left, primary right); a popup with a `banner` defaults to `two`; mobile variants default to `mobile-horizontal`.
 
-**One ✕, always top right.** With a header, the ✕ is the header's. With `header={false}`, passing `onClose` puts a single small Icon button ✕ at the panel's top-right corner: white and round over a `banner`, square on `dark-blue-50` otherwise. The banner never gets its own ✕ while a header is showing. Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-800` (60% black). Pass `inline` to render the panel without the overlay.
+**One ✕, always top right.** With a header, the ✕ is the header's. With `header={false}`, passing `onClose` puts a single small Icon button ✕ at the panel's top-right corner: white and round over a `banner`, square on `dark-blue-50` otherwise. The banner never gets its own ✕ while a header is showing. **On phones (under 480px)** `center` becomes `mobile-center` and `drawer` becomes `sheet`, the Figma mobile variants; `responsive={false}` opts out. Esc and backdrop click call `onClose` (set `dismissible={false}` to stop the backdrop click). Backdrop is `alpha-dark-800` (60% black). Pass `inline` to render the panel without the overlay.
 
 ```jsx
 <Dialog variant="drawer" size={550} header={{ title: "Filters", subtitle: "12 selected", back: true }}
