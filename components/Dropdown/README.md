@@ -1,9 +1,8 @@
 # Dropdown, Select, Menu
 
 Figma: **Drop-down** (`12340:22219`, page *Dropdown ✅*). It's built with slots: the list inside is `.Drop-down-type` (Type: Radio · Checkbox · Avatar · Tag · Icon, Size 14/12), and each row is **Drop-down-item**. Every component has a description in Figma explaining how to add options. In short:
-- **Add options:** select the Slot and duplicate a row (⌘D), or search "Drop-down-item" in Assets and drag it into the Slot.
+- **Add options:** select the Slot and duplicate a row (⌘D), or search "Drop-down-item" in Assets and drag it into the Slot. Every type has its own slot.
 - **Change the list style:** set the nested `.Drop-down-type` Type.
-- **Avatar** has no slot yet, so duplicate its rows.
 
 ## Dropdown (the panel)
 288 wide, radius 12, 0.5px `stroke-primary` border, shadow `0 8px 24px rgba(0,0,0,.1)`.
