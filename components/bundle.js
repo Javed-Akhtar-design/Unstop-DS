@@ -1144,10 +1144,10 @@
                 onMouseDown: function (e) { e.preventDefault(); }, onClick: function () { setAct(idx); pick(it); }, onMouseEnter: function () { setAct(idx); } },
                 ddLead(type, it, on, sz, it.disabled),
                 h("span", { className: "uds-dd__text" },
-                  type === "tag" && it.tag !== false ? ddTag(it.tag || { label: it.label, color: it.color }) : h("span", { className: "uds-dd__label" }, it.label),
+                  type === "tag" && it.tag !== false ? ddTag(it.tag || { label: it.label, color: it.color })
+                    : h("span", { className: "uds-dd__label" }, it.label, it.meta != null ? h("span", { className: "uds-dd__meta" }, " " + it.meta) : null),
                   it.description ? h("span", { className: "uds-dd__desc" }, it.description) : null,
                   type !== "tag" && it.tag ? ddTag(it.tag) : null),
-                it.meta != null ? h("span", { className: "uds-dd__meta" }, it.meta) : null,
                 it.rightIcon ? (typeof it.rightIcon === "string" ? h(Icon, { name: it.rightIcon, size: sz === 14 ? 20 : 16, color: "icon-secondary" }) : it.rightIcon)
                   : (on && (type === "icon" || type === "avatar" || type === "plain") && p.checkmark !== false ? h(Icon, { name: "check", set: "custom", size: sz === 14 ? 20 : 16, color: "icon-blue" }) : null));
             }),
@@ -1405,7 +1405,7 @@
         h(Icon, { name: "watch-time-schedule", set: "stroked", size: 16, color: "icon-primary" }),
         h("span", null, p.value != null ? formatTime(p.value) : (p.placeholder || "Time"))),
       open ? h(Dropdown, { className: cx("uds-pop", p.alignEnd ? "uds-pop--end" : null, up ? "uds-pop--up" : null), type: "plain", size: 14, items: timeOptions(p.step).filter(function (o) { return p.after == null || o.value > p.after; }).map(function (o) {
-          return { value: String(o.value), label: o.label, meta: p.after != null ? formatDuration(o.value - p.after) : undefined }; }),
+          return { value: String(o.value), label: o.label, meta: p.after != null ? "(" + formatDuration(o.value - p.after) + ")" : undefined }; }),
         value: p.value != null ? String(p.value) : null, width: 200, maxHeight: 292, autoFocus: true, ariaLabel: p.label + " time",
         onChange: function (v) { p.onChange(Number(v)); }, onSelect: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); },
         onClose: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); } }) : null);

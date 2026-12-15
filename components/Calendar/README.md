@@ -30,7 +30,7 @@ Figma: **Calendar** (`11342:61281`, page *Calendar ✅*), built from `.Calendar_
 - **Start / End** (Figma `.Date Range Input`): on a `grey-50` panel, a filled dot for Start and a hollow one for End, joined by a dotted line.
   - The **date** part is grey because it is set from the calendar, not typed.
   - The **time** part opens the Time dropdown: every 30 min (`timeStep`), 292px tall, scrolled to the chosen time (or 9:00 AM). It opens upwards when there's no room below.
-  - **End time** (Figma Time dropdown Type=Cal.-hours): when Start and End are on the same day, the list only shows times after the start, each with how long after it is in grey (“30 mins”, “1 hr”, “1.5 hrs”). Changing the start to after the end clears the end time.
+  - **End time** (Figma Time dropdown Type=Cal.-hours): when Start and End are on the same day, the list only shows times after the start, each followed by how long after it is, in grey brackets: “9:30 AM (30 mins)”, “10:00 AM (1 hr)”. Changing the start to after the end clears the end time.
 - **Footer:** Close + **Apply** (no icon). Apply stays disabled until the dates (and times, when `time` is on) are picked. Stacked uses equal-width buttons; side and double put the buttons on the right.
 - **Formats:** dates "8 Jun 2026" (`formatDate`), times "10:00 AM" (`formatTime`, minutes after midnight).
 
