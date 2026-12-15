@@ -77,7 +77,7 @@ Design only with the published library **💊 Unstop Design System**:
 ### Approved component sets (import by key)
 | Component | Set key | Main properties |
 |---|---|---|
-| Buttons | `12a883303373581656f6b75d686b60ea9e1dbee4` | Type = Primary · Secondary · Tertiary · Text · Primary-Black · Success · Danger. Icon = No Icon · Left Icon · Right Icon. State. Size = Large · Medium · Small · Extra Small · Tiny. Rounded. Text. |
+| Buttons | `12a883303373581656f6b75d686b60ea9e1dbee4` | Type = Primary · Secondary · Tertiary · Text · Primary-Black · Success · Danger. Icon = No Icon · Left Icon · Right Icon. State. Size = Large · Large-Mobile · Medium · Small · Extra Small · Tiny. On mobile screens use Large-Mobile (48px, 14px label) instead of Large. Rounded. Text. |
 | Button Dock | `3856a0267c8019f45e96d0303b5260ee532948a5` | Type = Two CTAs · Two CTAs Space Between · Right Aligned Two CTAs · Three CTAs · Single CTA · Mobile -horizontal-Buttons · Mobile -Vertical-Buttons. Use it for every dialog, drawer or wizard footer. |
 | Split Button | `fdac6c583f2af7dc807847c5f4a6ae7f9b06c611` | Type = Primary · Secondary. State. Size. Rounded. |
 | AI Button | `1335e08e1f32550b1996135c16a9601f944e454b` | Property 1 = Light · Dark. Property 2 = 32 · 40 · 48. Property 3 = Default · Hover · Disabled. Only for AI-powered actions. |

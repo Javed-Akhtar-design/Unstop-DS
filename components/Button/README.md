@@ -42,6 +42,9 @@ The solid success and danger buttons follow the primary pattern. Pressed gets da
 | `small` | 32 | 12 / 8 / 12 | 4 | 12 | 18 |
 | `xsmall` | 28 | 10 / 6 / 10 | 4 | 12 | 16 |
 | `tiny` | 24 | 8 / 4 / 8 | 2 | 10 | 14 |
+| `large-mobile` | 48 | 24 / 16 / 20 | 6 | **14** | 24 |
+
+**Large-Mobile** (Figma Size = Large-Mobile, Dec 15): the same 48px button with a 14px label, because 16px looks too big next to the rest of a mobile screen. Every type has it (primary, secondary, tertiary, text, black, success, danger), with every icon, state and shape. In code a `large` button switches to it automatically under 480px; `responsive={false}` keeps 16px, and `size="large-mobile"` forces it. SplitButton follows the same rule. Mobile Button Docks use it in Figma too.
 
 Text is Inter Medium with a line height of 1.3. With `rounded: false`, the corner radius is 12 / 8 / 8 / 4 / 4.
 
