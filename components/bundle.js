@@ -1502,7 +1502,7 @@
 
   /**
    * SlotPicker — Figma Calendar "With-Slots": one date on the left, its time slots on the right (secondary Buttons, the chosen one primary),
-   * with an optional duration Select. slots(date) → ["9:00 AM", …]; dates with no slots show as Not available.
+   * with an optional duration Select; slots are 48px Chips (14px), the chosen one filled. slots(date) → ["9:00 AM", …]; dates with no slots show as Not available.
    */
   function SlotPicker(props) {
     var p = props || {};
@@ -1525,9 +1525,9 @@
             p.durationInfo ? h("span", { className: "uds-field__info", title: p.durationInfo, "aria-label": p.durationInfo, role: "img" }, h(Icon, { name: "info", set: "stroked", size: 14, color: "icon-secondary" })) : null),
           h(Select, { size: 32, options: p.durations, value: duration, onChange: function (v) { setDuration(v); setSlot(null); }, label: undefined, style: { width: 120 } })) : null,
         !date ? h("p", { className: "uds-sp__empty" }, "Pick a date to see its slots.")
-          : list.length ? h("div", { className: "uds-sp__grid", role: "radiogroup", "aria-label": "Slots on " + formatDate(date) }, list.map(function (s) {
+          : list.length ? h("div", { className: "uds-sp__grid", role: "group", "aria-label": "Slots on " + formatDate(date) }, list.map(function (s) {
             var on = slot === s;
-            return h(Button, { key: s, variant: on ? "primary" : "secondary", size: "large", fullWidth: true, onClick: function () { setSlot(s); }, ariaLabel: s + (on ? ", selected" : "") }, s);
+            return h(Chip, { key: s, size: 48, font: 14, label: s, selected: on, selectedStyle: "filled", onClick: function () { setSlot(s); }, style: { width: "100%", justifyContent: "center" } });
           }))
           : h("p", { className: "uds-sp__empty" }, "No slots on this day.")));
     return h(Dialog, {
