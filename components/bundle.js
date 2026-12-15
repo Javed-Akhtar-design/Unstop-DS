@@ -1328,22 +1328,25 @@
       else if (view === "months") setMonth(new Date(month.getFullYear() + n, month.getMonth(), 1));
       else setMonth(addMonths(month, n));
     };
-    var navBtns = h("span", { className: "uds-cal__arrows" },
-      h(Button, { variant: "tertiary", size: "small", leftIcon: "arrow-left-drop", ariaLabel: view === "days" ? "Previous month" : "Previous", onClick: function () { nav(-1); } }),
-      h(Button, { variant: "tertiary", size: "small", leftIcon: "arrow-right-drop", ariaLabel: view === "days" ? "Next month" : "Next", onClick: function () { nav(1); } }));
+    function ib(icon, label, onClick) {
+      return h("button", { type: "button", className: "uds-cal__ib", "aria-label": label, onClick: onClick }, h(Icon, { name: icon, set: "custom", size: 16, color: "icon-secondary" }));
+    }
+    var navBtns = h("span", { className: "uds-cal__arrows", style: { gap: count === 2 ? 4 : 0 } },
+      ib("arrow-left-drop", view === "days" ? "Previous month" : "Previous", function () { nav(-1); }),
+      ib("arrow-right-drop", view === "days" ? "Next month" : "Next", function () { nav(1); }));
     function headLabel(m, withToggle) {
       var txt = MONTHS[m.getMonth()].slice(0, 3) + " " + m.getFullYear();
       if (!withToggle) return h("span", { className: "uds-cal__label" }, txt);
       var next = view === "days" ? "years" : (view === "years" ? "months" : "days");
       return h("button", { type: "button", className: "uds-cal__label uds-cal__label--btn", "aria-label": txt + (view === "days" ? ", choose year" : (view === "years" ? ", choose month" : ", back to dates")),
-        onClick: function () { setView(next); } }, txt,
-        h(Icon, { name: "arrow-down-drop", set: "custom", size: 20, color: "icon-secondary", style: { transform: view === "days" ? "none" : "rotate(180deg)", transition: "transform .15s" } }));
+        onClick: function () { setView(next); } }, h("span", null, txt),
+        h("span", { className: "uds-cal__ibx" }, h(Icon, { name: "arrow-down-drop", set: "custom", size: 16, color: "icon-secondary", style: { transform: view === "days" ? "none" : "rotate(180deg)", transition: "transform .15s" } })));
     }
     var pad = p.compact ? 16 : 24;
     function header(m, i) {
       var lastCol = i === count - 1;
-      return h("div", { className: "uds-cal__head", style: { paddingLeft: pad, paddingRight: lastCol ? pad - 8 : pad } },
-        h("span", { className: "uds-cal__lead" }, view !== "days" && i === 0 ? h(Button, { variant: "tertiary", size: "small", leftIcon: "arrow-left", ariaLabel: "Back to dates", onClick: function () { setView("days"); } }) : null,
+      return h("div", { className: "uds-cal__head", style: { paddingLeft: pad, paddingRight: 8 } },
+        h("span", { className: "uds-cal__lead" }, view !== "days" && i === 0 ? ib("arrow-left", "Back to dates", function () { setView("days"); }) : null,
           headLabel(m, i === 0 || view === "days")),
         lastCol ? h("span", { className: "uds-cal__tools" },
           p.showToday !== false && count === 1 && view === "days" ? h("button", { type: "button", className: "uds-cal__today", onClick: function () { setMonth(monthStart(today)); setFocus(today); } }, "Today") : null,
@@ -1367,7 +1370,7 @@
     for (var i = 0; i < (view === "days" ? count : 1); i++) {
       var m = addMonths(month, i);
       cols.push(h("div", { key: i, className: "uds-cal__col" }, header(m, i),
-        view === "days" ? h("div", { style: { padding: "12px " + pad + "px 16px" } }, h(CalendarMonth, {
+        view === "days" ? h("div", { style: { padding: pad } }, h(CalendarMonth, {
           month: m, today: today, min: min, max: max, isUnavailable: p.isUnavailable,
           value: mode === "single" ? val : null, range: mode === "range" ? (val || [null, null]) : null,
           hover: hover, onHover: mode === "range" ? setHover : null, onLeave: function () { setHover(null); },
@@ -1375,8 +1378,8 @@
     }
     if (view !== "days" && count === 2) {
       // one wide picker when choosing a year or month in the two-month view; arrows stay on the right
-      cols = [h("div", { key: 0, className: "uds-cal__col" }, h("div", { className: "uds-cal__head", style: { paddingLeft: pad, paddingRight: pad - 8 } },
-        h("span", { className: "uds-cal__lead" }, h(Button, { variant: "tertiary", size: "small", leftIcon: "arrow-left", ariaLabel: "Back to dates", onClick: function () { setView("days"); } }), headLabel(month, true)),
+      cols = [h("div", { key: 0, className: "uds-cal__col" }, h("div", { className: "uds-cal__head", style: { paddingLeft: pad, paddingRight: 8 } },
+        h("span", { className: "uds-cal__lead" }, ib("arrow-left", "Back to dates", function () { setView("days"); }), headLabel(month, true)),
         h("span", { className: "uds-cal__tools" }, navBtns)), body)];
     }
     return h("div", { ref: rootRef, className: cx("uds-cal", count === 2 ? "uds-cal--two" : null, p.compact ? "uds-cal--compact" : null, p.className), style: p.style }, cols);
@@ -1417,9 +1420,8 @@
    */
   function DateTimeFields(p) {
     var rows = p.mode === "range" ? [["Start", 0], ["End", 1]] : [["Date", 0]];
-    var stacked = p.layout === "stacked";
-    return h("div", { className: cx("uds-dtf", stacked ? "uds-dtf--stacked" : null) },
-      rows.length > 1 ? h("span", { className: "uds-dtf__line", "aria-hidden": "true" }) : null,
+    var lay = p.layout === "stacked" ? "stacked" : (p.compact ? "compact" : "row");
+    return h("div", { className: cx("uds-dtf", "uds-dtf--" + lay, rows.length > 1 ? "uds-dtf--pair" : null) },
       rows.map(function (r) {
         var d = p.dates[r[1]], t = p.times ? p.times[r[1]] : null;
         return h("div", { key: r[0], className: "uds-dtf__row" },
@@ -1427,8 +1429,17 @@
           h("div", { className: "uds-dtf__box" },
             h("span", { className: cx("uds-dtf__seg uds-dtf__seg--date", d ? null : "is-placeholder"), "aria-label": r[0] + " date, " + (d ? formatDate(d) : "not selected") + ". Pick it on the calendar." },
               h(Icon, { name: "calendar-month", set: "stroked", size: 16, color: "icon-primary" }), h("span", null, d ? formatDate(d) : "Pick a date")),
-            p.time ? h(TimeSelect, { label: r[0], value: t, step: p.step, alignEnd: !stacked, after: r[1] === 1 && p.times && p.times[0] != null && dSame(p.dates[0], p.dates[1]) ? p.times[0] : null, onChange: function (v) { var n = (p.times || [null, null]).slice(); n[r[1]] = v; p.onTimes(n); } }) : null));
+            p.time ? h(TimeSelect, { label: r[0], value: t, step: p.step, alignEnd: lay !== "stacked", after: r[1] === 1 && p.times && p.times[0] != null && dSame(p.dates[0], p.dates[1]) ? p.times[0] : null, onChange: function (v) { var n = (p.times || [null, null]).slice(); n[r[1]] = v; p.onTimes(n); } }) : null));
       }));
+  }
+  /** Start → End length for the side panel header: "30 mins", "5 hrs", "3 days". */
+  function spanLabel(dates, times) {
+    if (!dates[0] || !dates[1] || times[0] == null || times[1] == null) return null;
+    var mins = Math.round((dOnly(dates[1]) - dOnly(dates[0])) / 60000) + times[1] - times[0];
+    if (mins <= 0) return null;
+    if (mins < 1440) return formatDuration(mins);
+    var days = Math.floor(mins / 1440), rest = mins % 1440;
+    return days + (days === 1 ? " day" : " days") + (rest ? " " + formatDuration(rest) : "");
   }
 
   function nextWeek(today) { var mon = dAdd(today, 7 - ((today.getDay() + 6) % 7)); return [mon, dAdd(mon, 6)]; }
@@ -1457,7 +1468,7 @@
     if (ready && time && mode === "range" && dSame(dates[0], dates[1]) && times[1] <= times[0]) ready = false;
     var cal = h(Calendar, { mode: mode, months: layout === "double" ? 2 : 1, value: dates, onChange: setDates, today: today, compact: compact,
       minDate: p.minDate, maxDate: p.maxDate, disablePast: p.disablePast, isUnavailable: p.isUnavailable, defaultMonth: dArr[0] || today });
-    var fields = h(DateTimeFields, { mode: mode, layout: layout === "side" ? "stacked" : "row", dates: dArr, times: times, onTimes: function (n) {
+    var fields = h(DateTimeFields, { mode: mode, layout: layout === "side" ? "stacked" : "row", compact: compact, dates: dArr, times: times, onTimes: function (n) {
       if (mode === "range" && n[0] != null && n[1] != null && n[0] !== times[0] && dSame(dates[0], dates[1]) && n[1] <= n[0]) n = [n[0], null];
       setTimes(n);
     }, time: time, step: p.timeStep });
@@ -1468,7 +1479,10 @@
     })));
     if (layout === "side") {
       body.push(h("div", { key: "split", className: "uds-dp__split" }, h("div", { className: "uds-dp__main" }, cal),
-        h("div", { className: "uds-dp__side" }, h("div", { className: "uds-dp__sidehead" }, time ? "Select Time" : "Selected dates"), h("div", { className: "uds-dp__sidebody" }, fields))));
+        h("div", { className: "uds-dp__side" }, h("div", { className: "uds-dp__sidehead" }, h("span", null, time ? "Select Time" : "Selected dates"),
+          time && mode === "range" && spanLabel(dates, times) ? h("span", { className: "uds-dp__span", "aria-label": "Duration " + spanLabel(dates, times) },
+            h(Icon, { name: "timer", set: "stroked", size: 16, color: "icon-primary" }), spanLabel(dates, times)) : null),
+          h("div", { className: "uds-dp__sidebody" }, fields))));
     } else {
       body.push(h("div", { key: "cal", className: "uds-dp__cal" }, cal));
       body.push(h("div", { key: "f", className: "uds-dp__fields", style: { padding: compact ? 16 : 24 } }, fields));
@@ -1505,10 +1519,10 @@
       isUnavailable: function (d) { return (p.isUnavailable && p.isUnavailable(d)) || slotsFor(d).length === 0; }, defaultMonth: date || today });
     var side = h("div", { className: "uds-dp__side uds-sp" },
       h("div", { className: "uds-dp__sidehead uds-sp__head" }, h("span", null, "Available Slots" + (date ? " (" + list.length + ")" : "")), date ? h("span", null, formatDate(date)) : null),
-      h("div", { className: "uds-dp__sidebody" },
+      h("div", { className: "uds-dp__sidebody uds-sp__body" },
         p.durations ? h("div", { className: "uds-sp__dur" },
           h("span", { className: "uds-sp__durlabel" }, p.durationLabel || "Interview Duration",
-            p.durationInfo ? h("span", { className: "uds-field__info", title: p.durationInfo, "aria-label": p.durationInfo, role: "img" }, h(Icon, { name: "info", set: "stroked", size: 14, color: "icon-tertiary" })) : null),
+            p.durationInfo ? h("span", { className: "uds-field__info", title: p.durationInfo, "aria-label": p.durationInfo, role: "img" }, h(Icon, { name: "info", set: "stroked", size: 14, color: "icon-secondary" })) : null),
           h(Select, { size: 32, options: p.durations, value: duration, onChange: function (v) { setDuration(v); setSlot(null); }, label: undefined, style: { width: 120 } })) : null,
         !date ? h("p", { className: "uds-sp__empty" }, "Pick a date to see its slots.")
           : list.length ? h("div", { className: "uds-sp__grid", role: "radiogroup", "aria-label": "Slots on " + formatDate(date) }, list.map(function (s) {
