@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unstop DS · Calendar</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="../components/bundle.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--surface-grey);font-family:Inter,system-ui,sans-serif;color:var(--text-primary)}
+h4{margin:22px 0 10px;font-size:12px;font-weight:600;color:var(--text-secondary)}h4:first-child{margin-top:0}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--stroke-primary)}</style></head>
+<body><div id="root"></div><script>
+var h=React.createElement,D=window.UnstopFigmaDS;
+var today=new Date(2026,5,7);
+function slots(d){ if([13,14,27,28].indexOf(d.getDate())>=0) return []; return ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","2:00 PM"]; }
+function Demo(){
+  var s=React.useState(null),out=s[0],setOut=s[1];
+  return h("div",null,
+    h("h4",null,"Calendar — single date and range (inline)"),
+    h("div",{className:"row"},
+      h("div",{className:"card",style:{width:350}},h(D.Calendar,{today:today,defaultValue:new Date(2026,5,8),disablePast:true})),
+      h("div",{className:"card",style:{width:350}},h(D.Calendar,{mode:"range",today:today,defaultValue:[new Date(2026,5,8),new Date(2026,5,13)],isUnavailable:function(d){return d.getDate()===20;}}))),
+    h("h4",null,"DatePicker — layout stacked (Single-calendar-1, 550)"),
+    h(D.DatePicker,{inline:true,onClose:function(){},responsive:false,today:today,disablePast:true,defaultValue:{start:new Date(2026,5,8),end:new Date(2026,5,13),startTime:600,endTime:1080},onApply:setOut}),
+    out?h("p",{style:{fontSize:13}},"Applied: "+D.formatDate(out.start)+" "+D.formatTime(out.startTime)+" → "+D.formatDate(out.end)+" "+D.formatTime(out.endTime)):null,
+    h("h4",null,"DatePicker — layout side (Single-Calendar-2, 720)"),
+    h(D.DatePicker,{inline:true,onClose:function(){},responsive:false,layout:"side",today:today,disablePast:true,defaultValue:{start:new Date(2026,5,8),end:new Date(2026,5,13),startTime:600,endTime:1080}}),
+    h("h4",null,"DatePicker — layout double (Double-Calendar, 720)"),
+    h(D.DatePicker,{inline:true,onClose:function(){},responsive:false,layout:"double",today:today,disablePast:true,defaultValue:{start:new Date(2026,5,8),end:new Date(2026,5,13),startTime:600,endTime:1080}}),
+    h("h4",null,"SlotPicker (With-Slots, 720) — weekends have no slots"),
+    h(D.SlotPicker,{inline:true,onClose:function(){},responsive:false,today:today,defaultDate:new Date(2026,5,8),defaultSlot:"10:00 AM",durations:["30 min","45 min","60 min"],durationInfo:"Length of the interview",slots:slots}),
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script></body></html>

@@ -1144,7 +1144,8 @@
                 onMouseDown: function (e) { e.preventDefault(); }, onClick: function () { setAct(idx); pick(it); }, onMouseEnter: function () { setAct(idx); } },
                 ddLead(type, it, on, sz, it.disabled),
                 h("span", { className: "uds-dd__text" },
-                  type === "tag" && it.tag !== false ? ddTag(it.tag || { label: it.label, color: it.color }) : h("span", { className: "uds-dd__label" }, it.label),
+                  type === "tag" && it.tag !== false ? ddTag(it.tag || { label: it.label, color: it.color })
+                    : h("span", { className: "uds-dd__label" }, it.label, it.meta != null ? h("span", { className: "uds-dd__meta" }, " " + it.meta) : null),
                   it.description ? h("span", { className: "uds-dd__desc" }, it.description) : null,
                   type !== "tag" && it.tag ? ddTag(it.tag) : null),
                 it.rightIcon ? (typeof it.rightIcon === "string" ? h(Icon, { name: it.rightIcon, size: sz === 14 ? 20 : 16, color: "icon-secondary" }) : it.rightIcon)
@@ -1207,7 +1208,345 @@
         dividers: p.dividers, onSelect: function () { setOpen(false); }, onClose: function () { setOpen(false); } }) : null);
   }
 
+  /* ───────────── Calendar — Figma "Calendar" (11342:61281) and its .Calendar_View / .multiDates / .Date Range Input / Time dropdown ───────────── */
+
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  function dOnly(d) { return d ? new Date(d.getFullYear(), d.getMonth(), d.getDate()) : null; }
+  function dSame(a, b) { return !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function dAdd(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function dKey(d) { return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); }
+  function monthStart(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+  function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+  /** "8 Jun 2026" — the one date format used across the calendar. */
+  function formatDate(d) { return d ? d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3) + " " + d.getFullYear() : ""; }
+  /** minutes after midnight → "10:00 AM" */
+  function formatTime(m) {
+    if (m == null) return "";
+    var hh = Math.floor(m / 60) % 24, mm = m % 60, ap = hh < 12 ? "AM" : "PM", h12 = hh % 12 || 12;
+    return h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + ap;
+  }
+  /** 30 → "30 mins", 60 → "1 hr", 90 → "1.5 hrs" */
+  function formatDuration(m) {
+    if (m < 60) return m + " mins";
+    var hrs = Math.round(m / 6) / 10;
+    return hrs + (hrs === 1 ? " hr" : " hrs");
+  }
+  function timeOptions(step) {
+    var out = []; for (var m = 0; m < 1440; m += step || 30) out.push({ value: m, label: formatTime(m) }); return out;
+  }
+
+  /** Builds the visible weeks (Mon first) for one month: spill days from the next/previous month are shown but disabled. */
+  function monthWeeks(month) {
+    var first = monthStart(month), lead = (first.getDay() + 6) % 7, start = dAdd(first, -lead);
+    var days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    var rows = Math.ceil((lead + days) / 7), weeks = [];
+    for (var r = 0; r < rows; r++) { var w = []; for (var c = 0; c < 7; c++) w.push(dAdd(start, r * 7 + c)); weeks.push(w); }
+    return weeks;
+  }
+
+  /** CalendarMonth — one month grid. Day cell = Figma .multiDates: Default, Hover, Pressed, Disabled, Not available, Active (Left / Middle / Right), today ring. */
+  function CalendarMonth(p) {
+    var month = p.month, weeks = monthWeeks(month);
+    var range = p.range, start = range ? range[0] : p.value, end = range ? range[1] : null;
+    var hoverEnd = range && start && !end && p.hover && p.hover > start ? p.hover : null;
+    var last = end || hoverEnd;
+    return h("div", { className: "uds-cal__grid", role: "grid", "aria-label": MONTHS[month.getMonth()] + " " + month.getFullYear(), onMouseLeave: p.onLeave },
+      h("div", { className: "uds-cal__wk", role: "row" }, WEEKDAYS.map(function (w) { return h("span", { key: w, role: "columnheader", className: "uds-cal__wkd" }, w); })),
+      weeks.map(function (week, ri) {
+        return h("div", { key: ri, className: "uds-cal__row", role: "row" }, week.map(function (d) {
+          var out = d.getMonth() !== month.getMonth();
+          var past = p.min && d < p.min, future = p.max && d > p.max;
+          var na = !out && !past && !future && p.isUnavailable && p.isUnavailable(d);
+          var disabled = out || past || future;
+          var isStart = !out && dSame(d, start), isEnd = !out && dSame(d, last);
+          var inMid = !out && start && last && d > start && d < last;
+          var single = isStart && (!last || dSame(start, last));
+          var cls = cx("uds-cal__day",
+            disabled ? "is-disabled" : null, na ? "is-na" : null,
+            single ? "is-single" : (isStart ? "is-start" : (isEnd ? "is-end" : (inMid ? "is-mid" : null))),
+            hoverEnd && (isEnd || inMid) ? "is-preview" : null,
+            !out && dSame(d, p.today) ? "is-today" : null);
+          var focusable = !out && dSame(d, p.focus);
+          return h("button", {
+            key: dKey(d), type: "button", role: "gridcell", className: cls, tabIndex: focusable ? 0 : -1,
+            disabled: disabled || na, "aria-disabled": disabled || na || undefined,
+            "aria-selected": isStart || (end && isEnd) || undefined, "aria-current": !out && dSame(d, p.today) ? "date" : undefined,
+            "aria-label": (out ? "" : formatDate(d)) + (na ? ", not available" : ""), "data-key": out ? undefined : dKey(d),
+            onClick: function () { p.onPick(d); }, onMouseEnter: p.onHover ? function () { p.onHover(d); } : undefined,
+            onFocus: function () { p.onFocusDay(d); }, onKeyDown: p.onKey
+          }, d.getDate());
+        }));
+      }));
+  }
+
+  /**
+   * Calendar — inline month view with header (month ▾, Today, ‹ ›). mode "single" | "range"; months 1 | 2.
+   * The month ▾ button switches dates → years → months, like Figma .Calendar_View (Year-Selection / Month-Selection).
+   */
+  function Calendar(props) {
+    var p = props || {};
+    var R = window.React;
+    var mode = p.mode === "range" ? "range" : "single";
+    var today = dOnly(p.today || new Date());
+    var min = p.minDate ? dOnly(p.minDate) : (p.disablePast ? today : null), max = p.maxDate ? dOnly(p.maxDate) : null;
+    var c = useCtl(p, mode === "range" ? [null, null] : null), val = c[0], setVal = c[1];
+    var anchor = mode === "range" ? (val && val[0]) : val;
+    var ms = R.useState(monthStart(p.defaultMonth || anchor || today)), monthIn = ms[0], setMonthIn = ms[1];
+    var month = p.month ? monthStart(p.month) : monthIn;
+    function setMonth(m) { if (!p.month) setMonthIn(m); if (p.onMonthChange) p.onMonthChange(m); }
+    var vs = R.useState("days"), view = vs[0], setView = vs[1];
+    var hs = R.useState(null), hover = hs[0], setHover = hs[1];
+    var fs = R.useState(anchor || today), focus = fs[0], setFocus = fs[1];
+    var rootRef = R.useRef(null), moved = R.useRef(false);
+    var count = p.months === 2 ? 2 : 1;
+    R.useEffect(function () {
+      if (!moved.current || !rootRef.current) return;
+      moved.current = false;
+      var el = rootRef.current.querySelector('[data-key="' + dKey(focus) + '"]'); if (el) el.focus();
+    });
+    function pick(d) {
+      if (mode === "single") { setVal(d); return; }
+      var s = val && val[0], e = val && val[1];
+      if (!s || e || d < s) setVal([d, null]); else setVal([s, d]);
+    }
+    function key(e) {
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], n = null;
+      if (step) n = dAdd(focus, step);
+      else if (e.key === "PageUp") n = new Date(focus.getFullYear(), focus.getMonth() - 1, Math.min(focus.getDate(), 28));
+      else if (e.key === "PageDown") n = new Date(focus.getFullYear(), focus.getMonth() + 1, Math.min(focus.getDate(), 28));
+      else if (e.key === "Home") n = dAdd(focus, -((focus.getDay() + 6) % 7));
+      else if (e.key === "End") n = dAdd(focus, 6 - ((focus.getDay() + 6) % 7));
+      if (!n) return;
+      e.preventDefault();
+      setFocus(n); moved.current = true;
+      var lastShown = addMonths(month, count - 1);
+      if (n < month) setMonth(monthStart(n)); else if (n > new Date(lastShown.getFullYear(), lastShown.getMonth() + 1, 0)) setMonth(addMonths(monthStart(n), -(count - 1)));
+    }
+    var nav = function (n) {
+      if (view === "years") setMonth(new Date(month.getFullYear() + n * 15, month.getMonth(), 1));
+      else if (view === "months") setMonth(new Date(month.getFullYear() + n, month.getMonth(), 1));
+      else setMonth(addMonths(month, n));
+    };
+    function ib(icon, label, onClick) {
+      return h("button", { type: "button", className: "uds-cal__ib", "aria-label": label, onClick: onClick }, h(Icon, { name: icon, set: "custom", size: 16, color: "icon-secondary" }));
+    }
+    var navBtns = h("span", { className: "uds-cal__arrows", style: { gap: count === 2 ? 4 : 0 } },
+      ib("arrow-left-drop", view === "days" ? "Previous month" : "Previous", function () { nav(-1); }),
+      ib("arrow-right-drop", view === "days" ? "Next month" : "Next", function () { nav(1); }));
+    function headLabel(m, withToggle) {
+      var txt = MONTHS[m.getMonth()].slice(0, 3) + " " + m.getFullYear();
+      if (!withToggle) return h("span", { className: "uds-cal__label" }, txt);
+      var next = view === "days" ? "years" : (view === "years" ? "months" : "days");
+      return h("button", { type: "button", className: "uds-cal__label uds-cal__label--btn", "aria-label": txt + (view === "days" ? ", choose year" : (view === "years" ? ", choose month" : ", back to dates")),
+        onClick: function () { setView(next); } }, h("span", null, txt),
+        h("span", { className: "uds-cal__ibx" }, h(Icon, { name: "arrow-down-drop", set: "custom", size: 16, color: "icon-secondary", style: { transform: view === "days" ? "none" : "rotate(180deg)", transition: "transform .15s" } })));
+    }
+    var pad = p.compact ? 16 : 24;
+    function header(m, i) {
+      var lastCol = i === count - 1;
+      return h("div", { className: "uds-cal__head", style: { paddingLeft: pad, paddingRight: 8 } },
+        h("span", { className: "uds-cal__lead" }, view !== "days" && i === 0 ? ib("arrow-left", "Back to dates", function () { setView("days"); }) : null,
+          headLabel(m, i === 0 || view === "days")),
+        lastCol ? h("span", { className: "uds-cal__tools" },
+          p.showToday !== false && count === 1 && view === "days" ? h("button", { type: "button", className: "uds-cal__today", onClick: function () { setMonth(monthStart(today)); setFocus(today); } }, "Today") : null,
+          navBtns) : null);
+    }
+    var body;
+    if (view === "years") {
+      var y0 = month.getFullYear() - 10, years = [];
+      for (var y = y0; y < y0 + 15; y++) years.push(y);
+      body = h("div", { className: "uds-cal__pick", style: { padding: "8px " + pad + "px" } }, years.map(function (yr) {
+        return h("button", { key: yr, type: "button", className: cx("uds-cal__opt", yr === month.getFullYear() ? "is-on" : null), "aria-pressed": yr === month.getFullYear(),
+          onClick: function () { setMonth(new Date(yr, month.getMonth(), 1)); setView("months"); } }, yr);
+      }));
+    } else if (view === "months") {
+      body = h("div", { className: "uds-cal__pick", style: { padding: "8px " + pad + "px" } }, MONTHS.map(function (mn, mi) {
+        return h("button", { key: mn, type: "button", className: cx("uds-cal__opt", mi === month.getMonth() ? "is-on" : null), "aria-pressed": mi === month.getMonth(),
+          onClick: function () { setMonth(new Date(month.getFullYear(), mi, 1)); setView("days"); } }, mn);
+      }));
+    }
+    var cols = [];
+    for (var i = 0; i < (view === "days" ? count : 1); i++) {
+      var m = addMonths(month, i);
+      cols.push(h("div", { key: i, className: "uds-cal__col" }, header(m, i),
+        view === "days" ? h("div", { style: { padding: pad } }, h(CalendarMonth, {
+          month: m, today: today, min: min, max: max, isUnavailable: p.isUnavailable,
+          value: mode === "single" ? val : null, range: mode === "range" ? (val || [null, null]) : null,
+          hover: hover, onHover: mode === "range" ? setHover : null, onLeave: function () { setHover(null); },
+          focus: focus, onFocusDay: setFocus, onKey: key, onPick: pick })) : body));
+    }
+    if (view !== "days" && count === 2) {
+      // one wide picker when choosing a year or month in the two-month view; arrows stay on the right
+      cols = [h("div", { key: 0, className: "uds-cal__col" }, h("div", { className: "uds-cal__head", style: { paddingLeft: pad, paddingRight: 8 } },
+        h("span", { className: "uds-cal__lead" }, ib("arrow-left", "Back to dates", function () { setView("days"); }), headLabel(month, true)),
+        h("span", { className: "uds-cal__tools" }, navBtns)), body)];
+    }
+    return h("div", { ref: rootRef, className: cx("uds-cal", count === 2 ? "uds-cal--two" : null, p.compact ? "uds-cal--compact" : null, p.className), style: p.style }, cols);
+  }
+
+  /** TimeSelect — time segment that opens the Time dropdown (Figma "Time dropdown": Drop-down with plain rows, 14 / 12px). */
+  function TimeSelect(p) {
+    var R = window.React;
+    var pop = usePopover(), open = pop[0], setOpen = pop[1], ref = pop[2];
+    var btnRef = R.useRef(null);
+    var us = R.useState(false), up = us[0], setUp = us[1];
+    // open upwards when there is no room below; scroll the list to the chosen time (or 9:00 AM)
+    R.useLayoutEffect(function () {
+      if (!open || !ref.current) return;
+      var r = ref.current.getBoundingClientRect(), scroller = ref.current.closest(".uds-dlg__body");
+      var bottom = scroller ? Math.min(window.innerHeight, scroller.getBoundingClientRect().bottom) : window.innerHeight;
+      setUp(bottom - r.bottom < 300 && r.top > 300);
+      var list = ref.current.querySelector('[role="listbox"]');
+      var on = ref.current.querySelector('[aria-selected="true"]') || (list && list.querySelectorAll('[role="option"]')[p.value == null && p.after == null ? 18 : 0]);
+      if (list && on) list.scrollTop += on.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2 + on.offsetHeight / 2;
+    }, [open]);
+    return h("span", { ref: ref, className: "uds-dtf__time" },
+      h("button", { ref: btnRef, type: "button", className: cx("uds-dtf__seg uds-dtf__seg--time", p.value == null ? "is-placeholder" : null), disabled: p.disabled,
+        "aria-haspopup": "listbox", "aria-expanded": open, "aria-label": p.label + " time" + (p.value != null ? ", " + formatTime(p.value) : ""),
+        onClick: function () { setOpen(!open); } },
+        h(Icon, { name: "watch-time-schedule", set: "stroked", size: 16, color: "icon-primary" }),
+        h("span", null, p.value != null ? formatTime(p.value) : (p.placeholder || "Time"))),
+      open ? h(Dropdown, { className: cx("uds-pop", p.alignEnd ? "uds-pop--end" : null, up ? "uds-pop--up" : null), type: "plain", size: 14, items: timeOptions(p.step).filter(function (o) { return p.after == null || o.value > p.after; }).map(function (o) {
+          return { value: String(o.value), label: o.label, meta: p.after != null ? "(" + formatDuration(o.value - p.after) + ")" : undefined }; }),
+        value: p.value != null ? String(p.value) : null, width: 200, maxHeight: 292, autoFocus: true, ariaLabel: p.label + " time",
+        onChange: function (v) { p.onChange(Number(v)); }, onSelect: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); },
+        onClose: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); } }) : null);
+  }
+
+  /**
+   * DateTimeFields — Figma ".Date Range Input": Start / End rows. The date part is grey because it is set from the calendar,
+   * the time part is white and opens the Time dropdown. layout "row" (date and time side by side) or "stacked" (side panel).
+   */
+  function DateTimeFields(p) {
+    var rows = p.mode === "range" ? [["Start", 0], ["End", 1]] : [["Date", 0]];
+    var lay = p.layout === "stacked" ? "stacked" : (p.compact ? "compact" : "row");
+    return h("div", { className: cx("uds-dtf", "uds-dtf--" + lay, rows.length > 1 ? "uds-dtf--pair" : null) },
+      rows.map(function (r) {
+        var d = p.dates[r[1]], t = p.times ? p.times[r[1]] : null;
+        return h("div", { key: r[0], className: "uds-dtf__row" },
+          h("span", { className: "uds-dtf__label" }, h("span", { className: cx("uds-dtf__dot", r[1] === 1 ? "is-hollow" : null), "aria-hidden": "true" }), r[0]),
+          h("div", { className: "uds-dtf__box" },
+            h("span", { className: cx("uds-dtf__seg uds-dtf__seg--date", d ? null : "is-placeholder"), "aria-label": r[0] + " date, " + (d ? formatDate(d) : "not selected") + ". Pick it on the calendar." },
+              h(Icon, { name: "calendar-month", set: "stroked", size: 16, color: "icon-primary" }), h("span", null, d ? formatDate(d) : "Pick a date")),
+            p.time ? h(TimeSelect, { label: r[0], value: t, step: p.step, alignEnd: lay !== "stacked", after: r[1] === 1 && p.times && p.times[0] != null && dSame(p.dates[0], p.dates[1]) ? p.times[0] : null, onChange: function (v) { var n = (p.times || [null, null]).slice(); n[r[1]] = v; p.onTimes(n); } }) : null));
+      }));
+  }
+  /** Start → End length for the side panel header: "30 mins", "5 hrs", "3 days". */
+  function spanLabel(dates, times) {
+    if (!dates[0] || !dates[1] || times[0] == null || times[1] == null) return null;
+    var mins = Math.round((dOnly(dates[1]) - dOnly(dates[0])) / 60000) + times[1] - times[0];
+    if (mins <= 0) return null;
+    if (mins < 1440) return formatDuration(mins);
+    var days = Math.floor(mins / 1440), rest = mins % 1440;
+    return days + (days === 1 ? " day" : " days") + (rest ? " " + formatDuration(rest) : "");
+  }
+
+  function nextWeek(today) { var mon = dAdd(today, 7 - ((today.getDay() + 6) % 7)); return [mon, dAdd(mon, 6)]; }
+  function thisWeekend(today) { var off = (6 - today.getDay() + 7) % 7; var sat = today.getDay() === 0 ? dAdd(today, -1) : dAdd(today, off); return [today.getDay() === 0 ? today : sat, today.getDay() === 0 ? today : dAdd(sat, 1)]; }
+
+  /**
+   * DatePicker — the Figma Calendar popup. layout: "stacked" (Single-calendar-1, 550) · "side" (Single-Calendar-2, 720, time panel on the right)
+   * · "double" (Double-Calendar, 720). Under 480px it becomes the Mobile bottom sheet with one month and stacked fields.
+   */
+  function DatePicker(props) {
+    var p = props || {};
+    var R = window.React;
+    var compact = useCompact(p.responsive);
+    var mode = p.mode === "single" ? "single" : "range";
+    var layout = compact ? "stacked" : (["stacked", "side", "double"].indexOf(p.layout) >= 0 ? p.layout : "stacked");
+    var today = dOnly(p.today || new Date());
+    var init = p.defaultValue || {};
+    var ds = R.useState(mode === "range" ? [init.start || null, init.end || null] : (init.date || null)), dates = ds[0], setDates = ds[1];
+    var ts = R.useState(init.times || [init.startTime != null ? init.startTime : null, init.endTime != null ? init.endTime : null]), times = ts[0], setTimes = ts[1];
+    var time = p.time !== false;
+    var dArr = mode === "range" ? dates : [dates];
+    var chips = p.quickChips === false ? [] : (p.quickChips || (mode === "range" ? [{ label: "Next Week", get: nextWeek }, { label: "This Weekend", get: thisWeekend }] : []));
+    var ready = mode === "range" ? !!(dates[0] && dates[1]) : !!dates;
+    if (ready && time) ready = times[0] != null && (mode === "single" || times[1] != null);
+    // same-day range: the end time must come after the start time
+    if (ready && time && mode === "range" && dSame(dates[0], dates[1]) && times[1] <= times[0]) ready = false;
+    var cal = h(Calendar, { mode: mode, months: layout === "double" ? 2 : 1, value: dates, onChange: setDates, today: today, compact: compact,
+      minDate: p.minDate, maxDate: p.maxDate, disablePast: p.disablePast, isUnavailable: p.isUnavailable, defaultMonth: dArr[0] || today });
+    var fields = h(DateTimeFields, { mode: mode, layout: layout === "side" ? "stacked" : "row", compact: compact, dates: dArr, times: times, onTimes: function (n) {
+      if (mode === "range" && n[0] != null && n[1] != null && n[0] !== times[0] && dSame(dates[0], dates[1]) && n[1] <= n[0]) n = [n[0], null];
+      setTimes(n);
+    }, time: time, step: p.timeStep });
+    var body = [];
+    if (chips.length) body.push(h("div", { key: "chips", className: "uds-dp__chips", style: { padding: compact ? 16 : 24 } }, chips.map(function (c) {
+      var r = c.get(today), on = mode === "range" && dSame(dates[0], r[0]) && dSame(dates[1], r[1]);
+      return h(Chip, { key: c.label, size: 40, font: 14, label: c.label, selected: on, onClick: function () { setDates(r); } });
+    })));
+    if (layout === "side") {
+      body.push(h("div", { key: "split", className: "uds-dp__split" }, h("div", { className: "uds-dp__main" }, cal),
+        h("div", { className: "uds-dp__side" }, h("div", { className: "uds-dp__sidehead" }, h("span", null, time ? "Select Time" : "Selected dates"),
+          time && mode === "range" && spanLabel(dates, times) ? h("span", { className: "uds-dp__span", "aria-label": "Duration " + spanLabel(dates, times) },
+            h(Icon, { name: "timer", set: "stroked", size: 16, color: "icon-primary" }), spanLabel(dates, times)) : null),
+          h("div", { className: "uds-dp__sidebody" }, fields))));
+    } else {
+      body.push(h("div", { key: "cal", className: "uds-dp__cal" }, cal));
+      body.push(h("div", { key: "f", className: "uds-dp__fields", style: { padding: compact ? 16 : 24 } }, fields));
+    }
+    function apply() {
+      var out = mode === "range" ? { start: dates[0], end: dates[1], startTime: times[0], endTime: times[1] } : { date: dates, time: times[0] };
+      if (p.onApply) p.onApply(out);
+    }
+    return h(Dialog, {
+      open: p.open, onClose: p.onClose, inline: p.inline, title: p.title || (mode === "range" ? "Select Date Range" : "Select Date"),
+      variant: compact ? "sheet" : "center", responsive: false, size: layout === "stacked" ? 550 : 720, bodyPadding: 0, className: cx("uds-dp", p.className),
+      footer: { layout: compact ? "mobile-horizontal" : (layout === "stacked" ? "two" : "two-right"),
+        secondary: { label: p.closeLabel || "Close", onClick: p.onClose }, tertiary: layout === "stacked" || compact ? undefined : { label: p.closeLabel || "Close", onClick: p.onClose },
+        primary: { label: p.applyLabel || "Apply", disabled: !ready, onClick: apply } }
+    }, body);
+  }
+
+  /**
+   * SlotPicker — Figma Calendar "With-Slots": one date on the left, its time slots on the right (secondary Buttons, the chosen one primary),
+   * with an optional duration Select; slots are 48px Chips (14px), the chosen one Selected-Outline. slots(date) → ["9:00 AM", …]; dates with no slots show as Not available.
+   */
+  function SlotPicker(props) {
+    var p = props || {};
+    var R = window.React;
+    var compact = useCompact(p.responsive);
+    var today = dOnly(p.today || new Date());
+    var ds = R.useState(p.defaultDate || null), date = ds[0], setDate = ds[1];
+    var ss = R.useState(p.defaultSlot || null), slot = ss[0], setSlot = ss[1];
+    var dur = R.useState(p.defaultDuration || (p.durations && (typeof p.durations[0] === "string" ? p.durations[0] : p.durations[0].value))), duration = dur[0], setDuration = dur[1];
+    var slotsFor = function (d) { return d && p.slots ? (p.slots(d, duration) || []) : []; };
+    var list = slotsFor(date);
+    var cal = h(Calendar, { mode: "single", value: date, onChange: function (d) { setDate(d); setSlot(null); }, today: today, compact: compact,
+      minDate: p.minDate, maxDate: p.maxDate, disablePast: p.disablePast !== false,
+      isUnavailable: function (d) { return (p.isUnavailable && p.isUnavailable(d)) || slotsFor(d).length === 0; }, defaultMonth: date || today });
+    var side = h("div", { className: "uds-dp__side uds-sp" },
+      h("div", { className: "uds-dp__sidehead uds-sp__head" }, h("span", null, "Available Slots" + (date ? " (" + list.length + ")" : "")), date ? h("span", null, formatDate(date)) : null),
+      h("div", { className: "uds-dp__sidebody uds-sp__body" },
+        p.durations ? h("div", { className: "uds-sp__dur" },
+          h("span", { className: "uds-sp__durlabel" }, p.durationLabel || "Interview Duration",
+            p.durationInfo ? h("span", { className: "uds-field__info", title: p.durationInfo, "aria-label": p.durationInfo, role: "img" }, h(Icon, { name: "info", set: "stroked", size: 14, color: "icon-secondary" })) : null),
+          h(Select, { size: 32, options: p.durations, value: duration, onChange: function (v) { setDuration(v); setSlot(null); }, label: undefined, style: { width: 120 } })) : null,
+        !date ? h("p", { className: "uds-sp__empty" }, "Pick a date to see its slots.")
+          : list.length ? h("div", { className: "uds-sp__grid", role: "group", "aria-label": "Slots on " + formatDate(date) }, list.map(function (s) {
+            var on = slot === s;
+            return h(Chip, { key: s, size: 48, font: 14, label: s, selected: on, onClick: function () { setSlot(s); }, style: { width: "100%", justifyContent: "center" } });
+          }))
+          : h("p", { className: "uds-sp__empty" }, "No slots on this day.")));
+    return h(Dialog, {
+      open: p.open, onClose: p.onClose, inline: p.inline, title: p.title || "Select Interview Slot",
+      variant: compact ? "sheet" : "center", responsive: false, size: 720, bodyPadding: 0, className: cx("uds-dp", p.className),
+      footer: { layout: compact ? "mobile-horizontal" : "two-right",
+        secondary: compact ? { label: p.closeLabel || "Close", onClick: p.onClose } : undefined,
+        tertiary: compact ? undefined : { label: p.closeLabel || "Close", onClick: p.onClose },
+        primary: { label: p.applyLabel || "Apply", disabled: !(date && slot), onClick: function () { if (p.onApply) p.onApply({ date: date, slot: slot, duration: duration }); } } }
+    }, h("div", { className: cx("uds-dp__split", compact ? "uds-dp__split--stack" : null) }, h("div", { className: "uds-dp__main" }, cal), side));
+  }
+
   window.UnstopFigmaDS = {
+    Calendar: Calendar,
+    DatePicker: DatePicker,
+    SlotPicker: SlotPicker,
+    formatDate: formatDate,
+    formatTime: formatTime,
+    formatDuration: formatDuration,
     Avatar: Avatar,
     AvatarGroup: AvatarGroup,
     AvatarWithText: AvatarWithText,

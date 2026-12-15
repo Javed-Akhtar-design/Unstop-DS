@@ -19,6 +19,7 @@ Figma: **Drop-down** (`12340:22219`, page *Dropdown ✅*). It's built with slots
 | `avatar` | 24px Avatar (+ description) | one; ✓ when selected |
 | `tag` | checkbox + coloured tag (`color`: red · yellow · green · blue · grey) | many |
 
+- **Right text** (`meta`): an optional grey note right after the label, e.g. “9:30 AM (30 mins)”. Figma: Drop-down-item “Right text” (off by default) and “Right text value”.
 - **Row states:** hover `alpha-dark-100`, disabled `grey-500`. `danger` makes the row red.
 - **Sections:** `sections=[{title, items}]` adds group labels; `dividers` adds lines between groups.
 - **Keyboard:** ↑ ↓ Home End to move, Enter to pick, Esc to close.
