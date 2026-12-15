@@ -480,6 +480,7 @@
 .uds-dd__text{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
 .uds-dd__label{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .uds-dd--12 .uds-dd__label{font-size:12px;line-height:16px;}
+.uds-dd__meta{flex:0 0 auto;font-weight:500;color:var(--grey-500);white-space:nowrap;}
 .uds-dd__desc{font-size:12px;font-weight:500;line-height:16px;color:var(--grey-500);}
 .uds-dd__item.is-disabled .uds-dd__label{color:var(--grey-500);}
 .uds-dd__tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;}

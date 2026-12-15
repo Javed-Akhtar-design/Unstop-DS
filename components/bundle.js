@@ -1147,6 +1147,7 @@
                   type === "tag" && it.tag !== false ? ddTag(it.tag || { label: it.label, color: it.color }) : h("span", { className: "uds-dd__label" }, it.label),
                   it.description ? h("span", { className: "uds-dd__desc" }, it.description) : null,
                   type !== "tag" && it.tag ? ddTag(it.tag) : null),
+                it.meta != null ? h("span", { className: "uds-dd__meta" }, it.meta) : null,
                 it.rightIcon ? (typeof it.rightIcon === "string" ? h(Icon, { name: it.rightIcon, size: sz === 14 ? 20 : 16, color: "icon-secondary" }) : it.rightIcon)
                   : (on && (type === "icon" || type === "avatar" || type === "plain") && p.checkmark !== false ? h(Icon, { name: "check", set: "custom", size: sz === 14 ? 20 : 16, color: "icon-blue" }) : null));
             }),
@@ -1224,6 +1225,12 @@
     if (m == null) return "";
     var hh = Math.floor(m / 60) % 24, mm = m % 60, ap = hh < 12 ? "AM" : "PM", h12 = hh % 12 || 12;
     return h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + ap;
+  }
+  /** 30 → "30 mins", 60 → "1 hr", 90 → "1.5 hrs" */
+  function formatDuration(m) {
+    if (m < 60) return m + " mins";
+    var hrs = Math.round(m / 6) / 10;
+    return hrs + (hrs === 1 ? " hr" : " hrs");
   }
   function timeOptions(step) {
     var out = []; for (var m = 0; m < 1440; m += step || 30) out.push({ value: m, label: formatTime(m) }); return out;
@@ -1388,7 +1395,7 @@
       var bottom = scroller ? Math.min(window.innerHeight, scroller.getBoundingClientRect().bottom) : window.innerHeight;
       setUp(bottom - r.bottom < 300 && r.top > 300);
       var list = ref.current.querySelector('[role="listbox"]');
-      var on = ref.current.querySelector('[aria-selected="true"]') || (list && list.querySelectorAll('[role="option"]')[p.value == null ? 18 : 0]);
+      var on = ref.current.querySelector('[aria-selected="true"]') || (list && list.querySelectorAll('[role="option"]')[p.value == null && p.after == null ? 18 : 0]);
       if (list && on) list.scrollTop += on.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2 + on.offsetHeight / 2;
     }, [open]);
     return h("span", { ref: ref, className: "uds-dtf__time" },
@@ -1397,7 +1404,8 @@
         onClick: function () { setOpen(!open); } },
         h(Icon, { name: "watch-time-schedule", set: "stroked", size: 16, color: "icon-primary" }),
         h("span", null, p.value != null ? formatTime(p.value) : (p.placeholder || "Time"))),
-      open ? h(Dropdown, { className: cx("uds-pop", p.alignEnd ? "uds-pop--end" : null, up ? "uds-pop--up" : null), type: "plain", size: 14, items: timeOptions(p.step).map(function (o) { return { value: String(o.value), label: o.label }; }),
+      open ? h(Dropdown, { className: cx("uds-pop", p.alignEnd ? "uds-pop--end" : null, up ? "uds-pop--up" : null), type: "plain", size: 14, items: timeOptions(p.step).filter(function (o) { return p.after == null || o.value > p.after; }).map(function (o) {
+          return { value: String(o.value), label: o.label, meta: p.after != null ? formatDuration(o.value - p.after) : undefined }; }),
         value: p.value != null ? String(p.value) : null, width: 200, maxHeight: 292, autoFocus: true, ariaLabel: p.label + " time",
         onChange: function (v) { p.onChange(Number(v)); }, onSelect: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); },
         onClose: function () { setOpen(false); if (btnRef.current) btnRef.current.focus(); } }) : null);
@@ -1419,7 +1427,7 @@
           h("div", { className: "uds-dtf__box" },
             h("span", { className: cx("uds-dtf__seg uds-dtf__seg--date", d ? null : "is-placeholder"), "aria-label": r[0] + " date, " + (d ? formatDate(d) : "not selected") + ". Pick it on the calendar." },
               h(Icon, { name: "calendar-month", set: "stroked", size: 16, color: "icon-primary" }), h("span", null, d ? formatDate(d) : "Pick a date")),
-            p.time ? h(TimeSelect, { label: r[0], value: t, step: p.step, alignEnd: !stacked, onChange: function (v) { var n = (p.times || [null, null]).slice(); n[r[1]] = v; p.onTimes(n); } }) : null));
+            p.time ? h(TimeSelect, { label: r[0], value: t, step: p.step, alignEnd: !stacked, after: r[1] === 1 && p.times && p.times[0] != null && dSame(p.dates[0], p.dates[1]) ? p.times[0] : null, onChange: function (v) { var n = (p.times || [null, null]).slice(); n[r[1]] = v; p.onTimes(n); } }) : null));
       }));
   }
 
@@ -1445,9 +1453,14 @@
     var chips = p.quickChips === false ? [] : (p.quickChips || (mode === "range" ? [{ label: "Next Week", get: nextWeek }, { label: "This Weekend", get: thisWeekend }] : []));
     var ready = mode === "range" ? !!(dates[0] && dates[1]) : !!dates;
     if (ready && time) ready = times[0] != null && (mode === "single" || times[1] != null);
+    // same-day range: the end time must come after the start time
+    if (ready && time && mode === "range" && dSame(dates[0], dates[1]) && times[1] <= times[0]) ready = false;
     var cal = h(Calendar, { mode: mode, months: layout === "double" ? 2 : 1, value: dates, onChange: setDates, today: today, compact: compact,
       minDate: p.minDate, maxDate: p.maxDate, disablePast: p.disablePast, isUnavailable: p.isUnavailable, defaultMonth: dArr[0] || today });
-    var fields = h(DateTimeFields, { mode: mode, layout: layout === "side" ? "stacked" : "row", dates: dArr, times: times, onTimes: setTimes, time: time, step: p.timeStep });
+    var fields = h(DateTimeFields, { mode: mode, layout: layout === "side" ? "stacked" : "row", dates: dArr, times: times, onTimes: function (n) {
+      if (mode === "range" && n[0] != null && n[1] != null && n[0] !== times[0] && dSame(dates[0], dates[1]) && n[1] <= n[0]) n = [n[0], null];
+      setTimes(n);
+    }, time: time, step: p.timeStep });
     var body = [];
     if (chips.length) body.push(h("div", { key: "chips", className: "uds-dp__chips", style: { padding: compact ? 16 : 24 } }, chips.map(function (c) {
       var r = c.get(today), on = mode === "range" && dSame(dates[0], r[0]) && dSame(dates[1], r[1]);
@@ -1519,6 +1532,7 @@
     SlotPicker: SlotPicker,
     formatDate: formatDate,
     formatTime: formatTime,
+    formatDuration: formatDuration,
     Avatar: Avatar,
     AvatarGroup: AvatarGroup,
     AvatarWithText: AvatarWithText,

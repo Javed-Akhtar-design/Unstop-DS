@@ -30,6 +30,7 @@ Figma: **Calendar** (`11342:61281`, page *Calendar ✅*), built from `.Calendar_
 - **Start / End** (Figma `.Date Range Input`): on a `grey-50` panel, a filled dot for Start and a hollow one for End, joined by a dotted line.
   - The **date** part is grey because it is set from the calendar, not typed.
   - The **time** part opens the Time dropdown: every 30 min (`timeStep`), 292px tall, scrolled to the chosen time (or 9:00 AM). It opens upwards when there's no room below.
+  - **End time** (Figma Time dropdown Type=Cal.-hours): when Start and End are on the same day, the list only shows times after the start, each with how long after it is in grey (“30 mins”, “1 hr”, “1.5 hrs”). Changing the start to after the end clears the end time.
 - **Footer:** Close + **Apply** (no icon). Apply stays disabled until the dates (and times, when `time` is on) are picked. Stacked uses equal-width buttons; side and double put the buttons on the right.
 - **Formats:** dates "8 Jun 2026" (`formatDate`), times "10:00 AM" (`formatTime`, minutes after midnight).
 
@@ -50,7 +51,7 @@ Under 480px DatePicker and SlotPicker become the **bottom sheet** (Figma Type=Mo
 ### Figma clean-up done with this build (Dec 15)
 - Quick chips swapped from the old `.Chip ❌` to **Chips** (40px, 14px). Every header swapped from `.Header` to **Nav-Header** (60px on Mobile).
 - With-Slots: the slots are **Buttons** (Secondary, the chosen one Primary), the duration picker is **Input**, the title is "Select Interview Slot" and the quick chips are hidden.
-- **Time dropdown** now works like Drop-down: Size 14px / 12px, Header and Search toggles, a Slot of Drop-down-item rows, the same shadow and radius, and a usage description.
+- **Time dropdown** now works like Drop-down (Dec 15, follow-up: the 12px variants got real slots, slot properties are named per variant, and Cal.-hours rows show the duration again through Drop-down-item's new **Right text**): Size 14px / 12px, Header and Search toggles, a Slot of Drop-down-item rows, the same shadow and radius, and a usage description.
 - Colours bound to variables: strokes → `Stroke/Primary`; fills #F6F6F6 → `Grey/50`, #0073E6 → `Blue/700`, black text → `Text/Primary`. Day-cell Hover → `Overlay-Alpha/Dark/100`.
 - Range rows in `.Calendar_View` were rebuilt from loose wrapper frames into plain day cells, so the range comes only from the cell states.
 - All dummy data is real: June/July 2026 grids, range 8–13 Jun, today 7 Jun, "8 Jun 2026" / "10:00 AM" formats, CTA "Apply".

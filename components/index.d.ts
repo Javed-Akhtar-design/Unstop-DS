@@ -328,7 +328,7 @@ export interface MultiSelectProps extends FieldBase {
   value?: string[]; defaultValue?: string[]; onChange?: (v: string[]) => void;
   /** allow adding values not in options */ creatable?: boolean;
 }
-export interface DropdownItem { value: string; label: string; description?: string; icon?: string | unknown; iconSet?: string; avatar?: string; company?: boolean; tag?: string | { label: string; color?: string }; color?: "red" | "yellow" | "green" | "blue" | "grey"; rightIcon?: string | unknown; disabled?: boolean; danger?: boolean; onClick?: (it: DropdownItem) => void }
+export interface DropdownItem { value: string; label: string; description?: string; icon?: string | unknown; iconSet?: string; avatar?: string; company?: boolean; tag?: string | { label: string; color?: string }; color?: "red" | "yellow" | "green" | "blue" | "grey"; rightIcon?: string | unknown; /** grey note at the end of the row (Figma Drop-down-item “Right text”) */ meta?: string; disabled?: boolean; danger?: boolean; onClick?: (it: DropdownItem) => void }
 export interface DropdownProps {
   type?: "icon" | "radio" | "checkbox" | "avatar" | "tag" | "plain"; size?: 14 | 12;
   items?: Array<string | DropdownItem>; sections?: Array<{ title?: string; items: Array<string | DropdownItem> }>; dividers?: boolean;
@@ -376,3 +376,5 @@ export interface SlotPickerProps {
 /** formatDate(d) → "8 Jun 2026"; formatTime(minutes) → "10:00 AM" */
 export declare function formatDate(d: Date): string;
 export declare function formatTime(minutes: number): string;
+/** formatDuration(90) → "1.5 hrs" */
+export declare function formatDuration(minutes: number): string;
