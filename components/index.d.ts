@@ -91,7 +91,8 @@ export interface ButtonProps {
   variant?: "primary" | "secondary" | "tertiary" | "text" | "black" | "success" | "danger";
   /** Filled success/danger (added; Figma has outline only). */
   solid?: boolean;
-  size?: "large" | "medium" | "small" | "xsmall" | "tiny";
+  size?: "large" | "large-mobile" | "medium" | "small" | "xsmall" | "tiny";
+  /** large buttons switch to large-mobile (14px label) under 480px; false keeps 16px */ responsive?: boolean;
   /** Pill (true, default) or Figma's square variant. */
   rounded?: boolean;
   leftIcon?: string | unknown;
@@ -152,7 +153,8 @@ export interface ButtonDockProps {
 export interface SplitButtonProps {
   children?: unknown; label?: string;
   variant?: "primary" | "secondary";
-  size?: "large" | "medium" | "small" | "xsmall" | "tiny";
+  size?: "large" | "large-mobile" | "medium" | "small" | "xsmall" | "tiny";
+  /** large buttons switch to large-mobile (14px label) under 480px; false keeps 16px */ responsive?: boolean;
   rounded?: boolean; disabled?: boolean;
   onClick?: (e: unknown) => void;
   /** Second-half icon (library name). Default "arrow-down-drop". */

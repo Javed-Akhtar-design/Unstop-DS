@@ -284,9 +284,11 @@
     medium: { h: 40, pad: 20, padIcon: 12, padOther: 16, gap: 6, font: 14, icon: 20, loader: 20, square: 8 },
     small:  { h: 32, pad: 12, padIcon: 8,  padOther: 12, gap: 4, font: 12, icon: 18, loader: 16, square: 8 },
     xsmall: { h: 28, pad: 10, padIcon: 6,  padOther: 10, gap: 4, font: 12, icon: 16, loader: 14, square: 4 },
-    tiny:   { h: 24, pad: 8,  padIcon: 4,  padOther: 8,  gap: 2, font: 10, icon: 14, loader: 12, square: 4 }
+    tiny:   { h: 24, pad: 8,  padIcon: 4,  padOther: 8,  gap: 2, font: 10, icon: 14, loader: 12, square: 4 },
+    // Figma Size = Large-Mobile: Large with a 14px label (16px looks too big on mobile)
+    "large-mobile": { h: 48, pad: 24, padIcon: 16, padOther: 20, gap: 6, font: 14, icon: 24, loader: 24, square: 12 }
   };
-  var BTN_ALIASES = { lg: "large", md: "medium", sm: "small", xs: "xsmall", "extra-small": "xsmall", "x-small": "xsmall" };
+  var BTN_ALIASES = { "Large-Mobile": "large-mobile", mobile: "large-mobile", lg: "large", md: "medium", sm: "small", xs: "xsmall", "extra-small": "xsmall", "x-small": "xsmall" };
   var BTN_VARIANTS = ["primary", "secondary", "tertiary", "text", "black", "success", "danger"];
   function Spinner(px) {
     return h("svg", { className: "uds-btn__spinner", width: px, height: px, viewBox: "0 0 24 24", "aria-hidden": "true" },
@@ -315,7 +317,9 @@
       return function () { clearInterval(id); };
     }, [cdAuto, cdSecs]);
     var variant = BTN_VARIANTS.indexOf(p.variant) >= 0 ? p.variant : "primary";
+    var compactBtn = useCompact(p.responsive);
     var sizeKey = BTN_SIZES[p.size] ? p.size : (BTN_ALIASES[p.size] || "large");
+    if (sizeKey === "large" && compactBtn) sizeKey = "large-mobile";
     var sz = BTN_SIZES[sizeKey];
     var solid = (variant === "success" || variant === "danger") && !!p.solid;
     var rounded = p.rounded !== false;
@@ -466,7 +470,9 @@
   function SplitButton(props) {
     var p = props || {};
     var variant = p.variant === "secondary" ? "secondary" : "primary";
+    var compactBtn = useCompact(p.responsive);
     var sizeKey = BTN_SIZES[p.size] ? p.size : (BTN_ALIASES[p.size] || "large");
+    if (sizeKey === "large" && compactBtn) sizeKey = "large-mobile";
     var sz = BTN_SIZES[sizeKey];
     var rounded = p.rounded !== false;
     var r = rounded ? 9999 : sz.square;
