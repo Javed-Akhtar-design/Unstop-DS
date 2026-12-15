@@ -1502,7 +1502,7 @@
 
   /**
    * SlotPicker — Figma Calendar "With-Slots": one date on the left, its time slots on the right (secondary Buttons, the chosen one primary),
-   * with an optional duration Select; slots are 48px Chips (14px), the chosen one filled. slots(date) → ["9:00 AM", …]; dates with no slots show as Not available.
+   * with an optional duration Select; slots are 48px Chips (14px), the chosen one Selected-Outline. slots(date) → ["9:00 AM", …]; dates with no slots show as Not available.
    */
   function SlotPicker(props) {
     var p = props || {};
@@ -1527,7 +1527,7 @@
         !date ? h("p", { className: "uds-sp__empty" }, "Pick a date to see its slots.")
           : list.length ? h("div", { className: "uds-sp__grid", role: "group", "aria-label": "Slots on " + formatDate(date) }, list.map(function (s) {
             var on = slot === s;
-            return h(Chip, { key: s, size: 48, font: 14, label: s, selected: on, selectedStyle: "filled", onClick: function () { setSlot(s); }, style: { width: "100%", justifyContent: "center" } });
+            return h(Chip, { key: s, size: 48, font: 14, label: s, selected: on, onClick: function () { setSlot(s); }, style: { width: "100%", justifyContent: "center" } });
           }))
           : h("p", { className: "uds-sp__empty" }, "No slots on this day.")));
     return h(Dialog, {

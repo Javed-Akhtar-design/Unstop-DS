@@ -38,7 +38,7 @@ Figma: **Calendar** (`11342:61281`, page *Calendar ✅*), built from `.Calendar_
 - **Formats:** dates "8 Jun 2026" (`formatDate`), times "10:00 AM" (`formatTime`, minutes after midnight).
 
 ## SlotPicker
-One date on the left; on the right "Available Slots (n)" with the date, an optional **Interview Duration** Select (32px), and the slots as **Chips** (48px, 14px), with the chosen slot **Selected-Filled**. `slots(date, duration)` returns the labels. Days with no slots show as Not available. Footer: Close + Apply.
+One date on the left; on the right "Available Slots (n)" with the date, an optional **Interview Duration** Select (32px), and the slots as **Chips** (48px, 14px), with the chosen slot **Selected-Outline** (blue border, light blue fill). `slots(date, duration)` returns the labels. Days with no slots show as Not available. Footer: Close + Apply.
 
 ## Mobile
 Under 480px DatePicker and SlotPicker become the **bottom sheet** (Figma Type=Mobile): one month, 16px padding, Start/End under the calendar, slots under the calendar, and the mobile dock (Close | Apply). Day cells stay 32px tall, as agreed. `responsive={false}` keeps the desktop layout.
@@ -53,7 +53,7 @@ Under 480px DatePicker and SlotPicker become the **bottom sheet** (Figma Type=Mo
 
 ### Figma clean-up done with this build (Dec 15)
 - Quick chips swapped from the old `.Chip ❌` to **Chips** (40px, 14px). Every header swapped from `.Header` to **Nav-Header** (60px on Mobile).
-- With-Slots: the slots are **Chips** 48px / 14px (the chosen one Selected-Filled), the duration picker is **Input**, the title is "Select Interview Slot" and the quick chips are hidden.
+- With-Slots: the slots are **Chips** 48px / 14px (the chosen one Selected-Outline), the duration picker is **Input**, the title is "Select Interview Slot" and the quick chips are hidden.
 - **Time dropdown** now works like Drop-down (Dec 15, follow-up: the 12px variants got real slots, slot properties are named per variant, and Cal.-hours rows show the duration again through Drop-down-item's new **Right text**): Size 14px / 12px, Header and Search toggles, a Slot of Drop-down-item rows, the same shadow and radius, and a usage description.
 - Colours bound to variables: strokes → `Stroke/Primary`; fills #F6F6F6 → `Grey/50`, #0073E6 → `Blue/700`, black text → `Text/Primary`. Day-cell Hover → `Overlay-Alpha/Dark/100`.
 - Range rows in `.Calendar_View` were rebuilt from loose wrapper frames into plain day cells, so the range comes only from the cell states.
