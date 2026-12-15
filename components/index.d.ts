@@ -345,3 +345,34 @@ export interface MenuProps {
   items: DropdownItem[] | Array<Omit<DropdownItem, "value"> & { value?: string }>; sections?: DropdownProps["sections"]; dividers?: boolean;
   trigger?: unknown; align?: "start" | "end"; width?: number; size?: 14 | 12; header?: DropdownProps["header"]; ariaLabel?: string; onOpenChange?: (open: boolean) => void;
 }
+
+/* Calendar — Figma "Calendar" (11342:61281) */
+export type CalendarRange = [Date | null, Date | null];
+export interface CalendarProps {
+  mode?: "single" | "range"; months?: 1 | 2;
+  value?: Date | CalendarRange | null; defaultValue?: Date | CalendarRange; onChange?: (v: Date | CalendarRange) => void;
+  month?: Date; defaultMonth?: Date; onMonthChange?: (m: Date) => void;
+  today?: Date; minDate?: Date; maxDate?: Date; disablePast?: boolean;
+  /** strikethrough "Not available" days */ isUnavailable?: (d: Date) => boolean;
+  showToday?: boolean; compact?: boolean; className?: string; style?: Record<string, unknown>;
+}
+export interface DatePickerValue { start?: Date | null; end?: Date | null; startTime?: number | null; endTime?: number | null; date?: Date | null; time?: number | null }
+export interface DatePickerProps {
+  open?: boolean; onClose?: () => void; onApply?: (v: DatePickerValue) => void; inline?: boolean;
+  mode?: "range" | "single"; layout?: "stacked" | "side" | "double"; title?: string;
+  /** show the time part of Start / End (minutes after midnight). Default true. */ time?: boolean; timeStep?: number;
+  quickChips?: false | Array<{ label: string; get: (today: Date) => [Date, Date] }>;
+  defaultValue?: { start?: Date; end?: Date; date?: Date; startTime?: number; endTime?: number };
+  today?: Date; minDate?: Date; maxDate?: Date; disablePast?: boolean; isUnavailable?: (d: Date) => boolean;
+  applyLabel?: string; closeLabel?: string; responsive?: boolean; className?: string;
+}
+export interface SlotPickerProps {
+  open?: boolean; onClose?: () => void; onApply?: (v: { date: Date; slot: string; duration?: string }) => void; inline?: boolean;
+  title?: string; slots: (date: Date, duration?: string) => string[];
+  durations?: Array<string | { value: string; label: string }>; durationLabel?: string; durationInfo?: string; defaultDuration?: string;
+  defaultDate?: Date; defaultSlot?: string; today?: Date; minDate?: Date; maxDate?: Date; disablePast?: boolean; isUnavailable?: (d: Date) => boolean;
+  applyLabel?: string; closeLabel?: string; responsive?: boolean; className?: string;
+}
+/** formatDate(d) → "8 Jun 2026"; formatTime(minutes) → "10:00 AM" */
+export declare function formatDate(d: Date): string;
+export declare function formatTime(minutes: number): string;
